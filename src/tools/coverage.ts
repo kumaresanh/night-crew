@@ -71,14 +71,17 @@ export function childEnv() {
   return env;
 }
 
-export function measure(cwd: string, argv: string[], timeout: number) {
+export function measure(cwd: string, argv: string[], timeout: number, capture?: string) {
   const dir = mkdtempSync(join(tmpdir(), 'night-coverage-'));
   try {
+    const env = { ...childEnv(), NODE_V8_COVERAGE: dir, ...(capture && {
+      NIGHT_CAPTURE: capture, NODE_OPTIONS: `--import=${new URL('capture.js', import.meta.url).href}`,
+    }) };
     const start = Date.now();
     const run = spawnSync(argv[0], argv.slice(1), { cwd, timeout, windowsHide: true, encoding: 'utf8',
-      maxBuffer: 16 * 1024 * 1024, env: { ...childEnv(), NODE_V8_COVERAGE: dir } });
+      maxBuffer: 16 * 1024 * 1024, env });
     if (run.error) throw run.error;
-    return { stdout: run.stdout, stderr: run.stderr, status: run.status, elapsedMs: Date.now() - start, coverage: collect(cwd, dir) };
+    return { stdout: run.stdout, stderr: run.stderr, status: run.status, elapsedMs: Date.now() - start, coverage: capture ? {} : collect(cwd, dir) };
   } finally {
     rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
   }

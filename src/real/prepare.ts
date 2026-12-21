@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { git } from '../tools/git.js';
 import { log, save } from '../tools/logger.js';
-import type { TestSummary } from '../tools/tests.js';
+import { observedBaseline, type TestSummary } from '../tools/tests.js';
 import type { Run } from '../types.js';
 import { SonarQubeCloudSource, type IssueSource } from './cloud.js';
 import { command, targetTests } from './commands.js';
@@ -53,7 +53,8 @@ export async function prepareTarget(dir: string, run: Run) {
       new LocalSonarJsSource(root, target.sourceDirs);
     const issues = await scanner.issues();
     record(dir, 'issues.json', issues);
-    const before = targetTests(root, target, remaining(run));
+    const files = issues.filter(i => target.allowedRules.includes(i.rule)).map(i => i.file);
+    const before = observedBaseline(files, capture => targetTests(root, target, remaining(run), capture));
     record(dir, 'baseline.json', before);
     if (git(root, 'status', '--porcelain')) throw new Error('Tests changed baseline');
     result.decisions = plan(issues, target, before.coverage ?? {}, run.limits.maxIssues);

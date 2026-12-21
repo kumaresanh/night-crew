@@ -45,14 +45,14 @@ export function groupCounts({ coverage, elapsedMs, ...raw }: ReturnType<typeof m
 }
 
 type Spec = { name: string; status: string };
-export function targetTests(root: string, target: Target, timeout: number): TestSummary {
+export function targetTests(root: string, target: Target, timeout: number, capture?: string): TestSummary {
   const argv = resolveCommand(target.test);
-  if (target.reporter === 'node-tap') return tapSummary(measure(root, argv, timeout));
-  if (target.reporter === 'group-counts') return groupCounts(measure(root, argv, timeout));
+  if (target.reporter === 'node-tap') return tapSummary(measure(root, argv, timeout, capture));
+  if (target.reporter === 'group-counts') return groupCounts(measure(root, argv, timeout, capture));
   const mocha = target.reporter === 'mocha';
   const reporter = fileURLToPath(new URL(`${target.reporter}.js`, import.meta.url));
   const command = mocha ? [argv[0], reporter, ...argv.slice(1)] : [...argv, `--reporter=${reporter}`];
-  const { coverage, elapsedMs, ...raw } = measure(root, command, timeout);
+  const { coverage, elapsedMs, ...raw } = measure(root, command, timeout, capture);
   const rows = [...raw.stdout.matchAll(mocha ? /^NIGHT_MOCHA (.+)$/gm : /^NIGHT_JASMINE (.+)$/gm)];
   const report = rows.length === 1 ? JSON.parse(rows[0][1]) : undefined;
   const specs: Spec[] = report?.specs ?? [];

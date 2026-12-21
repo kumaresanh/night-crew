@@ -4,7 +4,7 @@ import { git } from './git.js';
 import { slowdown, TestIntegrityError } from './integrity.js';
 import { uncoveredLines } from './coverage.js';
 import { fixerArtifacts, hiding, patchLines, protectedPath } from './safety.js';
-import type { TestSummary } from './tests.js';
+import { identities, type TestSummary } from './tests.js';
 
 export type Finding = { rule: string; line: number; message: string };
 export type Check = { name: string; ok: boolean; detail: string; raw?: unknown; human?: boolean;
@@ -91,7 +91,6 @@ export function reviewPatch(review: Review): Outcome {
     const times = before.baselineMs ?? (before.elapsedMs === undefined ? [] : [before.elapsedMs]);
     const timing = !times.length || after.elapsedMs === undefined ? 'Missing suite timing' : slowdown(times, after.elapsedMs);
     check('Performance', timing, { baselineMs: times, afterMs: after.elapsedMs }, true);
-    const identities = (t: TestSummary) => JSON.stringify([[...t.names].sort(), [...(t.pending ?? [])].sort()]);
     const same = identities(before) === identities(after);
     check('Tests', testProblem(before, after));
     check('Test identities', same ? undefined : 'Test identities changed');

@@ -1,19 +1,19 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
-import type { Issue } from '../simulation/issues.js';
+import { issues, type Issue } from '../simulation/issues.js';
 import { assertTree, fixture, repo } from '../tools/git.js';
 import { reviewPatch, type Finding, type Outcome } from '../tools/proof.js';
 import { guardedTests } from '../tools/integrity.js';
 import { inspect } from '../tools/safety.js';
-import { runTests, type TestSummary } from '../tools/tests.js';
+import { observedBaseline, runTests, type TestSummary } from '../tools/tests.js';
 export type { Outcome } from '../tools/proof.js';
 
 export function baseline(dir: string, base: string, timeout: number) {
   const root = repo(dir);
   const violation = inspect(root, base);
   if (violation) throw new Error(`Unsafe baseline: ${violation}`);
-  return runTests(root, timeout);
+  return observedBaseline(issues.map(i => i.file), capture => runTests(root, timeout, capture));
 }
 
 // Offline fixture diagnostics, not SonarJS findings. Recognize smells, never prescribed replacements.
