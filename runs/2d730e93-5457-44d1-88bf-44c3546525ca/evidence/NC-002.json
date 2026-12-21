@@ -1,0 +1,39 @@
+{
+  "simulation": true,
+  "id": "NC-002",
+  "branch": "night-crew/NC-002",
+  "status": "rejected",
+  "reason": "Post-fix tests failed or incomplete: admission includes age 18",
+  "title": "Remove unnecessary parentheses without changing admission",
+  "base": "be8ba5cc5a28c23d90490c26ff1ccc23de499a8a",
+  "worktree": "worktrees/NC-002",
+  "session": "subagent_session_345660e1-1792-4961-b16c-e0933cab15d2",
+  "action": "simulated edit already present",
+  "before": {
+    "names": [
+      "active preserves both boolean values",
+      "admission includes age 18",
+      "admission rejects minors",
+      "admission includes adults",
+      "greeting includes the name"
+    ],
+    "passed": 5,
+    "failed": [],
+    "ok": true
+  },
+  "after": {
+    "names": [
+      "active preserves both boolean values",
+      "admission includes age 18",
+      "admission rejects minors",
+      "admission includes adults",
+      "greeting includes the name"
+    ],
+    "passed": 4,
+    "failed": [
+      "admission includes age 18"
+    ],
+    "ok": false
+  },
+  "diff": "diff --git a/admission.ts b/admission.ts\nindex 3dc99ce..f7fd1b6 100644\n--- a/admission.ts\n+++ b/admission.ts\n@@ -1,3 +1,3 @@\n export function admitted(age: number) {\n-  return (age >= 18);\n+  return age > 18;\n }"
+}

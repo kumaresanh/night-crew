@@ -32,7 +32,13 @@ No secrets are needed. Optional limits go in `.env` only; see `.env.example`. De
 
 ## Recovery and evidence
 
-Every completed Omega step saves its checkpoint by temporary write and rename. Resume uses the saved graph fingerprint, completed nodes and queued handoff, not memory or a new plan. A step interrupted before that save can run again. Setup reuses the original repository, worktrees have ownership markers, the edit checks its existing state, and summaries replace their own files. Tests pause after a completed Fixer and check the next node, invocation history, session IDs and source modification time. This is not an exhaustive process-kill test.
+Every completed Omega step saves its checkpoint by temporary write and rename. Resume uses the saved graph fingerprint, completed nodes and queued handoff, not memory or a new plan. A step interrupted before that save can run again. Setup reuses the original repository, worktrees have ownership markers, the edit checks its existing state, and summaries replace their own files. Tests pause after a completed Fixer and check the next node, invocation history, session IDs and source modification time. That fast test uses an Omega breakpoint, not a process kill.
+
+### Stage 2: process-kill test
+
+Run `npm.cmd run kill-test` with the default three-issue limits. The harness forks the real demo CLI and then forks `resume` against that same run after each confirmed `SIGKILL`. An IPC-only test hook holds each agent/tool inside its operation after the effect but before returning to Omega. The two built-in boundary nodes are held at dispatch. No checkpoint is edited or rewound. The test makes 19 kills and 19 restarts; allow several minutes for Omega startup on Windows.
+
+`runs/<id>/kill-test.md` records the PIDs, UTC times and verified recoveries. The checker compares the full step history against the saved prefix at every kill. It also checks the final report, Git diffs, test counts, Fixer session outputs and file modification times. Each interrupted Fixer must report an already-present edit on retry. Interrupted Verifiers can log a verdict twice before the checkpoint; only one result per issue may appear in the report. This tests one controlled interruption per node, not every possible instruction, OS failure or power loss.
 
 `runs/<id>/` retains `events.jsonl`, `checkpoint.json`, `evidence/` (baseline, test names, verdicts and diffs), `morning-report.md`, `memory.json` and `sessions.json`. Only scratch repos, worktrees and temporary files are ignored there. Review runs before staging: records are plaintext and can include local paths. Do not commit secrets.
 

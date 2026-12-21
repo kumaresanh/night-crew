@@ -1,0 +1,1561 @@
+{
+  "run": {
+    "id": "2d730e93-5457-44d1-88bf-44c3546525ca",
+    "started": "2026-12-21T16:54:34.688Z",
+    "limits": {
+      "maxIssues": 3,
+      "maxFixes": 3,
+      "maxRetries": 2,
+      "fixerTimeout": 60000,
+      "testTimeout": 60000,
+      "nightTimeout": 600000
+    }
+  },
+  "checkpoint": {
+    "id": "workflow_checkpoint_a9e6ad97-caae-4791-b255-d60e36a68d54",
+    "phase": "finished",
+    "superstep": 18,
+    "createdAt": "2026-12-21T16:58:34.057Z",
+    "completedNodeIds": [
+      "input",
+      "setup",
+      "plan1",
+      "baseline1",
+      "worktree1",
+      "fix1",
+      "verify1",
+      "plan2",
+      "baseline2",
+      "worktree2",
+      "fix2",
+      "verify2",
+      "plan3",
+      "baseline3",
+      "worktree3",
+      "fix3",
+      "verify3",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "setup",
+      "plan1",
+      "baseline1",
+      "worktree1",
+      "fix1",
+      "verify1",
+      "plan2",
+      "baseline2",
+      "worktree2",
+      "fix2",
+      "verify2",
+      "plan3",
+      "baseline3",
+      "worktree3",
+      "fix3",
+      "verify3",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-setup",
+      "setup-plan1",
+      "plan1-baseline1",
+      "baseline1-worktree1",
+      "worktree1-fix1",
+      "fix1-verify1",
+      "verify1-plan2",
+      "plan2-baseline2",
+      "baseline2-worktree2",
+      "worktree2-fix2",
+      "fix2-verify2",
+      "verify2-plan3",
+      "plan3-baseline3",
+      "baseline3-worktree3",
+      "worktree3-fix3",
+      "fix3-verify3",
+      "verify3-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "runId": "2d730e93-5457-44d1-88bf-44c3546525ca"
+      },
+      "nodes": {
+        "input": {
+          "runId": "2d730e93-5457-44d1-88bf-44c3546525ca"
+        },
+        "setup": {
+          "id": "tool_call_06f72f34-6553-4ee4-8835-695bada59021",
+          "name": "setup",
+          "ok": true,
+          "content": {
+            "base": "be8ba5cc5a28c23d90490c26ff1ccc23de499a8a",
+            "phase": "plan",
+            "completed": []
+          },
+          "metadata": {
+            "durationMs": 763
+          }
+        },
+        "plan1": {
+          "id": "run_3556c805-957c-4df4-a3bd-f30ca0ba2c19",
+          "agentId": "Planner",
+          "sessionId": "session_1acea016-beb6-4934-9d4b-1d4ab50622ae",
+          "traceId": "trace_11f3fc50-05b2-4587-9e51-9286d614bce9",
+          "content": "NC-001: baseline",
+          "toolResults": [
+            {
+              "id": "43b9e0aa-a622-4a91-ab07-afa242ce4d89",
+              "name": "run_Planner",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+              },
+              "metadata": {
+                "durationMs": 1
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+            }
+          }
+        },
+        "baseline1": {
+          "id": "run_b2e7a22c-c651-40a3-8fd6-f544e8ff1c6d",
+          "agentId": "Verifier",
+          "sessionId": "session_0e0e7da3-976e-430b-92d5-c22570b17303",
+          "traceId": "trace_ea400bdf-33e7-420e-aa05-7cf0bf8fcdec",
+          "content": "NC-001: worktree",
+          "toolResults": [
+            {
+              "id": "d2bd1cd6-bc18-47db-a8ea-68a6a4b944f0",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+              },
+              "metadata": {
+                "durationMs": 1486
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Fixer",
+            "reason": "NC-001 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+            }
+          }
+        },
+        "worktree1": {
+          "id": "run_8badb3fe-3e81-4f78-8d5c-c0d3c226ea1a",
+          "agentId": "Fixer",
+          "sessionId": "session_6dbf60c5-30b0-4827-a0d4-3fdc01b717e2",
+          "traceId": "trace_efb035d2-746a-40bf-93ba-a7a311ba33e2",
+          "content": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"fix\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}",
+          "toolResults": [
+            {
+              "id": "41e41eb3-9ecc-49cf-872a-191cf21ede60",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"fix\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+              },
+              "metadata": {
+                "durationMs": 612
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0
+        },
+        "fix1": {
+          "id": "run_2d9f5efa-f43e-4858-b271-6691d96ed711",
+          "agentId": "Fixer",
+          "sessionId": "session_d6a04036-6e2f-485c-b840-273fe741fdf5",
+          "traceId": "trace_9a66c2d6-fad9-41e8-9a07-8d3267746143",
+          "content": "NC-001: verify",
+          "toolResults": [
+            {
+              "id": "3dbba21b-3838-4677-a061-9bccb5435fb0",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_ae4b2217-0b4f-446e-9fc5-24ac96d957ee\",\"action\":\"simulated edit already present\"}"
+              },
+              "metadata": {
+                "durationMs": 540
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_ae4b2217-0b4f-446e-9fc5-24ac96d957ee\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify1": {
+          "id": "run_3169d785-c6f5-40cb-be5f-7a4d51fc5878",
+          "agentId": "Verifier",
+          "sessionId": "session_99e78a88-60d5-40b2-9ae5-b5e2f62144c7",
+          "traceId": "trace_a71a5de9-c980-4fee-be3a-163c13a1c037",
+          "content": "NC-001: plan",
+          "toolResults": [
+            {
+              "id": "fe0e05cc-8327-4531-b238-f4cb1d52c71e",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"plan\"}"
+              },
+              "metadata": {
+                "durationMs": 4385
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Planner",
+            "reason": "NC-001 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"plan\"}"
+            }
+          }
+        },
+        "plan2": {
+          "id": "run_4eb3fa95-e3cd-4422-b471-a3ebb1a25292",
+          "agentId": "Planner",
+          "sessionId": "session_633f2c2f-3a05-403f-92f7-2df120a8cd15",
+          "traceId": "trace_508f0776-5903-474d-906c-dce8494a8850",
+          "content": "NC-002: baseline",
+          "toolResults": [
+            {
+              "id": "848f5744-c696-4c85-8255-57bd9e4897f7",
+              "name": "run_Planner",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+              },
+              "metadata": {
+                "durationMs": 1
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+            }
+          }
+        },
+        "baseline2": {
+          "id": "run_5db803da-a47e-4fd5-a3ca-685cb89d3b40",
+          "agentId": "Verifier",
+          "sessionId": "session_105aeff2-bcad-4e6f-9ecf-8af54656b676",
+          "traceId": "trace_7743db58-63d0-4c16-9f97-ba95ac2790d3",
+          "content": "NC-002: worktree",
+          "toolResults": [
+            {
+              "id": "ed36fc9b-5744-488e-a936-ace200aea4b5",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+              },
+              "metadata": {
+                "durationMs": 734
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Fixer",
+            "reason": "NC-002 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+            }
+          }
+        },
+        "worktree2": {
+          "id": "run_f8292433-8703-4faf-9746-3bd98605c0da",
+          "agentId": "Fixer",
+          "sessionId": "session_a703060d-9280-42e5-80ca-b66ad797c12c",
+          "traceId": "trace_022eca2d-4b35-4271-a242-8b19a851a9fc",
+          "content": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"fix\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}",
+          "toolResults": [
+            {
+              "id": "48d7402f-4b87-4937-951b-a81a37d79f5f",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"fix\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+              },
+              "metadata": {
+                "durationMs": 1215
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0
+        },
+        "fix2": {
+          "id": "run_d823026b-f717-49f0-b4c1-c55b69bf0948",
+          "agentId": "Fixer",
+          "sessionId": "session_df041d08-2ed1-4a24-9662-9f3937d5d9bc",
+          "traceId": "trace_170f12eb-e302-47c3-b82f-92cc703e1d3a",
+          "content": "NC-002: verify",
+          "toolResults": [
+            {
+              "id": "bd0d0224-80e3-4312-87e4-18efb7723561",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_345660e1-1792-4961-b16c-e0933cab15d2\",\"action\":\"simulated edit already present\"}"
+              },
+              "metadata": {
+                "durationMs": 535
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_345660e1-1792-4961-b16c-e0933cab15d2\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify2": {
+          "id": "run_234c15f3-7556-45e1-8be0-24766a92cd47",
+          "agentId": "Verifier",
+          "sessionId": "session_765b5d45-7deb-4636-9421-cdaf7ef69bb0",
+          "traceId": "trace_be5099d4-889e-4bed-a9e0-cfb45ca5f3a6",
+          "content": "NC-002: plan",
+          "toolResults": [
+            {
+              "id": "0335685b-04bd-4284-a191-bfd67e14697c",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+              },
+              "metadata": {
+                "durationMs": 1936
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Planner",
+            "reason": "NC-002 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+            }
+          }
+        },
+        "plan3": {
+          "id": "run_8412f72c-f87e-46ef-85ed-673d9346fde4",
+          "agentId": "Planner",
+          "sessionId": "session_6ccf494f-d3d0-496e-8010-5dd5dce729fa",
+          "traceId": "trace_27cc0bc1-6262-42dd-b686-b128fa6de75c",
+          "content": "NC-003: baseline",
+          "toolResults": [
+            {
+              "id": "8f49592b-2f85-49c2-83f4-aaab09ae6c4e",
+              "name": "run_Planner",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+              },
+              "metadata": {
+                "durationMs": 1
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+            }
+          }
+        },
+        "baseline3": {
+          "id": "run_781652ae-0a64-4d6c-a67a-c07db425ad54",
+          "agentId": "Verifier",
+          "sessionId": "session_e484fc9a-e707-42c1-b67b-d281e47629a3",
+          "traceId": "trace_dbc31efc-bd18-4036-bf16-c0d934bcdf95",
+          "content": "NC-003: worktree",
+          "toolResults": [
+            {
+              "id": "da968267-c0ab-4e0d-8c24-18a21a485371",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+              },
+              "metadata": {
+                "durationMs": 550
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Fixer",
+            "reason": "NC-003 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+            }
+          }
+        },
+        "worktree3": {
+          "id": "run_2165cc8a-3d20-4ad3-9045-bf94f3cad98b",
+          "agentId": "Fixer",
+          "sessionId": "session_c227d670-6159-4563-8f70-9ba46c10ff25",
+          "traceId": "trace_5479fbeb-a5a4-4048-aa1a-50349c5af075",
+          "content": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"fix\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}",
+          "toolResults": [
+            {
+              "id": "00e3ba20-6e2e-4119-88f7-a56f73b93059",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"fix\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+              },
+              "metadata": {
+                "durationMs": 522
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0
+        },
+        "fix3": {
+          "id": "run_5431c588-5afe-4c76-aae5-a9d8afb2026b",
+          "agentId": "Fixer",
+          "sessionId": "session_7bbb263f-1d6b-4beb-ae9c-6ec305c71ad7",
+          "traceId": "trace_06000822-61de-4625-acef-fd23f1598a2f",
+          "content": "NC-003: verify",
+          "toolResults": [
+            {
+              "id": "a9c6d46d-b246-4ab4-8b18-86865b33aee4",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_0ca6bc92-d0e0-485d-97cd-dd2344ea7f97\",\"action\":\"simulated edit already present\"}"
+              },
+              "metadata": {
+                "durationMs": 1465
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_0ca6bc92-d0e0-485d-97cd-dd2344ea7f97\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify3": {
+          "id": "run_255adc04-2641-43ff-8d3b-b8d02f6a5163",
+          "agentId": "Verifier",
+          "sessionId": "session_687f3a7a-309e-4f2d-96db-4b508733039f",
+          "traceId": "trace_0bda722e-4e27-4396-9b91-679f2e3e3336",
+          "content": "NC-003: report",
+          "toolResults": [
+            {
+              "id": "08e6c067-f0bd-4515-85ee-7e165751d8dd",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+              },
+              "metadata": {
+                "durationMs": 2347
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Reporter",
+            "reason": "NC-003 (report)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+            }
+          }
+        },
+        "report": {
+          "id": "run_7a19752a-eb59-4adf-8a4c-20aab5d77e98",
+          "agentId": "Reporter",
+          "sessionId": "session_79fea50c-df61-43b7-aba2-bb06d184139b",
+          "traceId": "trace_7f361f07-caf8-49de-b3a8-d1d5ca64112d",
+          "content": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}",
+          "toolResults": [
+            {
+              "id": "4b0b1dcd-7561-48e6-9606-92f43822d53d",
+              "name": "run_Reporter",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+              },
+              "metadata": {
+                "durationMs": 3
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0
+        },
+        "final": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T16:54:50.743Z",
+          "endedAt": "2026-12-21T16:54:50.754Z",
+          "input": {
+            "runId": "2d730e93-5457-44d1-88bf-44c3546525ca"
+          },
+          "output": {
+            "runId": "2d730e93-5457-44d1-88bf-44c3546525ca"
+          }
+        },
+        {
+          "nodeId": "setup",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T16:55:08.135Z",
+          "endedAt": "2026-12-21T16:55:08.914Z",
+          "input": {
+            "runId": "2d730e93-5457-44d1-88bf-44c3546525ca"
+          },
+          "output": {
+            "id": "tool_call_06f72f34-6553-4ee4-8835-695bada59021",
+            "name": "setup",
+            "ok": true,
+            "content": {
+              "base": "be8ba5cc5a28c23d90490c26ff1ccc23de499a8a",
+              "phase": "plan",
+              "completed": []
+            },
+            "metadata": {
+              "durationMs": 763
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "plan1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T16:55:27.427Z",
+          "endedAt": "2026-12-21T16:55:27.919Z",
+          "input": {
+            "base": "be8ba5cc5a28c23d90490c26ff1ccc23de499a8a",
+            "phase": "plan",
+            "completed": []
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "baseline1",
+              "update": {
+                "id": "run_3556c805-957c-4df4-a3bd-f30ca0ba2c19",
+                "agentId": "Planner",
+                "sessionId": "session_1acea016-beb6-4934-9d4b-1d4ab50622ae",
+                "traceId": "trace_11f3fc50-05b2-4587-9e51-9286d614bce9",
+                "content": "NC-001: baseline",
+                "toolResults": [
+                  {
+                    "id": "43b9e0aa-a622-4a91-ab07-afa242ce4d89",
+                    "name": "run_Planner",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 1
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-001 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+                  }
+                }
+              },
+              "payload": {
+                "baseline1": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-001 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_3556c805-957c-4df4-a3bd-f30ca0ba2c19",
+          "runtimeTraceId": "trace_11f3fc50-05b2-4587-9e51-9286d614bce9"
+        },
+        {
+          "nodeId": "baseline1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-21T16:55:47.214Z",
+          "endedAt": "2026-12-21T16:55:49.180Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "worktree1",
+              "update": {
+                "id": "run_b2e7a22c-c651-40a3-8fd6-f544e8ff1c6d",
+                "agentId": "Verifier",
+                "sessionId": "session_0e0e7da3-976e-430b-92d5-c22570b17303",
+                "traceId": "trace_ea400bdf-33e7-420e-aa05-7cf0bf8fcdec",
+                "content": "NC-001: worktree",
+                "toolResults": [
+                  {
+                    "id": "d2bd1cd6-bc18-47db-a8ea-68a6a4b944f0",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                    },
+                    "metadata": {
+                      "durationMs": 1486
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-001 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                  }
+                }
+              },
+              "payload": {
+                "worktree1": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-001 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_b2e7a22c-c651-40a3-8fd6-f544e8ff1c6d",
+          "runtimeTraceId": "trace_ea400bdf-33e7-420e-aa05-7cf0bf8fcdec"
+        },
+        {
+          "nodeId": "worktree1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-21T16:56:02.630Z",
+          "endedAt": "2026-12-21T16:56:03.440Z",
+          "input": {
+            "toAgentId": "Fixer",
+            "reason": "NC-001 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+            }
+          },
+          "output": {
+            "id": "run_8badb3fe-3e81-4f78-8d5c-c0d3c226ea1a",
+            "agentId": "Fixer",
+            "sessionId": "session_6dbf60c5-30b0-4827-a0d4-3fdc01b717e2",
+            "traceId": "trace_efb035d2-746a-40bf-93ba-a7a311ba33e2",
+            "content": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"fix\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}",
+            "toolResults": [
+              {
+                "id": "41e41eb3-9ecc-49cf-872a-191cf21ede60",
+                "name": "run_Fixer",
+                "ok": true,
+                "content": {
+                  "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"fix\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                },
+                "metadata": {
+                  "durationMs": 612
+                }
+              }
+            ],
+            "learningItems": 1,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_8badb3fe-3e81-4f78-8d5c-c0d3c226ea1a",
+          "runtimeTraceId": "trace_efb035d2-746a-40bf-93ba-a7a311ba33e2"
+        },
+        {
+          "nodeId": "fix1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-21T16:56:10.292Z",
+          "endedAt": "2026-12-21T16:56:11.034Z",
+          "input": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"fix\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}",
+          "output": {
+            "omegaCommand": {
+              "goto": "verify1",
+              "update": {
+                "id": "run_2d9f5efa-f43e-4858-b271-6691d96ed711",
+                "agentId": "Fixer",
+                "sessionId": "session_d6a04036-6e2f-485c-b840-273fe741fdf5",
+                "traceId": "trace_9a66c2d6-fad9-41e8-9a07-8d3267746143",
+                "content": "NC-001: verify",
+                "toolResults": [
+                  {
+                    "id": "3dbba21b-3838-4677-a061-9bccb5435fb0",
+                    "name": "run_Fixer",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_ae4b2217-0b4f-446e-9fc5-24ac96d957ee\",\"action\":\"simulated edit already present\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 540
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-001 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_ae4b2217-0b4f-446e-9fc5-24ac96d957ee\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              },
+              "payload": {
+                "verify1": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-001 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_ae4b2217-0b4f-446e-9fc5-24ac96d957ee\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_2d9f5efa-f43e-4858-b271-6691d96ed711",
+          "runtimeTraceId": "trace_9a66c2d6-fad9-41e8-9a07-8d3267746143"
+        },
+        {
+          "nodeId": "verify1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-21T16:56:25.993Z",
+          "endedAt": "2026-12-21T16:56:30.785Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_ae4b2217-0b4f-446e-9fc5-24ac96d957ee\",\"action\":\"simulated edit already present\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "plan2",
+              "update": {
+                "id": "run_3169d785-c6f5-40cb-be5f-7a4d51fc5878",
+                "agentId": "Verifier",
+                "sessionId": "session_99e78a88-60d5-40b2-9ae5-b5e2f62144c7",
+                "traceId": "trace_a71a5de9-c980-4fee-be3a-163c13a1c037",
+                "content": "NC-001: plan",
+                "toolResults": [
+                  {
+                    "id": "fe0e05cc-8327-4531-b238-f4cb1d52c71e",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"plan\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 4385
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Planner",
+                  "reason": "NC-001 (plan)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"plan\"}"
+                  }
+                }
+              },
+              "payload": {
+                "plan2": {
+                  "toAgentId": "Planner",
+                  "reason": "NC-001 (plan)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"plan\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_3169d785-c6f5-40cb-be5f-7a4d51fc5878",
+          "runtimeTraceId": "trace_a71a5de9-c980-4fee-be3a-163c13a1c037"
+        },
+        {
+          "nodeId": "plan2",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-21T16:56:45.482Z",
+          "endedAt": "2026-12-21T16:56:45.897Z",
+          "input": {
+            "toAgentId": "Planner",
+            "reason": "NC-001 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"plan\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "baseline2",
+              "update": {
+                "id": "run_4eb3fa95-e3cd-4422-b471-a3ebb1a25292",
+                "agentId": "Planner",
+                "sessionId": "session_633f2c2f-3a05-403f-92f7-2df120a8cd15",
+                "traceId": "trace_508f0776-5903-474d-906c-dce8494a8850",
+                "content": "NC-002: baseline",
+                "toolResults": [
+                  {
+                    "id": "848f5744-c696-4c85-8255-57bd9e4897f7",
+                    "name": "run_Planner",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 1
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-002 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+                  }
+                }
+              },
+              "payload": {
+                "baseline2": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-002 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_4eb3fa95-e3cd-4422-b471-a3ebb1a25292",
+          "runtimeTraceId": "trace_508f0776-5903-474d-906c-dce8494a8850"
+        },
+        {
+          "nodeId": "baseline2",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-21T16:56:57.461Z",
+          "endedAt": "2026-12-21T16:56:58.411Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "worktree2",
+              "update": {
+                "id": "run_5db803da-a47e-4fd5-a3ca-685cb89d3b40",
+                "agentId": "Verifier",
+                "sessionId": "session_105aeff2-bcad-4e6f-9ecf-8af54656b676",
+                "traceId": "trace_7743db58-63d0-4c16-9f97-ba95ac2790d3",
+                "content": "NC-002: worktree",
+                "toolResults": [
+                  {
+                    "id": "ed36fc9b-5744-488e-a936-ace200aea4b5",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                    },
+                    "metadata": {
+                      "durationMs": 734
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-002 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                  }
+                }
+              },
+              "payload": {
+                "worktree2": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-002 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_5db803da-a47e-4fd5-a3ca-685cb89d3b40",
+          "runtimeTraceId": "trace_7743db58-63d0-4c16-9f97-ba95ac2790d3"
+        },
+        {
+          "nodeId": "worktree2",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-21T16:57:13.792Z",
+          "endedAt": "2026-12-21T16:57:15.479Z",
+          "input": {
+            "toAgentId": "Fixer",
+            "reason": "NC-002 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+            }
+          },
+          "output": {
+            "id": "run_f8292433-8703-4faf-9746-3bd98605c0da",
+            "agentId": "Fixer",
+            "sessionId": "session_a703060d-9280-42e5-80ca-b66ad797c12c",
+            "traceId": "trace_022eca2d-4b35-4271-a242-8b19a851a9fc",
+            "content": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"fix\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}",
+            "toolResults": [
+              {
+                "id": "48d7402f-4b87-4937-951b-a81a37d79f5f",
+                "name": "run_Fixer",
+                "ok": true,
+                "content": {
+                  "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"fix\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                },
+                "metadata": {
+                  "durationMs": 1215
+                }
+              }
+            ],
+            "learningItems": 1,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_f8292433-8703-4faf-9746-3bd98605c0da",
+          "runtimeTraceId": "trace_022eca2d-4b35-4271-a242-8b19a851a9fc"
+        },
+        {
+          "nodeId": "fix2",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-21T16:57:29.570Z",
+          "endedAt": "2026-12-21T16:57:30.306Z",
+          "input": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"fix\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}",
+          "output": {
+            "omegaCommand": {
+              "goto": "verify2",
+              "update": {
+                "id": "run_d823026b-f717-49f0-b4c1-c55b69bf0948",
+                "agentId": "Fixer",
+                "sessionId": "session_df041d08-2ed1-4a24-9662-9f3937d5d9bc",
+                "traceId": "trace_170f12eb-e302-47c3-b82f-92cc703e1d3a",
+                "content": "NC-002: verify",
+                "toolResults": [
+                  {
+                    "id": "bd0d0224-80e3-4312-87e4-18efb7723561",
+                    "name": "run_Fixer",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_345660e1-1792-4961-b16c-e0933cab15d2\",\"action\":\"simulated edit already present\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 535
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-002 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_345660e1-1792-4961-b16c-e0933cab15d2\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              },
+              "payload": {
+                "verify2": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-002 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_345660e1-1792-4961-b16c-e0933cab15d2\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_d823026b-f717-49f0-b4c1-c55b69bf0948",
+          "runtimeTraceId": "trace_170f12eb-e302-47c3-b82f-92cc703e1d3a"
+        },
+        {
+          "nodeId": "verify2",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 11,
+          "startedAt": "2026-12-21T16:57:38.000Z",
+          "endedAt": "2026-12-21T16:57:40.150Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_345660e1-1792-4961-b16c-e0933cab15d2\",\"action\":\"simulated edit already present\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "plan3",
+              "update": {
+                "id": "run_234c15f3-7556-45e1-8be0-24766a92cd47",
+                "agentId": "Verifier",
+                "sessionId": "session_765b5d45-7deb-4636-9421-cdaf7ef69bb0",
+                "traceId": "trace_be5099d4-889e-4bed-a9e0-cfb45ca5f3a6",
+                "content": "NC-002: plan",
+                "toolResults": [
+                  {
+                    "id": "0335685b-04bd-4284-a191-bfd67e14697c",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 1936
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Planner",
+                  "reason": "NC-002 (plan)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+                  }
+                }
+              },
+              "payload": {
+                "plan3": {
+                  "toAgentId": "Planner",
+                  "reason": "NC-002 (plan)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_234c15f3-7556-45e1-8be0-24766a92cd47",
+          "runtimeTraceId": "trace_be5099d4-889e-4bed-a9e0-cfb45ca5f3a6"
+        },
+        {
+          "nodeId": "plan3",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 12,
+          "startedAt": "2026-12-21T16:57:46.395Z",
+          "endedAt": "2026-12-21T16:57:46.600Z",
+          "input": {
+            "toAgentId": "Planner",
+            "reason": "NC-002 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "baseline3",
+              "update": {
+                "id": "run_8412f72c-f87e-46ef-85ed-673d9346fde4",
+                "agentId": "Planner",
+                "sessionId": "session_6ccf494f-d3d0-496e-8010-5dd5dce729fa",
+                "traceId": "trace_27cc0bc1-6262-42dd-b686-b128fa6de75c",
+                "content": "NC-003: baseline",
+                "toolResults": [
+                  {
+                    "id": "8f49592b-2f85-49c2-83f4-aaab09ae6c4e",
+                    "name": "run_Planner",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 1
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-003 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+                  }
+                }
+              },
+              "payload": {
+                "baseline3": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-003 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_8412f72c-f87e-46ef-85ed-673d9346fde4",
+          "runtimeTraceId": "trace_27cc0bc1-6262-42dd-b686-b128fa6de75c"
+        },
+        {
+          "nodeId": "baseline3",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 13,
+          "startedAt": "2026-12-21T16:57:52.884Z",
+          "endedAt": "2026-12-21T16:57:53.636Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "worktree3",
+              "update": {
+                "id": "run_781652ae-0a64-4d6c-a67a-c07db425ad54",
+                "agentId": "Verifier",
+                "sessionId": "session_e484fc9a-e707-42c1-b67b-d281e47629a3",
+                "traceId": "trace_dbc31efc-bd18-4036-bf16-c0d934bcdf95",
+                "content": "NC-003: worktree",
+                "toolResults": [
+                  {
+                    "id": "da968267-c0ab-4e0d-8c24-18a21a485371",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                    },
+                    "metadata": {
+                      "durationMs": 550
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-003 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                  }
+                }
+              },
+              "payload": {
+                "worktree3": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-003 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_781652ae-0a64-4d6c-a67a-c07db425ad54",
+          "runtimeTraceId": "trace_dbc31efc-bd18-4036-bf16-c0d934bcdf95"
+        },
+        {
+          "nodeId": "worktree3",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 14,
+          "startedAt": "2026-12-21T16:57:59.874Z",
+          "endedAt": "2026-12-21T16:58:00.590Z",
+          "input": {
+            "toAgentId": "Fixer",
+            "reason": "NC-003 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+            }
+          },
+          "output": {
+            "id": "run_2165cc8a-3d20-4ad3-9045-bf94f3cad98b",
+            "agentId": "Fixer",
+            "sessionId": "session_c227d670-6159-4563-8f70-9ba46c10ff25",
+            "traceId": "trace_5479fbeb-a5a4-4048-aa1a-50349c5af075",
+            "content": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"fix\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}",
+            "toolResults": [
+              {
+                "id": "00e3ba20-6e2e-4119-88f7-a56f73b93059",
+                "name": "run_Fixer",
+                "ok": true,
+                "content": {
+                  "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"fix\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+                },
+                "metadata": {
+                  "durationMs": 522
+                }
+              }
+            ],
+            "learningItems": 1,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_2165cc8a-3d20-4ad3-9045-bf94f3cad98b",
+          "runtimeTraceId": "trace_5479fbeb-a5a4-4048-aa1a-50349c5af075"
+        },
+        {
+          "nodeId": "fix3",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 15,
+          "startedAt": "2026-12-21T16:58:07.410Z",
+          "endedAt": "2026-12-21T16:58:09.415Z",
+          "input": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"fix\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}",
+          "output": {
+            "omegaCommand": {
+              "goto": "verify3",
+              "update": {
+                "id": "run_5431c588-5afe-4c76-aae5-a9d8afb2026b",
+                "agentId": "Fixer",
+                "sessionId": "session_7bbb263f-1d6b-4beb-ae9c-6ec305c71ad7",
+                "traceId": "trace_06000822-61de-4625-acef-fd23f1598a2f",
+                "content": "NC-003: verify",
+                "toolResults": [
+                  {
+                    "id": "a9c6d46d-b246-4ab4-8b18-86865b33aee4",
+                    "name": "run_Fixer",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_0ca6bc92-d0e0-485d-97cd-dd2344ea7f97\",\"action\":\"simulated edit already present\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 1465
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-003 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_0ca6bc92-d0e0-485d-97cd-dd2344ea7f97\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              },
+              "payload": {
+                "verify3": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-003 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_0ca6bc92-d0e0-485d-97cd-dd2344ea7f97\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_5431c588-5afe-4c76-aae5-a9d8afb2026b",
+          "runtimeTraceId": "trace_06000822-61de-4625-acef-fd23f1598a2f"
+        },
+        {
+          "nodeId": "verify3",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 16,
+          "startedAt": "2026-12-21T16:58:19.312Z",
+          "endedAt": "2026-12-21T16:58:21.854Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_0ca6bc92-d0e0-485d-97cd-dd2344ea7f97\",\"action\":\"simulated edit already present\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "report",
+              "update": {
+                "id": "run_255adc04-2641-43ff-8d3b-b8d02f6a5163",
+                "agentId": "Verifier",
+                "sessionId": "session_687f3a7a-309e-4f2d-96db-4b508733039f",
+                "traceId": "trace_0bda722e-4e27-4396-9b91-679f2e3e3336",
+                "content": "NC-003: report",
+                "toolResults": [
+                  {
+                    "id": "08e6c067-f0bd-4515-85ee-7e165751d8dd",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 2347
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Reporter",
+                  "reason": "NC-003 (report)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+                  }
+                }
+              },
+              "payload": {
+                "report": {
+                  "toAgentId": "Reporter",
+                  "reason": "NC-003 (report)",
+                  "payload": {
+                    "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_255adc04-2641-43ff-8d3b-b8d02f6a5163",
+          "runtimeTraceId": "trace_0bda722e-4e27-4396-9b91-679f2e3e3336"
+        },
+        {
+          "nodeId": "report",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 17,
+          "startedAt": "2026-12-21T16:58:27.992Z",
+          "endedAt": "2026-12-21T16:58:28.203Z",
+          "input": {
+            "toAgentId": "Reporter",
+            "reason": "NC-003 (report)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+            }
+          },
+          "output": {
+            "id": "run_7a19752a-eb59-4adf-8a4c-20aab5d77e98",
+            "agentId": "Reporter",
+            "sessionId": "session_79fea50c-df61-43b7-aba2-bb06d184139b",
+            "traceId": "trace_7f361f07-caf8-49de-b3a8-d1d5ca64112d",
+            "content": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}",
+            "toolResults": [
+              {
+                "id": "4b0b1dcd-7561-48e6-9606-92f43822d53d",
+                "name": "run_Reporter",
+                "ok": true,
+                "content": {
+                  "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+                },
+                "metadata": {
+                  "durationMs": 3
+                }
+              }
+            ],
+            "learningItems": 1,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_7a19752a-eb59-4adf-8a4c-20aab5d77e98",
+          "runtimeTraceId": "trace_7f361f07-caf8-49de-b3a8-d1d5ca64112d"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 18,
+          "startedAt": "2026-12-21T16:58:34.044Z",
+          "endedAt": "2026-12-21T16:58:34.050Z",
+          "input": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}",
+          "output": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+        }
+      ],
+      "commandPayloads": {
+        "plan1": {
+          "baseline1": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+            }
+          }
+        },
+        "baseline1": {
+          "worktree1": {
+            "toAgentId": "Fixer",
+            "reason": "NC-001 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+            }
+          }
+        },
+        "fix1": {
+          "verify1": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_ae4b2217-0b4f-446e-9fc5-24ac96d957ee\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify1": {
+          "plan2": {
+            "toAgentId": "Planner",
+            "reason": "NC-001 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"plan\"}"
+            }
+          }
+        },
+        "plan2": {
+          "baseline2": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+            }
+          }
+        },
+        "baseline2": {
+          "worktree2": {
+            "toAgentId": "Fixer",
+            "reason": "NC-002 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+            }
+          }
+        },
+        "fix2": {
+          "verify2": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_345660e1-1792-4961-b16c-e0933cab15d2\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify2": {
+          "plan3": {
+            "toAgentId": "Planner",
+            "reason": "NC-002 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+            }
+          }
+        },
+        "plan3": {
+          "baseline3": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+            }
+          }
+        },
+        "baseline3": {
+          "worktree3": {
+            "toAgentId": "Fixer",
+            "reason": "NC-003 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true}}"
+            }
+          }
+        },
+        "fix3": {
+          "verify3": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true},\"session\":\"subagent_session_0ca6bc92-d0e0-485d-97cd-dd2344ea7f97\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify3": {
+          "report": {
+            "toAgentId": "Reporter",
+            "reason": "NC-003 (report)",
+            "payload": {
+              "packet": "{\"base\":\"be8ba5cc5a28c23d90490c26ff1ccc23de499a8a\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"Permitted edit; 5/5 tests passed\"}],\"phase\":\"report\"}"
+            }
+          }
+        }
+      }
+    },
+    "graphFingerprint": "3aadc7ef1fb654f087c28c176cd4c3dff3aa1e9c036520ccb103a40a19201a65"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "simulation": true,
+  "id": "NC-001",
+  "branch": "night-crew/NC-001",
+  "status": "accepted",
+  "reason": "Permitted edit; 5/5 tests passed",
+  "title": "Remove the redundant boolean conditional",
+  "base": "be8ba5cc5a28c23d90490c26ff1ccc23de499a8a",
+  "worktree": "worktrees/NC-001",
+  "session": "subagent_session_ae4b2217-0b4f-446e-9fc5-24ac96d957ee",
+  "action": "simulated edit already present",
+  "before": {
+    "names": [
+      "active preserves both boolean values",
+      "admission includes age 18",
+      "admission rejects minors",
+      "admission includes adults",
+      "greeting includes the name"
+    ],
+    "passed": 5,
+    "failed": [],
+    "ok": true
+  },
+  "after": {
+    "names": [
+      "active preserves both boolean values",
+      "admission includes age 18",
+      "admission rejects minors",
+      "admission includes adults",
+      "greeting includes the name"
+    ],
+    "passed": 5,
+    "failed": [],
+    "ok": true
+  },
+  "diff": "diff --git a/active.ts b/active.ts\nindex 0f168f8..d9fd08c 100644\n--- a/active.ts\n+++ b/active.ts\n@@ -1,3 +1,3 @@\n export function isActive(enabled: boolean) {\n-  return enabled === true ? true : false;\n+  return enabled === true;\n }"
+}

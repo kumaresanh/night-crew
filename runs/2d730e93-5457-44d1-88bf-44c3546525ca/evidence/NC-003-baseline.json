@@ -1,0 +1,12 @@
+{
+  "names": [
+    "active preserves both boolean values",
+    "admission includes age 18",
+    "admission rejects minors",
+    "admission includes adults",
+    "greeting includes the name"
+  ],
+  "passed": 5,
+  "failed": [],
+  "ok": true
+}

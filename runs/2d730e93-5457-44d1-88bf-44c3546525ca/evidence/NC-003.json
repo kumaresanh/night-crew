@@ -1,0 +1,37 @@
+{
+  "simulation": true,
+  "id": "NC-003",
+  "branch": "night-crew/NC-003",
+  "status": "accepted",
+  "reason": "Permitted edit; 5/5 tests passed",
+  "title": "Use a constant for the unchanged greeting",
+  "base": "be8ba5cc5a28c23d90490c26ff1ccc23de499a8a",
+  "worktree": "worktrees/NC-003",
+  "session": "subagent_session_0ca6bc92-d0e0-485d-97cd-dd2344ea7f97",
+  "action": "simulated edit already present",
+  "before": {
+    "names": [
+      "active preserves both boolean values",
+      "admission includes age 18",
+      "admission rejects minors",
+      "admission includes adults",
+      "greeting includes the name"
+    ],
+    "passed": 5,
+    "failed": [],
+    "ok": true
+  },
+  "after": {
+    "names": [
+      "active preserves both boolean values",
+      "admission includes age 18",
+      "admission rejects minors",
+      "admission includes adults",
+      "greeting includes the name"
+    ],
+    "passed": 5,
+    "failed": [],
+    "ok": true
+  },
+  "diff": "diff --git a/greeting.ts b/greeting.ts\nindex 2ff3009..045f01f 100644\n--- a/greeting.ts\n+++ b/greeting.ts\n@@ -1,4 +1,4 @@\n export function greet(name: string) {\n-  let greeting = `Hello, ${name}`;\n+  const greeting = `Hello, ${name}`;\n   return greeting;\n }"
+}

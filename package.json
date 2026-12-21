@@ -9,6 +9,7 @@
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test --test-concurrency=2 --test-reporter=spec dist/tests/*.test.js",
     "demo": "npm run build && node dist/src/index.js demo",
+    "kill-test": "npm run build && node dist/src/checks/kill-test.js",
     "resume": "npm run build && node dist/src/index.js resume"
   },
   "dependencies": {

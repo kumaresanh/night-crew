@@ -20,18 +20,24 @@ const roles = {
   Fixer: ['Verifier', 'Planner', 'Reporter'], Reporter: [],
 };
 
-function crew(dir: string, run: Run) {
+function crew(dir: string, run: Run, afterEffect: () => Promise<void>) {
   const providers = new ProviderRegistry();
   const tools = new ToolRegistry();
   tools.register(tool({ name: 'setup', description: 'Initialize the sample repo', inputSchema: {},
-    execute: async () => ({ base: await prepareRepo(dir, run.limits.maxRetries), phase: 'plan', completed: [] }) }));
+    execute: async () => {
+      const base = await prepareRepo(dir, run.limits.maxRetries);
+      await afterEffect();
+      return { base, phase: 'plan', completed: [] };
+    } }));
   const agents = Object.entries(roles).map(([name, handoffs]) => {
     const action = tool({ name: `run_${name}`, description: `Execute one ${name} operation`,
       inputSchema: { packet: 'string' }, async execute({ packet }) {
         if (typeof packet !== 'string') throw new Error('Missing agent input');
         const work: Packet = JSON.parse(packet);
         if (owner[work.phase] !== name) throw new Error(`Wrong agent for ${work.phase}`);
-        return { packet: JSON.stringify(await perform(dir, run, work)) };
+        const result = await perform(dir, run, work);
+        await afterEffect();
+        return { packet: JSON.stringify(result) };
       } });
     tools.register(action);
     // Like scriptedModel, but selected by the incoming message rather than a volatile turn counter.
@@ -93,13 +99,25 @@ export async function night(dir: string, start?: Run, pauseAfter?: string) {
   const { run, checkpoint } = restore(dir);
   if (checkpoint?.phase === 'finished') return 'succeeded';
   if (!start) log(dir, 'resume', { next: checkpoint?.nextNodeIds });
-  const team = crew(dir, run);
+  // Only an IPC test parent can hold a node open. Never manufacture or rewind a checkpoint.
+  let active: string | undefined;
+  async function crashPoint() {
+    if (!process.send || !active || process.env.NIGHT_CREW_KILL_STEP !== active) return;
+    process.send({ runId: run.id, nodeId: active });
+    await new Promise<void>(() => setTimeout(() => process.exit(2), 30000));
+  }
+  const team = crew(dir, run, crashPoint);
   const workflow = graph(run, team.agents);
   // The only tool node is repeatable repository setup. Agent boundaries use workflow checkpoints.
   const runner = new AgentWorkflowRunner({ ...team, maxConcurrency: 1, journal: false,
     breakpoints: pauseAfter ? { after: [pauseAfter] } : undefined,
-    onEvent(event) {
+    async onEvent(event) {
       logStep(dir, event);
+      if (event.kind === 'workflow.step.started') {
+        active = event.nodeId;
+        // Built-in input/output nodes have no tool body or side effects.
+        if (active === 'input' || active === 'final') await crashPoint();
+      }
       if (event.kind === 'workflow.checkpointed' && event.checkpoint && event.checkpoint.phase !== 'failed') {
         persist(dir, run, event.checkpoint);
       }
