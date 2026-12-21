@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { baseline, verify } from '../agents/verifier.js';
+import { describeAttempt } from '../real/report.js';
 import { tirion } from '../real/tirion.js';
 import { issues } from '../simulation/issues.js';
 import { prepareRepo, prepareTree } from '../tools/git.js';
@@ -17,5 +18,7 @@ const root = prepareTree(dir, issue, base);
 const attempts = await tirion(dir, root, { ...issue, rule: 'simulated/mutable-binding', message: issue.title, line: 2 }, 0, Date.now() + 600000);
 const outcome = attempts[0].reason === 'done' ? verify(dir, issue, base, before, 60000) : undefined;
 save(join(dir, 'smoke.json'), JSON.stringify({ fixture: true, fixer: 'tirion', base, before, attempts, outcome }, null, 2));
-console.log(attempts, outcome?.status);
+const summary = `${describeAttempt(attempts[0])}\nVerifier: ${outcome?.status ?? 'not run'} — ${outcome?.reason ?? attempts[0].reason}`;
+save(join(dir, 'smoke.md'), `# Real Tirion · simulated fixture\n\n${summary}\n`);
+console.log(summary);
 if (outcome?.status !== 'accepted') process.exitCode = 1;

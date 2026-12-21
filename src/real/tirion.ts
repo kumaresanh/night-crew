@@ -5,7 +5,16 @@ import { childEnv } from '../tools/coverage.js';
 import { log, save } from '../tools/logger.js';
 import type { Issue } from './cloud.js';
 
+type Usage = {
+  inputTokens?: number; outputTokens?: number; cachedInputTokens?: number;
+  estimatedMicros?: number; subscriptionMicros?: number;
+};
+type Result = {
+  model_steps?: number; effective_model?: string; duration_ms?: number; elapsed_ms?: number; cost_usd?: number;
+  usage?: { session?: Record<string, unknown>; turn?: Record<string, unknown>; pricing_status?: { billing?: string }[] };
+};
 export type Attempt = {
+  model?: string; billing?: string; turn?: Usage; sessionUsage?: Usage;
   session: string; exit: number; reason: string; requests?: number; costUSD?: number;
   durationMs?: number; elapsedMs: number; limit: boolean; resultFile: string;
 };
@@ -37,6 +46,23 @@ function number(value: unknown) {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : undefined;
 }
 
+function usage(data?: Record<string, unknown>): Usage | undefined {
+  if (!data) return;
+  return { inputTokens: number(data.input_tokens), outputTokens: number(data.output_tokens),
+    cachedInputTokens: number(data.cached_input_tokens), estimatedMicros: number(data.estimated_usd_micros),
+    subscriptionMicros: number(data.subscription_covered_usd_micros) };
+}
+
+export function accounting(data: Result, elapsedMs: number) {
+  const turn = usage(data.usage?.turn), sessionUsage = usage(data.usage?.session);
+  const micros = sessionUsage?.estimatedMicros ?? turn?.estimatedMicros;
+  const legacy = number(data.usage?.session?.cost_usd ?? data.usage?.session?.estimated_cost_usd ?? data.cost_usd);
+  const billing = [...new Set(data.usage?.pricing_status?.map(row => row.billing).filter(Boolean))].join(', ');
+  return { elapsedMs, turn, sessionUsage, billing, model: data.effective_model, requests: number(data.model_steps),
+    durationMs: number(data.duration_ms ?? data.elapsed_ms) ?? elapsedMs,
+    costUSD: micros === undefined ? legacy : micros / 1_000_000 };
+}
+
 type Task = Pick<Issue, 'id' | 'rule' | 'message' | 'file' | 'line'>;
 type Cli = [command: string, ...args: string[]];
 
@@ -63,9 +89,8 @@ async function launch(root: string, issue: Task, path: string, requests: number,
     let reason = classify(exit, diagnostics);
     if (reason === 'done' && (data.exit_code !== 0 || data.outcome?.status !== 'completed' || status !== 'succeeded')) reason = 'Missing successful Tirion result';
     if (exit) save(`${path}.diagnostics.txt`, diagnostics);
-    return { session: session.id, exit, reason, limit: reason === 'model limit reached', elapsedMs: Date.now() - start,
-      resultFile: path.split(/[\\/]/).at(-1)!, requests: number(data.model_steps),
-      durationMs: number(data.duration_ms ?? data.elapsed_ms), costUSD: number(data.usage?.session?.cost_usd ?? data.usage?.session?.estimated_cost_usd ?? data.cost_usd) };
+    return { session: session.id, exit, reason, limit: reason === 'model limit reached', ...accounting(data, Date.now() - start),
+      resultFile: path.split(/[\\/]/).at(-1)! };
   } finally {
     supervisor.dispose();
   }

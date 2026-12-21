@@ -4,6 +4,7 @@ import { save } from '../tools/logger.js';
 import type { Check, Outcome } from '../tools/proof.js';
 import type { TestSummary } from '../tools/tests.js';
 import type { Packet, Run } from '../types.js';
+import type { Attempt } from './tirion.js';
 import type { Evidence } from './operations.js';
 import { baselineEvidence, load, type Plan } from './prepare.js';
 
@@ -12,9 +13,22 @@ function escape(text: string) {
 }
 const count = (t?: TestSummary) => t ? `${t.passed} passed / ${t.failed.length} failed / ${t.pending?.length ?? 0} pending` : 'not run';
 
+export function describeAttempt(a: Attempt) {
+  const label = a.billing === 'subscription' ? 'local estimate, covered by subscription' : 'local estimate';
+  const rows = [`Tirion: ${a.reason}; ${a.model ?? 'unknown model'}; ${a.requests ?? '?'} steps; ${a.elapsedMs} ms wall`];
+  for (const [name, usage] of [['Session', a.sessionUsage], ['Turn', a.turn]] as const) {
+    if (!usage) continue;
+    const tokens = `${usage.inputTokens ?? '?'} input, ${usage.outputTokens ?? '?'} output, ${usage.cachedInputTokens ?? '?'} cached input`;
+    const usd = usage.estimatedMicros === undefined ? 'cost unavailable' : `$${(usage.estimatedMicros / 1e6).toFixed(6)} (${label})`;
+    rows.push(`${name}: ${tokens} tokens; ${usd}`);
+  }
+  if (!a.sessionUsage && !a.turn) rows.push(a.costUSD === undefined ? 'cost unavailable' : '$' + a.costUSD);
+  return rows.join('\n');
+}
+
 function card(item: Evidence, before?: TestSummary) {
   const checks = item.checks?.map(check => `${check.ok ? 'PASS' : 'FAIL'} ${check.name}: ${check.detail}`) ?? [];
-  const attempts = item.attempts?.map(a => `Tirion: ${a.reason}; ${a.requests ?? '?'} requests; ${a.durationMs ?? a.elapsedMs} ms${a.durationMs === undefined ? ' wall' : ''}; ${a.costUSD === undefined ? 'cost unavailable' : '$' + a.costUSD}`);
+  const attempts = item.attempts?.map(describeAttempt);
   const { issue, after } = item;
   const changed = item.checks?.find(c => c.name === 'Diff budget')?.raw;
   return [issue.message, item.reason, `Tests: ${count(before)} → ${count(after)}`,

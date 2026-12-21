@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "outcome": { "status": "completed" },
+  "exit_code": 0,
+  "effective_model": "gpt-6.3-astra",
+  "model_steps": 3,
+  "usage": {
+    "pricing_status": [{ "billing": "subscription", "usd_origin": "local_estimate" }],
+    "turn": {
+      "input_tokens": 26774,
+      "output_tokens": 232,
+      "cached_input_tokens": 17500,
+      "estimated_usd_micros": 90471,
+      "subscription_covered_usd_micros": 90471
+    },
+    "session": {
+      "input_tokens": 28805,
+      "output_tokens": 256,
+      "cached_input_tokens": 17500,
+      "estimated_usd_micros": 90686,
+      "subscription_covered_usd_micros": 90686
+    }
+  }
+}

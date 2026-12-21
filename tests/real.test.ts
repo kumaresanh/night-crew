@@ -1,13 +1,29 @@
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { LocalSonarJsSource } from '../src/real/local.js';
-import { classify, prompt } from '../src/real/tirion.js';
+import { describeAttempt } from '../src/real/report.js';
+import { accounting, classify, prompt } from '../src/real/tirion.js';
 import { plan, type Target } from '../src/real/target.js';
 import { scanProblem } from '../src/tools/proof.js';
 import { hiding, patchLines, protectedPath } from '../src/tools/safety.js';
 import { testDir } from './sample.js';
+
+test('reviewer 00587a77 redacted result: distinguish subscription estimates, turn and whole session', () => {
+  const data = JSON.parse(readFileSync('tests/fixtures/tirion-result.json', 'utf8'));
+  const bill = accounting(data, 20846);
+  assert.equal(bill.costUSD, 0.090686);
+  assert.equal(bill.sessionUsage?.subscriptionMicros, 90686);
+  assert.equal(bill.durationMs, 20846);
+  const text = describeAttempt({ ...bill, session: 'stub', exit: 0, reason: 'done', limit: false, resultFile: 'stub.json' });
+  assert.match(text, /gpt-6.3-astra; 3 steps; 20846 ms wall/);
+  assert.match(text, /28805 input, 256 output, 17500 cached input/);
+  assert.match(text, /0.090471 \(local estimate, covered by subscription\)/);
+  delete data.usage.session;
+  assert.equal(accounting(data, 1).costUSD, 0.090471);
+  assert.equal(accounting({}, 1).costUSD, undefined);
+});
 
 const target: Target = { path: '.', revision: 'HEAD', install: ['node', '-v'], test: ['node', '--test'],
   reporter: 'node-tap', checks: {}, allowedRules: ['S1488', 'S3776'], diffBudget: 40 };
