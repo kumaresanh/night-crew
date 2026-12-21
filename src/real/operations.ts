@@ -11,7 +11,7 @@ import { LocalSonarJsSource } from './local.js';
 import { baselineEvidence, deadline, install, load, record, remaining, type Plan } from './prepare.js';
 import { setting } from './target.js';
 import { tirion, type Attempt } from './tirion.js';
-import { checkout, digest, publishLocal, scope, scratch } from './worktree.js';
+import { assertOwned, checkout, digest, publishLocal, scope, scratch } from './worktree.js';
 import { morning } from './report.js';
 
 export type Evidence = Outcome & { issue: Issue; branch?: string; commit?: string; attempts?: Attempt[];
@@ -21,6 +21,7 @@ export type Evidence = Outcome & { issue: Issue; branch?: string; commit?: strin
 export function verifyTarget(dir: string, run: Run, issue: Issue): Evidence {
   const target = run.target!;
   const root = scratch(run.id, `edit-${issue.id}`);
+  assertOwned(target, root);
   const file = issue.file;
   let hash: string | undefined;
   let clean: Issue[] = [];

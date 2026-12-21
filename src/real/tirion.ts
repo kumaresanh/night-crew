@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { CommandSubagentRunner, LocalSandbox, SubagentSupervisor, createShellSubagentProfile } from '@future-agi/omega-core';
 import { childEnv } from '../tools/coverage.js';
 import { log, save } from '../tools/logger.js';
@@ -37,7 +37,10 @@ function number(value: unknown) {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : undefined;
 }
 
-async function launch(root: string, issue: Pick<Issue, 'id' | 'rule' | 'message' | 'file' | 'line'>, path: string, requests: number, timeout: number): Promise<Attempt> {
+type Task = Pick<Issue, 'id' | 'rule' | 'message' | 'file' | 'line'>;
+type Cli = [command: string, ...args: string[]];
+
+async function launch(root: string, issue: Task, path: string, requests: number, timeout: number, [command, ...args]: Cli): Promise<Attempt> {
   const env = childEnv();
   if (process.env.TIRION_HOME) env.TIRION_HOME = process.env.TIRION_HOME;
   const supervisor = new SubagentSupervisor({ runner: new CommandSubagentRunner(), maxConcurrent: 1 });
@@ -45,8 +48,9 @@ async function launch(root: string, issue: Pick<Issue, 'id' | 'rule' | 'message'
   try {
     const session = await supervisor.start({ task: issue.id,
       sandbox: new LocalSandbox({ root, mode: 'local', inheritEnv: false }),
-      profile: createShellSubagentProfile({ id: 'tirion', name: 'Tirion Fixer', command: 'tirion', env,
-        args: ['--prompt', prompt(issue), '--cd', root, '--mode', 'build', '--access', 'workspace',
+      profile: createShellSubagentProfile({ id: 'tirion', name: 'Tirion Fixer', command, env,
+        args: [...args, '--session-storage-dir', join(dirname(path), 'tirion-sessions'), '--no-memory-auto-save',
+          '--prompt', prompt(issue), '--cd', root, '--mode', 'build', '--access', 'workspace',
           '--prompt-permission-mode', 'fail-on-ask', '--no-subagents', '--reasoning-effort', 'medium',
           '--max-model-requests', String(requests), '--timeout', String(Math.min(600, Math.ceil(timeout / 1000))),
           '--format', 'result-json', '--result-file', path, '--quiet'], timeoutMs: timeout + 5000 }),
@@ -68,7 +72,7 @@ async function launch(root: string, issue: Pick<Issue, 'id' | 'rule' | 'message'
 }
 
 // An interrupted request has unknown cost. Do not repeat it or replenish its budget on resume.
-export async function tirion(dir: string, root: string, issue: Pick<Issue, 'id' | 'rule' | 'message' | 'file' | 'line'>, retries: number, deadline: number) {
+export async function tirion(dir: string, root: string, issue: Task, retries: number, deadline: number, cli: Cli = ['tirion']) {
   const attempts: Attempt[] = [];
   let remaining = 25;
   for (let i = 0; i <= retries && remaining > 0; i++) {
@@ -81,7 +85,7 @@ export async function tirion(dir: string, root: string, issue: Pick<Issue, 'id' 
       if (timeout < 1000) throw new Error('Night time limit reached');
       if (existsSync(`${prefix}.started`)) throw new Error('Interrupted Tirion attempt; manual review required');
       writeFileSync(`${prefix}.started`, new Date().toISOString(), { flag: 'wx' });
-      attempt = await launch(root, issue, `${prefix}-result.json`, remaining, timeout);
+      attempt = await launch(root, issue, `${prefix}-result.json`, remaining, timeout, cli);
       save(receipt, JSON.stringify(attempt, null, 2));
       log(dir, 'tirion', { simulation: false, issue: issue.id, ...attempt });
     }

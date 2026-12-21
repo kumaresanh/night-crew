@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { git } from '../tools/git.js';
 import { save } from '../tools/logger.js';
@@ -33,6 +33,8 @@ export function checkout(target: Target, id: string, key: string) {
 
 export function scope(target: Target, root: string, file: string) {
   assertOwned(target, root);
+  // reviewPatch inventories and removes empty Fixer directories before scope; refuse any that reappear.
+  if (readdirSync(root).some(name => name === '.tirion' || name === '.agents')) return 'Fixer state changed during review';
   const status = git(root, 'status', '--porcelain=v1', '--ignored', '--untracked-files=all');
   if (status !== ` M ${file}` || git(root, 'diff', '--summary', target.revision) ||
       git(root, 'ls-files', '-v').split('\n').some(line => !line.startsWith('H '))) {

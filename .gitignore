@@ -7,3 +7,4 @@ dist/
 *.tmp
 runs/*/repo/
 runs/*/worktrees/
+runs/**/evidence/tirion-sessions/

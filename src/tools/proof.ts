@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { git } from './git.js';
-import { hiding, patchLines, protectedPath } from './safety.js';
+import { fixerArtifacts, hiding, patchLines, protectedPath } from './safety.js';
 import type { TestSummary } from './tests.js';
 
 export type Finding = { rule: string; line: number; message: string };
@@ -66,7 +66,11 @@ export function reviewPatch(review: Review): Outcome {
   const diff = () => git(root, 'diff', '--no-ext-diff', '--no-textconv', base);
   try {
     if (!check('Baseline', before.ok && before.names.length ? undefined : 'Missing or failing baseline', undefined, true)) return result;
+    const artifacts = fixerArtifacts(root);
+    const blocked = artifacts.files.length ? `Unexpected Fixer state: ${artifacts.files.join(', ')}` : undefined;
+    check('Fixer artifacts', blocked, artifacts, true);
     result.diff = diff();
+    if (blocked) return result;
     const scope = () => protectedPath(file, review.allowed) ? `Protected file: ${file}` : review.scope();
     if (!check('Scope', scope())) return result;
     const lines = patchLines(result.diff);

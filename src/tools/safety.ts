@@ -1,8 +1,30 @@
-import { lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { lstatSync, readFileSync, readdirSync, rmdirSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
 import type { Issue } from '../simulation/issues.js';
 import { fixture, git } from './git.js';
+
+// Never follow links or delete files, including ones ignored by Git. Only empty directories are removable.
+export function fixerArtifacts(root: string) {
+  const files: string[] = [], removed: string[] = [];
+  function visit(name: string) {
+    const path = join(root, name);
+    const stat = lstatSync(path);
+    if (stat.isSymbolicLink() || !stat.isDirectory()) {
+      files.push(name);
+      return;
+    }
+    for (const child of readdirSync(path)) visit(`${name}/${child}`);
+    if (!readdirSync(path).length) {
+      rmdirSync(path);
+      removed.push(name);
+    }
+  }
+  for (const name of readdirSync(root)) {
+    if (name === '.tirion' || name === '.agents') visit(name);
+  }
+  return { files, removed };
+}
 
 export function inspect(root: string, base: string, issue?: Issue): string | undefined {
   const files = readdirSync(root).filter(name => name !== '.git');
