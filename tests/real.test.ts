@@ -49,6 +49,19 @@ test('Local SonarJS scans real syntax and Planner excludes unsafe, duplicate and
   assert.match(scanProblem({ before, after: before, original: issue }, lines)!, /remains/);
 });
 
+test('S1066 rescan allows lower complexity only at the same mapped declaration', () => {
+  const original = { rule: 'S1066', line: 222, message: 'Merge this if statement.' };
+  const complexity = (score: number, line = 92) => ({ rule: 'S3776', line,
+    message: `Refactor this function to reduce its Cognitive Complexity from ${score} to the 15 allowed.` });
+  const check = (before: ReturnType<typeof complexity>[], after: ReturnType<typeof complexity>[]) =>
+    scanProblem({ original, before: [original, ...before], after }, { removed: [222, 223], added: [222] });
+  assert.equal(check([complexity(167)], [complexity(163)]), undefined);
+  assert.equal(check([complexity(163, 240)], [complexity(163, 239)]), undefined);
+  assert.match(check([complexity(163)], [complexity(167)])!, /New issue: S3776/);
+  assert.match(check([], [complexity(163)])!, /New issue: S3776/);
+  assert.match(check([complexity(167)], [complexity(163, 93)])!, /New issue: S3776/);
+});
+
 test('S1128: removing one unused binding preserves its same-line neighbour and module effects', t => {
   const root = testDir(t), file = 'OptionsBuilder.js';
   const source = `import { COMMON_HTML, CURRENCY } from '@nodable/entities';\n`;

@@ -25,12 +25,26 @@ export type Review = {
   scan: () => { before: Finding[]; after: Finding[]; original: Finding };
 };
 
+function diagnostic({ rule, message }: Finding) {
+  const text = message.trim().replace(/\s+/g, ' ');
+  const values: number[] = [];
+  // Recognize measured counts, not arbitrary literals or digits in symbol names.
+  const metric = /^(S3776|S138|S107|S1479|S134)$/.test(rule) ||
+    /\b(?:complexity|maximum allowed|authorized|too many|\d+ (?:lines|parameters|cases|levels|branches|statements|methods|arguments|occurrences|times))\b/i.test(text);
+  const identity = metric ? text.replace(/"[^"]*"|'[^']*'|`[^`]*`|\b\d+(?:\.\d+)?\b/g, token => {
+    if (!/^\d/.test(token)) return token;
+    values.push(Number(token));
+    return '<number>';
+  }) : text;
+  return { text, identity, values };
+}
+
 export function scanProblem({ before, after, original }: ReturnType<Review['scan']>, lines: ReturnType<typeof patchLines>) {
-  const normalize = (message: string) => message.trim().replace(/\s+/g, ' ');
-  const same = (a: Finding, b: Finding) => a.rule === b.rule && normalize(a.message) === normalize(b.message);
-  let index = before.findIndex(f => same(f, original) && f.line === original.line);
+  const same = (a: Finding, b: Finding) => a.rule === b.rule && diagnostic(a).identity === diagnostic(b).identity;
+  const target = (f: Finding) => f.rule === original.rule && diagnostic(f).text === diagnostic(original).text;
+  let index = before.findIndex(f => target(f) && f.line === original.line);
   if (index < 0) {
-    const nearby = before.filter(f => same(f, original) && Math.abs(f.line - original.line) <= 2);
+    const nearby = before.filter(f => target(f) && Math.abs(f.line - original.line) <= 2);
     if (nearby.length === 1) index = before.indexOf(nearby[0]);
   }
   if (index < 0) return 'Original issue not reproduced locally';
@@ -44,9 +58,17 @@ export function scanProblem({ before, after, original }: ReturnType<Review['scan
     const offset = changed ? start(lines.added) - start(lines.removed) : 0;
     if (changed && same(original, finding) && lines.removed.includes(before[index].line) &&
         anchor(before[index].line, lines.removed) === old) return `Issue remains or recurs: ${finding.rule} line ${finding.line}`;
-    const prior = remaining.findIndex(f => same(f, finding) && (changed ?
-      lines.removed.includes(f.line) && anchor(f.line, lines.removed) === old && Math.abs(f.line + offset - finding.line) <= 3 :
-      f.line === mapped));
+    const { values } = diagnostic(finding);
+    // Sonar reports function metrics on the declaration. Don't borrow a score from a nearby declaration.
+    const prior = remaining.findIndex(f => {
+      if (!same(f, finding)) return false;
+      const tolerance = values.length ? 0 : 3;
+      const located = changed ? lines.removed.includes(f.line) && anchor(f.line, lines.removed) === old &&
+        Math.abs(f.line + offset - finding.line) <= tolerance : f.line === mapped;
+      if (!located) return false;
+      const previous = diagnostic(f).values;
+      return values.length === previous.length && values.every((value, i) => value <= previous[i]);
+    });
     if (prior < 0) return `${finding.rule === original.rule ? 'Issue remains or recurs' : 'New issue'}: ${finding.rule} line ${finding.line}`;
     remaining.splice(prior, 1);
   }
