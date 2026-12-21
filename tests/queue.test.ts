@@ -2,13 +2,65 @@ import assert from 'node:assert/strict';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { defaults } from '../src/config.js';
+import { loadLimits } from '../src/config.js';
+import { launchArgs } from '../src/cli/preset.js';
 import { runQueue, startQueue, type Queue } from '../src/real/queue.js';
-import { allocate, watch, type Entry } from '../src/real/schedule.js';
+import { allocate, pace, waitUntil, watch, type Entry } from '../src/real/schedule.js';
 import { LocalSonarJsSource } from '../src/real/local.js';
 import { scratch } from '../src/real/worktree.js';
 import { git } from '../src/tools/git.js';
 import { testDir } from './sample.js';
+
+test('process limits override file values, then defaults, without bypassing validation', () => {
+  const file = { NIGHT_TIMEOUT_MS: '600000', MAX_RETRIES: '0' };
+  const limits = loadLimits(true, { NIGHT_TIMEOUT_MS: '21600000' }, file);
+  assert.equal(limits.nightTimeout, 21600000);
+  assert.equal(limits.maxRetries, 0);
+  assert.equal(limits.sources?.NIGHT_TIMEOUT_MS, 'process.env');
+  assert.equal(limits.sources?.MAX_RETRIES, '.env');
+  assert.equal(limits.sources?.TEST_TIMEOUT_MS, 'default');
+  for (const value of ['', '0', '1.5', '2147483648']) {
+    assert.throws(() => loadLimits(true, { NIGHT_TIMEOUT_MS: value }, file), /Invalid NIGHT_TIMEOUT_MS/);
+  }
+});
+
+test('real budgets default to four and allow forty; demo stays capped at three', () => {
+  for (const [name, key] of [['MAX_ISSUES', 'maxIssues'], ['MAX_FIXES', 'maxFixes']] as const) {
+    assert.equal(loadLimits(true, {}, {})[key], 4);
+    assert.equal(loadLimits(true, { [name]: '40' }, {})[key], 40);
+    assert.throws(() => loadLimits(true, {}, { [name]: '41' }), /Invalid MAX_/);
+    assert.equal(loadLimits(false, {}, {})[key], 3);
+    assert.throws(() => loadLimits(false, { [name]: '4' }, {}), /Invalid MAX_/);
+  }
+});
+
+test('presets require exactly one smoke UUID and override only queue settings', () => {
+  const id = crypto.randomUUID();
+  for (const [command, duration, count] of [['night:6h', '21600000', '24'], ['night:30m', '1800000', '6']]) {
+    const env = { FIXER: 'simulated', MAX_RETRIES: '1' };
+    for (const args of [[], ['bad'], [id, '--once']]) assert.throws(() => launchArgs([command, ...args], env), /smoke-uuid/);
+    assert.deepEqual(launchArgs([command, id], env), ['night', 'all', id]);
+    assert.deepEqual(env, { FIXER: 'tirion', MAX_RETRIES: '1', NIGHT_TIMEOUT_MS: duration, MAX_ISSUES: count, MAX_FIXES: count });
+  }
+});
+
+test('absolute slots spread six hours across batches with heartbeats and no catch-up delay', async () => {
+  let time = 0;
+  const clock = { now: () => time, wait: async (ms: number) => { time += ms; } };
+  const beats: number[] = [];
+  for (let i = 0; i < 24; i++) {
+    const slot = pace(0, 21600000, 24, i);
+    assert.equal(slot.intervalMs, 900000);
+    await waitUntil(slot.due, () => beats.push(time), clock);
+    assert.equal(time, i * 900000);
+    time += 60000;
+  }
+  assert.equal(beats.length, 23);
+  assert.equal(beats[0], 660000);
+  await waitUntil(0, () => assert.fail(), clock);
+  assert.equal(time, 20760000);
+  assert.deepEqual(pace(60000, 1800000, 6, 5), { intervalMs: 290000, due: 1510000 });
+});
 
 function entry(name: string): Entry {
   const decisions = ['S1066', 'S1066', 'S3723', 'S3723'].map((rule, i) => ({
@@ -67,12 +119,16 @@ test('two disposable target scans produce one ordered report without a smoke or 
     git(target.path, 'commit', '-m', 'Earlier night');
     git(target.path, 'switch', 'main');
   }
-  const queue: Queue = { targets, id: crypto.randomUUID(), started: new Date().toISOString(), limits: defaults, once: true, rounds: [] };
+  const queue: Queue = { targets, id: crypto.randomUUID(), started: new Date().toISOString(), limits: loadLimits(true, { MAX_ISSUES: '40' }, { MAX_FIXES: '6' }), once: true, rounds: [] };
   t.after(() => {
     for (const batch of queue.rounds.flatMap(r => r.batches)) rmSync(scratch(batch.id, ''), { recursive: true, force: true });
   });
   await runQueue(dir, queue);
   const summary = readFileSync(join(dir, 'morning-report.md'), 'utf8');
+  assert.match(summary, /MAX_ISSUES=40 \(process.env\).*MAX_FIXES=6 \(.env\).*MAX_RETRIES=2 \(default\)/);
+  const first = JSON.parse(readFileSync(join(dir, 'events.jsonl'), 'utf8').split('\n')[0]);
+  assert.equal(first.kind, 'night-limits');
+  assert.deepEqual(first.limits, queue.limits);
   assert.match(summary, /first · Local SonarJS.*No supervised smoke receipt\nsecond · Local SonarJS/);
   assert.match(summary, /Attempted 0 .*Already-fixed 1 · Branch needs-human 1/);
   assert.match(summary, /already-fixed: night-crew\/local-\w+ [a-f0-9]{40}/);
