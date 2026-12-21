@@ -11,7 +11,7 @@ test('Planner respects completed issues and the accepted-fix cap', () => {
 });
 
 test('supervised simulated edit is safe to retry and leaves baseline clean', async t => {
-  const { dir, base } = sample(t);
+  const { dir, base } = await sample(t);
   const issue = pickIssue([], 0, 3)!;
   const worktree = prepareTree(dir, issue, base);
   const first = await runFixer(dir, issue, base, 10000);

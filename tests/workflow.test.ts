@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { TemporaryFailure } from '../src/agents/fixer.js';
@@ -9,10 +9,10 @@ import { issues } from '../src/simulation/issues.js';
 import { night } from '../src/workflow/night.js';
 import { loadMemory } from '../src/workflow/memory.js';
 import { withRetries } from '../src/workflow/operations.js';
-import { sample } from './sample.js';
+import { sample, testDir } from './sample.js';
 
 test('Omega hands off all three issues, rejects the boundary regression and continues', async t => {
-  const { dir } = sample(t);
+  const dir = testDir(t);
   await night(dir, { id: 'full', started: new Date().toISOString(), limits: defaults });
   const evidence = issues.map(issue => JSON.parse(readFileSync(join(dir, 'evidence', `${issue.id}.json`), 'utf8')));
   assert.deepEqual(evidence.map(item => item.status), ['accepted', 'rejected', 'accepted']);
@@ -28,7 +28,7 @@ test('Omega hands off all three issues, rejects the boundary regression and cont
 });
 
 test('resume after baseline: a branch conflict fails only its own issue', async t => {
-  const { dir, base } = sample(t);
+  const { dir, base } = await sample(t);
   git(repo(dir), 'branch', branch(issues[0]), base);
   const limits = { ...defaults, maxFixes: 1 };
   await night(dir, { id: 'conflict', started: new Date().toISOString(), limits }, 'baseline1');
@@ -39,7 +39,7 @@ test('resume after baseline: a branch conflict fails only its own issue', async 
 });
 
 test('the accepted-fix cap routes straight to the Reporter', async t => {
-  const { dir } = sample(t);
+  const dir = testDir(t);
   const limits = { ...defaults, maxFixes: 1 };
   await night(dir, { id: 'cap', started: new Date().toISOString(), limits });
   const report = readFileSync(join(dir, 'morning-report.md'), 'utf8');
@@ -49,7 +49,8 @@ test('the accepted-fix cap routes straight to the Reporter', async t => {
 });
 
 test('only temporary failures retry, with two retries and a night deadline', async t => {
-  const { dir } = sample(t);
+  const dir = testDir(t);
+  mkdirSync(join(dir, 'evidence'));
   const run = { id: 'retry', limits: defaults, started: new Date().toISOString() };
   let attempts = 0;
   await assert.rejects(withRetries(dir, run, 'probe', async () => {
@@ -57,6 +58,12 @@ test('only temporary failures retry, with two retries and a night deadline', asy
     throw new TemporaryFailure('test timeout');
   }), TemporaryFailure);
   assert.equal(attempts, 3);
+  let resumedAttempts = 0;
+  await assert.rejects(withRetries(dir, run, 'probe', async () => {
+    resumedAttempts++;
+    throw new TemporaryFailure('still unavailable');
+  }), TemporaryFailure);
+  assert.equal(resumedAttempts, 1);
   await assert.rejects(withRetries(dir, run, 'permanent', async () => {
     attempts++;
     throw new Error('unsafe');

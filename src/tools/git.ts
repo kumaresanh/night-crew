@@ -1,5 +1,7 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { rename } from 'node:fs/promises';
+import { setTimeout as wait } from 'node:timers/promises';
 import { join, resolve } from 'node:path';
 import type { Issue } from '../simulation/issues.js';
 
@@ -14,7 +16,7 @@ export function git(cwd: string, ...args: string[]) {
   }).trimEnd();
 }
 
-export function prepareRepo(dir: string) {
+export async function prepareRepo(dir: string, retries = 2) {
   const root = repo(dir);
   if (!existsSync(root)) {
     // Only expose a complete sample repository. Interrupted builds stay in scratch space.
@@ -23,7 +25,17 @@ export function prepareRepo(dir: string) {
     git(scratch, 'init', '-b', 'baseline');
     git(scratch, 'add', '.');
     git(scratch, 'commit', '-m', 'Record the simulated baseline');
-    renameSync(scratch, root);
+    // On Windows a recently exited Git process can briefly leave the directory busy.
+    for (let attempt = 0; ; attempt++) {
+      try {
+        await rename(scratch, root);
+        break;
+      } catch (error) {
+        const code = (error as NodeJS.ErrnoException).code;
+        if (attempt >= retries || existsSync(root) || (code !== 'EPERM' && code !== 'EBUSY')) throw error;
+        await wait(100 * (attempt + 1));
+      }
+    }
   }
   if (git(root, 'branch', '--show-current') !== 'baseline' || git(root, 'status', '--porcelain')) {
     throw new Error('Unexpected baseline repository state');

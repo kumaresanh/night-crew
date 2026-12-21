@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runFixer, TemporaryFailure } from '../agents/fixer.js';
 import { pickIssue } from '../agents/planner.js';
@@ -10,7 +11,10 @@ import type { Packet, Run, Summary } from '../types.js';
 import { remember } from './memory.js';
 
 export async function withRetries<T>(dir: string, run: Run, key: string, operation: (remaining: number) => Promise<T>) {
-  for (let attempt = 1; ; attempt++) {
+  // A restart during a transient retry must not replenish the retry allowance.
+  const budget = join(dir, 'evidence', `${key.replace(':', '-')}-retries.json`);
+  const used = existsSync(budget) ? JSON.parse(readFileSync(budget, 'utf8')).retries : 0;
+  for (let attempt = used + 1; ; attempt++) {
     const remaining = Date.parse(run.started) + run.limits.nightTimeout - Date.now();
     if (remaining <= 0) throw new Error('Night time limit reached');
     try {
@@ -18,6 +22,7 @@ export async function withRetries<T>(dir: string, run: Run, key: string, operati
     } catch (error) {
       const transient = error instanceof TemporaryFailure || ['EBUSY', 'ETIMEDOUT', 'EAGAIN'].includes((error as NodeJS.ErrnoException).code ?? '');
       if (!transient || attempt > run.limits.maxRetries) throw error;
+      save(budget, JSON.stringify({ retries: attempt }));
       log(dir, 'retry', { key, attempt, reason: String(error) });
     }
   }
@@ -55,7 +60,7 @@ export async function perform(dir: string, run: Run, p: Packet): Promise<Packet>
   }
   const issue = issueById(p.issue!);
   const key = `${issue.id}:${p.phase}`;
-  log(dir, 'operation', { key });
+  log(dir, 'operation', { key, issue: issue.id, phase: p.phase });
   if (p.failure) return finish(dir, run, p, { status: 'failed', reason: p.failure });
   let result: Outcome | Packet;
   try {

@@ -9,10 +9,10 @@ import { tree } from '../src/tools/git.js';
 import { restore } from '../src/workflow/checkpoint.js';
 import { night } from '../src/workflow/night.js';
 import { loadMemory } from '../src/workflow/memory.js';
-import { sample } from './sample.js';
+import { testDir } from './sample.js';
 
 test('resume after Fixer: no second edit, no second session, Verifier runs next', async t => {
-  const { dir } = sample(t);
+  const dir = testDir(t);
   const run = { id: 'resume-test', started: new Date().toISOString(), limits: { ...defaults, maxIssues: 1 } };
   assert.equal(await night(dir, run, 'fix1'), 'waiting');
   const saved = restore(dir).checkpoint!;

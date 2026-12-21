@@ -24,7 +24,7 @@ function crew(dir: string, run: Run) {
   const providers = new ProviderRegistry();
   const tools = new ToolRegistry();
   tools.register(tool({ name: 'setup', description: 'Initialize the sample repo', inputSchema: {},
-    execute: () => ({ base: prepareRepo(dir), phase: 'plan', completed: [] }) }));
+    execute: async () => ({ base: await prepareRepo(dir, run.limits.maxRetries), phase: 'plan', completed: [] }) }));
   const agents = Object.entries(roles).map(([name, handoffs]) => {
     const action = tool({ name: `run_${name}`, description: `Execute one ${name} operation`,
       inputSchema: { packet: 'string' }, async execute({ packet }) {

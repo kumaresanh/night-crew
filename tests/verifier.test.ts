@@ -8,8 +8,8 @@ import { prepareTree, repo } from '../src/tools/git.js';
 import { runTests } from '../src/tools/tests.js';
 import { sample } from './sample.js';
 
-test('Verifier independently checks real tests, exact scope and missing evidence', t => {
-  const { dir, base } = sample(t);
+test('Verifier independently checks real tests, exact scope and missing evidence', async t => {
+  const { dir, base } = await sample(t);
   const issue = issues[2];
   const before = baseline(dir, base, 10000);
   assert.equal(before.passed, 5);
