@@ -1,0 +1,80 @@
+{
+  "elapsedMs": 152,
+  "coverage": {
+    "sample.test.ts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "active.ts": [
+      1,
+      2,
+      3
+    ],
+    "admission.ts": [
+      1,
+      2,
+      3
+    ],
+    "greeting.ts": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "raw": {
+    "stdout": "TAP version 13\n# Subtest: active preserves both boolean values\nok 1 - active preserves both boolean values\n  ---\n  duration_ms: 0.9296\n  type: 'test'\n  ...\n# Subtest: admission includes age 18\nok 2 - admission includes age 18\n  ---\n  duration_ms: 0.0952\n  type: 'test'\n  ...\n# Subtest: admission rejects minors\nok 3 - admission rejects minors\n  ---\n  duration_ms: 0.047\n  type: 'test'\n  ...\n# Subtest: admission includes adults\nok 4 - admission includes adults\n  ---\n  duration_ms: 0.0686\n  type: 'test'\n  ...\n# Subtest: greeting includes the name\nok 5 - greeting includes the name\n  ---\n  duration_ms: 0.0775\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 51.0905\n",
+    "stderr": "",
+    "status": 0
+  },
+  "names": [
+    "active preserves both boolean values",
+    "admission includes age 18",
+    "admission rejects minors",
+    "admission includes adults",
+    "greeting includes the name"
+  ],
+  "passed": 5,
+  "failed": [],
+  "ok": true,
+  "baselineMs": [
+    152,
+    426
+  ],
+  "observations": {
+    "[\"active.ts\",\"isActive\"]": [
+      "/w9BAVQkAAE=",
+      "/w9BAUYkAAE="
+    ],
+    "[\"admission.ts\",\"admitted\"]": [
+      "/w9BAUkkJAAB",
+      "/w9BAUkiJAAB",
+      "/w9BAUkmJAAB",
+      "/w9BAUk8JAAB",
+      "/w9BAUlkJAAB",
+      "/w9BAUmgASQAAQ==",
+      "/w9BAUnIASQAAQ=="
+    ],
+    "[\"greeting.ts\",\"greet\"]": [
+      "/w9BASIDQWRhJAAB",
+      "/w9BASIAJAAB",
+      "/w9BASIFR3JhY2UkAAE=",
+      "/w9BAWMCTmckAAE="
+    ]
+  }
+}
