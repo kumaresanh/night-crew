@@ -88,6 +88,13 @@ test('S1128: removing one unused binding preserves its same-line neighbour and m
   assert.match(behaviour(file, `import 'effects';`, '', suite, 'S1128').reason!, /not proven/);
 });
 
+test('Fixer prompt covers cascading smells without expanding scope', () => {
+  const instructions = prompt({ file: 'a.js', rule: 'S1854', message: 'Dead store', line: 4 });
+  assert.match(instructions, /does not trigger the same rule on nearby code/);
+  assert.match(instructions, /Remove the chain of dead stores, unused variables or unused imports/);
+  assert.match(instructions, /single file and the diff budget/);
+});
+
 test('Tirion prompt and exit classification do not trust claims of success', () => {
   assert.match(prompt({ file: 'a.js', rule: 'S1488', message: 'Inline', line: 2 }), /do not stage, commit/i);
   assert.equal(classify(0, ''), 'done');
