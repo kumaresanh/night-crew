@@ -33,7 +33,9 @@ export function compilerOutput(root: string, text: string): Diagnostics | undefi
     if (!match) return;
     const file = relative(root, resolve(root, match[1])).replaceAll('\\', '/');
     if (file.startsWith('..')) return;
-    (files[file] ??= []).push(match[2]);
+    const messages = files[file] ?? [];
+    messages.push(match[2]);
+    files[file] = messages;
   }
   return files;
 }

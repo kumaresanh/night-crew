@@ -30,8 +30,8 @@ function spent(queue: Queue) {
 function stopReason(queue: Queue) {
   const done = spent(queue);
   if (done.some(s => s.reason === 'model limit reached')) return 'model limit reached';
-  if (done.length >= queue.limits.maxIssues) return 'Night issue cap';
-  if (done.filter(s => s.status === 'accepted').length >= queue.limits.maxFixes) return 'Fix limit reached';
+  if (queue.once && done.length >= queue.limits.maxIssues) return 'Night issue cap';
+  if (queue.once && done.filter(s => s.status === 'accepted').length >= queue.limits.maxFixes) return 'Fix limit reached';
   if (Date.now() >= deadline(queue)) return 'Night time limit reached';
 }
 
@@ -70,7 +70,8 @@ async function scan(dir: string, queue: Queue, round: Round) {
     const { issue } = load<{ issue: { rule: string; file: string } }>(batchDir(dir, batch), `evidence/${s.id}.json`);
     return { name: batch.name, file: issue.file, rule: issue.rule, status: s.status };
   })));
-  allocate(entries, history, queue.limits.maxIssues);
+  const accepted = history.filter(item => item.status === 'accepted').length;
+  allocate(entries, history, accepted >= queue.limits.maxFixes ? 0 : queue.limits.maxIssues);
   for (const entry of entries) record(entry.path, 'plan.json', entry.plan);
   round.allocated = true;
   record(dir, 'queue.json', queue);

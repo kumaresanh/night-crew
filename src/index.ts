@@ -23,6 +23,14 @@ function start(command: string, requested?: string, smoke?: string, once = false
   throw new Error('Expected demo, night <target> [smoke-id], or resume <run-id>');
 }
 
+async function dispatchQueue(dir: string, id: string, run?: Run | Queue) {
+  const queue = run && 'targets' in run ? run : load<Queue>(dir, 'queue.json');
+  if (queue.id !== id) throw new Error('Mismatched queue');
+  console.log(`Night Crew | REAL QUEUE | ${id}`);
+  if (!existsSync(join(dir, 'finished.json'))) await runQueue(dir, queue);
+  console.log(`Morning report: ${join(dir, 'morning-report.md')}`);
+}
+
 async function main() {
   const [command, requested, smoke, ...extra] = process.argv.slice(2);
   const once = command === 'night' && extra.length === 1 && extra[0] === '--once';
@@ -37,12 +45,7 @@ async function main() {
     throw new Error('Unknown or mismatched run');
   }
   if ((run && 'targets' in run) || existsSync(join(dir, 'queue.json'))) {
-    const queue = run && 'targets' in run ? run : load<Queue>(dir, 'queue.json');
-    if (queue.id !== id) throw new Error('Mismatched queue');
-    console.log(`Night Crew | REAL QUEUE | ${id}`);
-    if (!existsSync(join(dir, 'finished.json'))) await runQueue(dir, queue);
-    console.log(`Morning report: ${join(dir, 'morning-report.md')}`);
-    return;
+    return dispatchQueue(dir, id, run);
   }
   if (!run && restore(dir).run.id !== id) throw new Error('Mismatched run');
   const real = (run ?? restore(dir).run).target;

@@ -52,6 +52,15 @@ function patchSize(lines: ReturnType<typeof patchLines>, budget: number) {
   return { size, problem };
 }
 
+function scopeProblem(review: Review) {
+  if (protectedPath(review.file, review.allowed)) return `Protected file: ${review.file}`;
+  return review.scope();
+}
+
+function baselineProblem(before: TestSummary) {
+  if (!before.ok || !before.names.length) return 'Missing or failing baseline';
+}
+
 export function reviewPatch(review: Review): Outcome {
   const { root, base, file, before } = review;
   const checks: Check[] = [];
@@ -66,13 +75,13 @@ export function reviewPatch(review: Review): Outcome {
   }
   const diff = () => git(root, 'diff', '--no-ext-diff', '--no-textconv', base);
   try {
-    if (!check('Baseline', before.ok && before.names.length ? undefined : 'Missing or failing baseline', undefined, true)) return result;
+    if (!check('Baseline', baselineProblem(before), undefined, true)) return result;
     const artifacts = fixerArtifacts(root);
     const blocked = artifacts.files.length ? `Unexpected Fixer state: ${artifacts.files.join(', ')}` : undefined;
     check('Fixer artifacts', blocked, artifacts, true);
     result.diff = diff();
     if (blocked) return result;
-    const scope = () => protectedPath(file, review.allowed) ? `Protected file: ${file}` : review.scope();
+    const scope = () => scopeProblem(review);
     if (!check('Scope', scope())) return result;
     const lines = patchLines(result.diff);
     const { size, problem } = patchSize(lines, review.budget);
