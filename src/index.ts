@@ -1,13 +1,15 @@
 import { existsSync, lstatSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadLimits } from './config.js';
+import { runQueue, startQueue, type Queue } from './real/queue.js';
+import { load } from './real/prepare.js';
 import { loadTarget, setting } from './real/target.js';
 import { night } from './workflow/night.js';
 import { restore } from './workflow/checkpoint.js';
 import type { Run } from './types.js';
 
 const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/;
-function start(command: string, requested?: string, smoke?: string): Run | undefined {
+function start(command: string, requested?: string, smoke?: string, once = false): Run | Queue | undefined {
   if (command === 'resume' && requested && uuid.test(requested) && !smoke) return;
   const id = crypto.randomUUID(), started = new Date().toISOString();
   if (command === 'demo' && !requested && !smoke) return { id, started, limits: loadLimits() };
@@ -15,23 +17,34 @@ function start(command: string, requested?: string, smoke?: string): Run | undef
     const mode = setting('FIXER') ?? 'tirion';
     if (mode === 'simulated') return { id, started, limits: loadLimits() };
     if (mode !== 'tirion') throw new Error('FIXER must be simulated or tirion');
-    return { id, started, limits: loadLimits(true), target: loadTarget(requested), smoke };
+    if (smoke) return startQueue(requested, smoke, once);
+    return { id, started, limits: loadLimits(true), target: loadTarget(requested) };
   }
   throw new Error('Expected demo, night <target> [smoke-id], or resume <run-id>');
 }
 
 async function main() {
   const [command, requested, smoke, ...extra] = process.argv.slice(2);
-  if (extra.length) throw new Error('Unexpected arguments');
-  const run = start(command, requested, smoke);
+  const once = command === 'night' && extra.length === 1 && extra[0] === '--once';
+  if (extra.length && !once) throw new Error('Unexpected arguments');
+  const run = start(command, requested, smoke, once);
   const id = run?.id ?? requested!;
   const dir = resolve('runs', id);
   if (run) {
     mkdirSync('runs', { recursive: true });
     mkdirSync(dir);
-  } else if (!existsSync(dir) || lstatSync(dir).isSymbolicLink() || restore(dir).run.id !== id) {
+  } else if (!existsSync(dir) || lstatSync(dir).isSymbolicLink()) {
     throw new Error('Unknown or mismatched run');
   }
+  if ((run && 'targets' in run) || existsSync(join(dir, 'queue.json'))) {
+    const queue = run && 'targets' in run ? run : load<Queue>(dir, 'queue.json');
+    if (queue.id !== id) throw new Error('Mismatched queue');
+    console.log(`Night Crew | REAL QUEUE | ${id}`);
+    if (!existsSync(join(dir, 'finished.json'))) await runQueue(dir, queue);
+    console.log(`Morning report: ${join(dir, 'morning-report.md')}`);
+    return;
+  }
+  if (!run && restore(dir).run.id !== id) throw new Error('Mismatched run');
   const real = (run ?? restore(dir).run).target;
   console.log(`Night Crew | ${real ? 'REAL TARGET' : 'SIMULATION'} | ${command} ${id}`);
   const status = await night(dir, run);

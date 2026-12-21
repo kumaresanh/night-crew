@@ -1,0 +1,68 @@
+import { setTimeout as sleep } from 'node:timers/promises';
+import { formatting } from './target.js';
+import type { Plan } from './prepare.js';
+
+export type Entry = { name: string; plan: Plan };
+export type Spent = { name: string; file: string; rule: string; status: string };
+
+// One pick per target per pass, retaining each target's safety order. Never spend a
+// formatting slot before all current non-formatting candidates have been considered.
+export function allocate(entries: Entry[], history: Spent[], limit: number) {
+  const files = new Set(history.map(item => `${item.name}:${item.file}`));
+  let styleLeft = 2 - history.filter(item => formatting(item.rule)).length;
+  let left = limit - history.length;
+  const queues = entries.map(({ name, plan }) => {
+    for (const row of plan.decisions) {
+      row.chosen = false;
+      if (row.eligible) row.reason = plan.stop ?? 'Night issue cap';
+    }
+    return { name, rows: plan.decisions.filter(row => row.eligible && !plan.stop) };
+  });
+  for (const style of [false, true]) {
+    const passes = queues.map(({ name, rows }) => ({ name, rows: rows.filter(row => formatting(row.issue.rule) === style) }));
+    while (passes.some(q => q.rows.length)) {
+      for (const q of passes) {
+        while (q.rows.length) {
+          const row = q.rows.shift()!;
+          const key = `${q.name}:${row.issue.file}`;
+          if (files.has(key)) row.reason = 'One issue per file per night';
+          else if (style && styleLeft <= 0) row.reason = 'Formatting cap';
+          else if (left > 0) {
+            files.add(key);
+            row.chosen = true;
+            row.reason = `Covered, allowed ${row.issue.rule}; ordered queue`;
+            if (style) styleLeft--;
+            left--;
+            break;
+          }
+        }
+      }
+    }
+  }
+}
+
+export type Clock = { now: () => number; wait: (ms: number) => Promise<unknown> };
+export const wall: Clock = { now: Date.now, wait: ms => sleep(ms) };
+export const cadence = { heartbeat: 600_000, rescan: 1_800_000 };
+
+// Keep the original cadence across a restart, but never back-fill missed events.
+export async function watch(start: number, end: number, scan: () => Promise<string | undefined>, beat: () => void,
+  clock = wall, intervals = cadence) {
+  const next = (step: number) => start + (Math.floor((clock.now() - start) / step) + 1) * step;
+  let pulse = next(intervals.heartbeat);
+  let rescan = clock.now();
+  while (clock.now() < end) {
+    if (clock.now() >= pulse) {
+      beat();
+      pulse = next(intervals.heartbeat);
+    }
+    if (clock.now() >= rescan) {
+      const stop = await scan();
+      if (stop) return stop;
+      rescan = next(intervals.rescan);
+    }
+    const wait = Math.min(end, pulse, rescan) - clock.now();
+    if (wait > 0) await clock.wait(wait);
+  }
+  return 'Night time limit reached';
+}

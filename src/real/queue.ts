@@ -1,0 +1,113 @@
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { loadLimits } from '../config.js';
+import { git } from '../tools/git.js';
+import { log } from '../tools/logger.js';
+import type { Run, Summary } from '../types.js';
+import { night } from '../workflow/night.js';
+import { deadline, load, prepareTarget, record, type Plan } from './prepare.js';
+import { queueReport } from './report.js';
+import { allocate, watch } from './schedule.js';
+import { loadTarget, type Target } from './target.js';
+
+export type Batch = { name: string; id: string; revision: string; completed?: Summary[]; stop?: string };
+type Round = { batches: Batch[]; allocated?: boolean; finished?: boolean };
+export type Queue = Run & { targets: { name: string; target: Target }[]; rounds: Round[]; once: boolean };
+export const batchDir = (dir: string, batch: Batch) => join(dir, 'batches', batch.id);
+
+export function startQueue(names: string, smoke: string, once: boolean): Queue {
+  const list = names === 'all' ? readdirSync('targets').filter(f => f.endsWith('.json')).sort().map(f => f.slice(0, -5)) : names.split(',');
+  const targets = list.map(name => ({ name, target: loadTarget(name) }));
+  const paths = new Set(targets.map(t => t.target.path.toLowerCase()));
+  if (!targets.length || paths.size !== list.length) throw new Error('Expected distinct configured targets');
+  return { id: crypto.randomUUID(), started: new Date().toISOString(), limits: loadLimits(true), targets, rounds: [], smoke, once };
+}
+
+function spent(queue: Queue) {
+  return queue.rounds.flatMap(round => round.batches.flatMap(batch => batch.completed ?? []));
+}
+
+function stopReason(queue: Queue) {
+  const done = spent(queue);
+  if (done.some(s => s.reason === 'model limit reached')) return 'model limit reached';
+  if (done.length >= queue.limits.maxIssues) return 'Night issue cap';
+  if (done.filter(s => s.status === 'accepted').length >= queue.limits.maxFixes) return 'Fix limit reached';
+  if (Date.now() >= deadline(queue)) return 'Night time limit reached';
+}
+
+function child(queue: Queue, batch: Batch): Run {
+  const target = queue.targets.find(t => t.name === batch.name)!.target;
+  const accepted = spent(queue).filter(s => s.status === 'accepted').length;
+  return { id: batch.id, target: { ...target, revision: batch.revision }, started: queue.started, smoke: queue.smoke,
+    limits: { ...queue.limits, maxFixes: queue.limits.maxFixes - accepted } };
+}
+
+function newRound(queue: Queue): Round {
+  // Watch local HEAD, never fetch or execute an unapproved revision. Only a newly pinned
+  // config for the same checkout can advance it; command changes require a new night.
+  return { batches: queue.targets.map(({ name, target }) => {
+    const pin = queue.rounds.length ? loadTarget(name) : target;
+    if (resolve(pin.path) !== target.path) throw new Error(`Target path changed: ${name}`);
+    return { name, revision: pin.revision, id: crypto.randomUUID() };
+  }) };
+}
+
+async function scan(dir: string, queue: Queue, round: Round) {
+  const entries = [];
+  for (const batch of round.batches) {
+    const path = batchDir(dir, batch);
+    const run = child(queue, batch);
+    mkdirSync(join(path, 'evidence'), { recursive: true });
+    record(path, 'target.json', run.target);
+    let head: string;
+    try { head = git(run.target!.path, 'rev-parse', 'HEAD'); }
+    catch { head = 'unavailable'; }
+    log(dir, 'rescan', { name: batch.name, head, revision: batch.revision, batch: batch.id });
+    await prepareTarget(path, run);
+    entries.push({ name: batch.name, path, plan: load<Plan>(path, 'plan.json') });
+  }
+  const history = queue.rounds.flatMap(r => r.batches.flatMap(batch => (batch.completed ?? []).map(s => {
+    const { issue } = load<{ issue: { rule: string; file: string } }>(batchDir(dir, batch), `evidence/${s.id}.json`);
+    return { name: batch.name, file: issue.file, rule: issue.rule, status: s.status };
+  })));
+  allocate(entries, history, queue.limits.maxIssues);
+  for (const entry of entries) record(entry.path, 'plan.json', entry.plan);
+  round.allocated = true;
+  record(dir, 'queue.json', queue);
+}
+
+async function sweep(dir: string, queue: Queue) {
+  let round = queue.rounds.at(-1);
+  if (!round || round.finished) {
+    round = newRound(queue);
+    queue.rounds.push(round);
+    record(dir, 'queue.json', queue);
+  }
+  if (!round.allocated) await scan(dir, queue, round);
+  for (const batch of round.batches) {
+    if (batch.completed) continue;
+    const stop = stopReason(queue);
+    if (stop) return stop;
+    const path = batchDir(dir, batch);
+    const start = existsSync(join(path, 'checkpoint.json')) ? undefined : child(queue, batch);
+    if (await night(path, start) !== 'succeeded') throw new Error(`Incomplete batch: ${batch.id}`);
+    const result = load<{ completed: Summary[]; stop?: string }>(path, 'summary.json');
+    batch.completed = result.completed;
+    batch.stop = result.stop;
+    record(dir, 'queue.json', queue);
+    if (batch.stop?.includes('model limit') || batch.stop?.startsWith('Smoke failed')) return batch.stop;
+  }
+  round.finished = true;
+  record(dir, 'queue.json', queue);
+  return stopReason(queue) ?? (queue.once ? 'Single batch complete' : undefined);
+}
+
+export async function runQueue(dir: string, queue: Queue) {
+  record(dir, 'target.json', queue.targets);
+  record(dir, 'queue.json', queue);
+  const stop = await watch(Date.parse(queue.started), deadline(queue), () => sweep(dir, queue),
+    () => log(dir, 'heartbeat', { rounds: queue.rounds.length, attempted: spent(queue).length }));
+  queueReport(dir, queue, stop);
+  log(dir, 'queue-finished', { stop });
+  record(dir, 'finished.json', { stop });
+}

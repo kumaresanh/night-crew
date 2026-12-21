@@ -4,9 +4,11 @@ import { save } from '../tools/logger.js';
 import type { Check, Outcome } from '../tools/proof.js';
 import type { TestSummary } from '../tools/tests.js';
 import type { Packet, Run } from '../types.js';
+import { formatting } from './target.js';
+import type { Queue } from './queue.js';
 import type { Attempt } from './tirion.js';
 import type { Evidence } from './operations.js';
-import { baselineEvidence, load, type Plan } from './prepare.js';
+import { baselineEvidence, load, record, type Plan } from './prepare.js';
 
 function escape(text: string) {
   return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -66,11 +68,41 @@ export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
     const text = card(item ?? { issue, reason: stopped ?? 'Not reached', status: 'needs-human' }, before);
     return { title: label, text };
   });
+  record(dir, 'summary.json', { completed: p.completed, stop: stopped });
+  writeReport(dir, title, summary, cards, '[All selection decisions](plan.json)');
+}
+
+function writeReport(dir: string, title: string, summary: string, cards: { title: string; text: string }[], links: string) {
   const fence = (text: string) => `\n\`\`\`text\n${text.replaceAll('```', '` ` `')}\n\`\`\`\n`;
-  save(join(dir, 'morning-report.md'), [`# ${title}`, fence(summary), '[All selection decisions](plan.json)',
+  save(join(dir, 'morning-report.md'), [`# ${title}`, fence(summary), links,
     ...cards.map(c => `## ${escape(c.title)}\n${fence(c.text)}`), ''].join('\n\n'));
   save(join(dir, 'morning-report.html'), page(title, summary, cards));
   console.log(summary);
+}
+
+export function queueReport(dir: string, queue: Queue, stop: string) {
+  const batches = queue.rounds.flatMap(round => round.batches);
+  const items = batches.flatMap(batch => batch.completed ?? []);
+  const total = (status: string) => items.filter(i => i.status === status).length;
+  const cards = [], notes = [], links = [];
+  for (const batch of batches) {
+    const path = join(dir, 'batches', batch.id);
+    if (!existsSync(join(path, 'plan.json'))) continue;
+    const plan = load<Plan>(path, 'plan.json');
+    notes.push(`${batch.name} · ${plan.source} · ${batch.completed?.length ?? 0} attempted · ${batch.stop ?? plan.stop ?? batch.revision}`);
+    links.push(`[${batch.name}: plan](batches/${batch.id}/plan.json)`);
+    for (const item of batch.completed ?? []) {
+      const proof = load<Evidence>(path, `evidence/${item.id}.json`);
+      const { rule, file, line } = proof.issue;
+      const title = `${batch.name} · ${item.id} · ${rule} · ${file}:${line} · ${item.status}`;
+      cards.push({ title, text: card(proof, baselineEvidence(path)), style: formatting(rule) });
+    }
+  }
+  const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')}`,
+    `Model limit: ${stop.includes('model limit') ? 'reached' : 'not reported'} · ${stop} · no merge approval`,
+    `${queue.id} · ${queue.started} → ${new Date().toISOString()}`, ...notes].join('\n');
+  cards.sort((a, b) => Number(a.style) - Number(b.style));
+  writeReport(dir, 'Night Crew · real target queue', summary, cards, links.join(' · '));
 }
 
 export function simulatedPage(dir: string, p: Packet, summary: string) {

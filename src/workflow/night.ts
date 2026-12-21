@@ -95,7 +95,7 @@ function graph(run: Run, agents: ReturnType<typeof crew>['agents']) {
 
 export async function night(dir: string, start?: Run, pauseAfter?: string) {
   if (start) {
-    mkdirSync(join(dir, 'evidence'));
+    mkdirSync(join(dir, 'evidence'), { recursive: true });
     if (start.target) record(dir, 'target.json', start.target);
     persist(dir, start);
   }
