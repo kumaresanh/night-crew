@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "outcome": {
+    "status": "failed"
+  },
+  "exit_code": 1,
+  "exit_classification": "failure",
+  "tools": {
+    "calls": 0,
+    "successes": 0,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "fail-on-ask",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {},
+  "model_steps": 0,
+  "sandbox_degraded": false,
+  "approval_bypass": false,
+  "error": "tool error: could not create C:\\Users\\Unknown\\AppData\\Local\\Packages\\sandbox.{27d43db3-7c55-48fc-86ef-ed8cde2a39bd}\\AC\\Tirion\\workspaces, where Tirion keeps its files: Access is denied. (os error 5); check that your account can reach it and that no other account can change it"
+}

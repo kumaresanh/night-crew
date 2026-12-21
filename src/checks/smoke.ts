@@ -1,0 +1,21 @@
+import { mkdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { baseline, verify } from '../agents/verifier.js';
+import { tirion } from '../real/tirion.js';
+import { issues } from '../simulation/issues.js';
+import { prepareRepo, prepareTree } from '../tools/git.js';
+import { save } from '../tools/logger.js';
+
+const dir = resolve('runs', crypto.randomUUID());
+mkdirSync(join(dir, 'evidence'), { recursive: true });
+console.log('Real Tirion smoke on simulated fixture:', dir);
+const issue = issues[2];
+const base = await prepareRepo(dir);
+const before = baseline(dir, base, 60000);
+if (!before.ok) throw new Error('Smoke baseline failed');
+const root = prepareTree(dir, issue, base);
+const attempts = await tirion(dir, root, { ...issue, rule: 'simulated/mutable-binding', message: issue.title, line: 2 }, 0, Date.now() + 600000);
+const outcome = attempts[0].reason === 'done' ? verify(dir, issue, base, before, 60000) : undefined;
+save(join(dir, 'smoke.json'), JSON.stringify({ fixture: true, fixer: 'tirion', base, before, attempts, outcome }, null, 2));
+console.log(attempts, outcome?.status);
+if (outcome?.status !== 'accepted') process.exitCode = 1;

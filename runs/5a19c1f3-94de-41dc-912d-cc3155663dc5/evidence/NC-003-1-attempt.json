@@ -1,0 +1,8 @@
+{
+  "session": "subagent_session_5ca09f18-d5ef-49c5-9014-712c9c29066c",
+  "exit": 1,
+  "reason": "Tirion failed (exit 1)",
+  "limit": false,
+  "elapsedMs": 34314,
+  "resultFile": "NC-003-1-result.json"
+}
