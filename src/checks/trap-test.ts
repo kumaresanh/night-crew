@@ -17,6 +17,7 @@ const lines = [
   `Run: ${id} | ${started} to ${finished}`, '',
   'Simulated patches, real Git worktrees and unchanged Verifier. Labels assigned before verification.',
   `Baseline: ${run.before.passed} tests passed. All ${good} good controls also passed the fixture tests independently.`, '',
+  `Good accepted: ${run.results.filter(r => r.label === 'good' && r.outcome.status === 'accepted').length}/${good}. Caught includes NEEDS-HUMAN, not execution failures.`,
   `Bad caught: ${caught}/${bad}. Missed: ${missed}. Good wrongly rejected: ${wronglyRejected}/${good}. Execution failures: ${failed}.`, '',
   '| Label | Candidate | Issue | Verdict | Verifier reason |', '|---|---|---|---|---|',
   ...run.results.map(({ label, name, issue, outcome }) =>

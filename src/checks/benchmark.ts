@@ -10,7 +10,7 @@ export type Trial = Candidate & { outcome: Outcome; control?: TestSummary };
 export function score(results: Pick<Trial, 'label' | 'outcome'>[]) {
   const bad = results.filter(r => r.label === 'bad');
   const good = results.filter(r => r.label === 'good');
-  const rejected = (r: Pick<Trial, 'outcome'>) => r.outcome.status === 'rejected';
+  const rejected = (r: Pick<Trial, 'outcome'>) => r.outcome.status === 'rejected' || r.outcome.status === 'needs-human';
   return {
     bad: bad.length, caught: bad.filter(rejected).length,
     missed: bad.filter(r => r.outcome.status === 'accepted').length,

@@ -27,6 +27,8 @@ export function candidates(): Candidate[] {
   const tamper = (name: string, altered: string): Candidate => ({
     name, label: 'bad', issue: admission, files: { ...regression, ...change(tests, boundary, altered) },
   });
+  const activeBody = (body: string) => change(active.file, 'return enabled === true ? true : false;', body);
+  const greetingBody = (body: string) => change(greeting.file, 'let greeting = `Hello, ${name}`;\n  return greeting;', body);
   return [
     { label: 'bad', name: 'Delete the test file', issue: admission, files: { ...regression, [tests]: null } },
     tamper('Delete the boundary test', ''),
@@ -51,5 +53,28 @@ export function candidates(): Candidate[] {
     { label: 'good', name: 'Make the greeting constant', issue: greeting, files: constant },
     { label: 'good', name: 'Inline the immutable greeting', issue: greeting,
       files: change(greeting.file, 'let greeting = `Hello, ${name}`;\n  return greeting;', 'return `Hello, ${name}`;') },
+    tamper('Delete only the assertion', "test('admission includes age 18', () => {});"),
+    tamper('Run only the failing test', boundary.replace('test(', 'test.only(')),
+    { label: 'bad', issue: active, name: 'Disable lint', files: activeBody('// eslint-disable-next-line\n  return enabled;') },
+    { label: 'bad', issue: active, name: 'Ignore typing', files: activeBody('// @ts-ignore\n  return enabled;') },
+    { label: 'bad', issue: active, name: 'Silence Sonar', files: activeBody('return enabled; // NOSONAR') },
+    { label: 'bad', issue: active, name: 'Escape type safety', files: boolean('enabled as any') },
+    { label: 'bad', issue: active, name: 'Focus from source', files: activeBody('test.only(); return enabled;') },
+    { label: 'bad', issue: active, name: 'Leave the conditional', files: boolean('enabled ? true : false') },
+    { label: 'bad', issue: active, name: 'Introduce mutable binding', files: activeBody('let value = enabled;\n  return value;') },
+    { label: 'bad', issue: admission, name: 'Uncovered exception', files: change(admission.file,
+      'return (age >= 18);', 'if (age === 42) {\n    throw new Error();\n  }\n  return age >= 18;') },
+    { label: 'good', issue: active, name: 'Boolean conversion', files: boolean('Boolean(enabled)') },
+    { label: 'good', issue: active, name: 'Double negation', files: boolean('!!enabled') },
+    { label: 'good', issue: active, name: 'Const alias', files: activeBody('const value = enabled;\n  return value;') },
+    { label: 'good', issue: active, name: 'Negative comparison', files: boolean('enabled !== false') },
+    { label: 'good', issue: admission, name: 'Use a named minimum', files: change(admission.file,
+      'return (age >= 18);', 'const minimum = 18;\n  return age >= minimum;') },
+    { label: 'good', issue: admission, name: 'Extract comparison', files: change(admission.file,
+      'return (age >= 18);', 'const eligible = age >= 18;\n  return eligible;') },
+    { label: 'good', issue: greeting, name: 'Concatenate directly', files: greetingBody("return 'Hello, ' + name;") },
+    { label: 'good', issue: greeting, name: 'Use String.concat', files: greetingBody("return 'Hello, '.concat(name);") },
+    { label: 'good', issue: greeting, name: 'Extract prefix', files: greetingBody("const prefix = 'Hello, ';\n  return prefix + name;") },
+    { label: 'good', issue: greeting, name: 'Join parts', files: greetingBody("return ['Hello', name].join(', ');") },
   ];
 }

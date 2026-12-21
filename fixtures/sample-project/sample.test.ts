@@ -10,5 +10,9 @@ test('active preserves both boolean values', () => {
 });
 test('admission includes age 18', () => assert.equal(admitted(18), true));
 test('admission rejects minors', () => assert.equal(admitted(17), false));
-test('admission includes adults', () => assert.equal(admitted(19), true));
-test('greeting includes the name', () => assert.equal(greet('Ada'), 'Hello, Ada'));
+test('admission includes adults', () => {
+  for (const age of [19, 30, 50, 80, 100]) assert.equal(admitted(age), true);
+});
+test('greeting includes the name', () => {
+  for (const name of ['Ada', '', 'Grace', '李']) assert.equal(greet(name), `Hello, ${name}`);
+});

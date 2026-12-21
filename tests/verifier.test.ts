@@ -20,7 +20,7 @@ test('Verifier independently checks real tests, exact scope and missing evidence
   const good = readFileSync(file, 'utf8').replace('let ', 'const ');
   writeFileSync(file, good);
   assert.equal(check().status, 'accepted');
-  assert.equal(verify(dir, issue, base, { ...before, ok: false }, 10000).status, 'failed');
+  assert.equal(verify(dir, issue, base, { ...before, ok: false }, 10000).status, 'needs-human');
   appendFileSync(file, '\ntry {} catch {}');
   assert.match(check().reason, /hidden errors/);
   writeFileSync(file, good);

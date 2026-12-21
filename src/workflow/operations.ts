@@ -33,7 +33,7 @@ async function finish(dir: string, run: Run, packet: Packet, outcome: Outcome): 
   const summary: Summary = { id: issue.id, branch: branch(issue), status: outcome.status, reason: outcome.reason };
   const evidence = { simulation: true, ...summary, title: issue.title, base: packet.base,
     worktree: `worktrees/${issue.id}`, session: packet.session, action: packet.action,
-    before: packet.before, after: outcome.after, diff: outcome.diff };
+    before: packet.before, after: outcome.after, diff: outcome.diff, checks: outcome.checks };
   save(join(dir, 'evidence', `${issue.id}.json`), JSON.stringify(evidence, null, 2) + '\n');
   await remember(dir, summary);
   log(dir, 'verdict', summary);
@@ -70,7 +70,7 @@ export async function perform(dir: string, run: Run, p: Packet): Promise<Packet>
         case 'baseline': {
           const before = baseline(dir, p.base, testMs);
           save(join(dir, 'evidence', `${issue.id}-baseline.json`), JSON.stringify(before, null, 2));
-          if (!before.ok) return { status: 'failed', reason: 'Baseline tests failed or incomplete' };
+          if (!before.ok) return { status: 'needs-human', reason: 'Baseline tests failed or incomplete' };
           return { ...p, phase: 'worktree', before };
         }
         case 'worktree':

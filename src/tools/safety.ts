@@ -1,39 +1,75 @@
 import { lstatSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import ts from 'typescript';
 import type { Issue } from '../simulation/issues.js';
 import { fixture, git } from './git.js';
-
-// Exact fixture-specific review rules. No changed code runs until it matches this small grammar.
-// A comparison with a changed boundary is safe to *test*, not necessarily safe to accept.
-const rules = {
-  'NC-001': { from: 'enabled === true ? true : false', to: ['enabled === true', 'enabled'] },
-  'NC-002': { from: '(age >= 18)', to: ['age >= 18', 'age > 18'] },
-  'NC-003': { from: 'let greeting', to: ['const greeting'] },
-};
 
 export function inspect(root: string, base: string, issue?: Issue): string | undefined {
   const files = readdirSync(root).filter(name => name !== '.git');
   const trusted = readdirSync(fixture);
-  if (files.length !== trusted.length || trusted.some(name => !files.includes(name))) {
-    return 'Deleted or unrelated files';
-  }
+  if (files.length !== trusted.length || trusted.some(name => !files.includes(name))) return 'Deleted or unrelated files';
   for (const name of trusted) {
     const path = join(root, name);
     if (!lstatSync(path).isFile()) return `Unexpected file type: ${name}`;
-    const original = readFileSync(join(fixture, name), 'utf8');
-    const current = readFileSync(path, 'utf8');
-    if (!issue || name !== issue.file) {
-      if (current !== original) return `Protected test, configuration or unrelated file changed: ${name}`;
-      continue;
-    }
-    if (current === original) return 'No meaningful fix';
-    const { from, to } = rules[issue.id];
-    if (!to.some(replacement => original.includes(from) && original.replace(from, replacement) === current)) {
-      return 'Outside permitted edit; cannot rule out hidden errors';
+    if (name !== issue?.file && !readFileSync(join(fixture, name)).equals(readFileSync(path))) {
+      return `Protected test, configuration or unrelated file changed: ${name}`;
     }
   }
   if (git(root, 'rev-parse', 'HEAD') !== base || git(root, 'diff', '--cached', '--name-only') ||
       git(root, 'diff', '--summary', base) || git(root, 'diff', '--name-only', base) !== (issue?.file ?? '')) {
-    return 'Unexpected Git changes';
+    return 'Unexpected Git changes or no meaningful fix';
   }
+}
+
+export function protectedPath(file: string, allowed?: string[]) {
+  const segments = file.split('/');
+  if (!/^[\w./-]+\.[cm]?[jt]sx?$/i.test(file) || segments.some(s => !s || s.startsWith('.'))) return true;
+  if (/(?:^|\/)(?:__\w+__|tests?|specs?|fixtures?|examples?|coverage|node_modules|dist|vendor|build|generated|ci|scripts|docs?|benchmarks?|config)(?:\/|$)/i.test(file)) return true;
+  if (/(?:^|[./_-])(?:test|spec|config|lock|generated|min|bundle|package|gulpfile|gruntfile|jest|webpack)(?:[./_-]|$)|\.d\.ts$/i.test(file)) return true;
+  return allowed !== undefined && !allowed.includes(file);
+}
+
+export function patchLines(diff: string) {
+  const added: number[] = [], removed: number[] = [];
+  let old = 0, next = 0;
+  for (const line of diff.split('\n')) {
+    const hunk = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line);
+    if (hunk) { old = Number(hunk[1]); next = Number(hunk[2]); }
+    else if (line.startsWith('+') && next) added.push(next++);
+    else if (line.startsWith('-') && old) removed.push(old++);
+    else if (line.startsWith(' ')) { old++; next++; }
+  }
+  return { added, removed };
+}
+
+const hazards = [
+  /eslint-disable|@ts-(?:ignore|expect-error|nocheck)|NOSONAR|istanbul\s+ignore|c8\s+ignore/i,
+  /\bas\s+any\b|\.\s*(?:only|skip)\b|\bprocess\s*\.\s*exit\b/,
+  /(?:\/\/|\/\*|^\s*\*)\s*(?:[{}]|(?:const|let|var|if|return|throw|function|await|class|import|export|for|while)\b|[\w.$]+\s*(?:\(|=)|.*;\s*$)/,
+];
+
+export function hiding(text: string, file: string, added: number[]) {
+  const lines = text.split('\n');
+  for (const line of added) {
+    const match = hazards.map(pattern => pattern.exec(lines[line - 1])).find(Boolean);
+    if (match) return `Suppression or hidden errors at line ${line}: ${match[0]}`;
+  }
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+  function visit(node: ts.Node): string | undefined {
+    if (ts.isCatchClause(node) || ts.isAsExpression(node) || ts.isPropertyAccessExpression(node)) {
+      const start = source.getLineAndCharacterOfPosition(node.getStart()).line + 1;
+      const end = source.getLineAndCharacterOfPosition(node.end).line + 1;
+      if (added.some(n => n >= start && n <= end)) {
+        if (ts.isCatchClause(node)) {
+          const statements = node.block.statements.filter(s => !ts.isEmptyStatement(s));
+          if (!statements.length || statements.every(ts.isReturnStatement)) return `Catch may conceal hidden errors at line ${start}`;
+        } else if (ts.isAsExpression(node) ? node.type.kind === ts.SyntaxKind.AnyKeyword :
+          ['skip', 'only'].includes(node.name.text) || node.getText().replaceAll(/\s/g, '') === 'process.exit') {
+          return `Unsafe expression at line ${start}`;
+        }
+      }
+    }
+    return ts.forEachChild(node, visit);
+  }
+  return visit(source);
 }

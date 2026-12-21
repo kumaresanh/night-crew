@@ -1,0 +1,84 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { git } from './git.js';
+import { hiding, patchLines, protectedPath } from './safety.js';
+import type { TestSummary } from './tests.js';
+
+export type Finding = { rule: string; line: number; message: string };
+export type Check = { name: string; ok: boolean; detail: string; raw?: unknown };
+export type Outcome = {
+  status: 'accepted' | 'rejected' | 'failed' | 'needs-human';
+  reason: string;
+  after?: TestSummary;
+  diff?: string;
+  checks?: Check[];
+};
+export type Review = {
+  root: string; base: string; file: string; budget: number; allowed?: string[];
+  before: TestSummary; tests: () => TestSummary; commands: () => Check[];
+  scope: () => string | undefined;
+  scan: () => { before: Finding[]; after: Finding[]; original: Pick<Finding, 'rule' | 'line'> };
+};
+
+export function scanProblem({ before, after, original }: ReturnType<Review['scan']>, lines: ReturnType<typeof patchLines>) {
+  const index = before.findIndex(f => f.rule === original.rule && f.line === original.line);
+  if (index < 0) return 'Original issue not reproduced locally';
+  const remaining = before.filter((_, i) => i !== index);
+  for (const finding of after) {
+    const old = finding.line - lines.added.filter(n => n < finding.line).length;
+    const mapped = lines.removed.reduce((line, n) => n <= line ? line + 1 : line, old);
+    const prior = remaining.findIndex(f => f.rule === finding.rule && f.message === finding.message &&
+      f.line === mapped && !lines.added.includes(finding.line));
+    if (prior < 0) return `${finding.rule === original.rule ? 'Issue remains or recurs' : 'New issue'}: ${finding.rule} line ${finding.line}`;
+    remaining.splice(prior, 1);
+  }
+}
+
+function coverageProblem(review: Review, after: TestSummary, lines: ReturnType<typeof patchLines>) {
+  const missing = (tests: TestSummary, changed: number[]) => changed.filter(n => !tests.coverage?.[review.file]?.includes(n));
+  return { before: missing(review.before, lines.removed), after: missing(after, lines.added) };
+}
+
+export function reviewPatch(review: Review): Outcome {
+  const { root, base, file, before } = review;
+  const checks: Check[] = [];
+  const result: Outcome = { status: 'rejected', reason: '', checks };
+  function check(name: string, problem?: string, raw?: unknown, human = false) {
+    checks.push({ name, ok: !problem, detail: problem ?? 'pass', raw });
+    if (problem && !result.reason) {
+      result.reason = problem;
+      if (human) result.status = 'needs-human';
+    }
+    return !problem;
+  }
+  const diff = () => git(root, 'diff', '--no-ext-diff', '--no-textconv', base);
+  try {
+    if (!check('Baseline', before.ok && before.names.length ? undefined : 'Missing or failing baseline', undefined, true)) return result;
+    result.diff = diff();
+    const scope = () => protectedPath(file, review.allowed) ? `Protected file: ${file}` : review.scope();
+    if (!check('Scope', scope())) return result;
+    const lines = patchLines(result.diff);
+    const size = lines.added.length + lines.removed.length;
+    if (!check('Diff budget', size && size <= review.budget ? undefined : `Changed ${size} lines; expected 1–${review.budget}`, lines)) return result;
+    if (!check('Hiding', hiding(readFileSync(join(root, file), 'utf8'), file, lines.added))) return result;
+    const after = result.after = review.tests();
+    const same = JSON.stringify([...before.names].sort()) === JSON.stringify([...after.names].sort());
+    check('Tests', after.ok && after.passed >= before.passed ? undefined :
+      `Post-fix tests failed or incomplete: ${after.failed.join(', ') || 'missing clean result'}`);
+    check('Test identities', same ? undefined : 'Test identities changed');
+    for (const item of review.commands()) check(item.name, item.ok ? undefined : item.detail, item.raw);
+    const scan = review.scan();
+    check('Rule rescan', scanProblem(scan, lines), scan);
+    const uncovered = coverageProblem(review, after, lines);
+    const proven = !uncovered.before.length && !uncovered.after.length;
+    check('Coverage', proven ? undefined : `not proven by tests: ${JSON.stringify(uncovered)}`, uncovered, true);
+    check('Integrity', scope() ?? (diff() === result.diff ? undefined : 'Patch changed during verification'));
+    if (!result.reason) {
+      result.status = 'accepted';
+      result.reason = `${after.passed}/${before.names.length} tests passed; rule cleared; ${size} changed lines covered`;
+    }
+  } catch (error) {
+    check('Evidence', String(error), undefined, true);
+  }
+  return result;
+}
