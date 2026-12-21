@@ -1,0 +1,337 @@
+{
+  "run": {
+    "id": "3e2a7eda-2e4f-4150-a8e3-1e57fb2476bf",
+    "started": "2026-12-21T17:30:06.173Z",
+    "limits": {
+      "maxIssues": 4,
+      "maxFixes": 4,
+      "maxRetries": 2,
+      "fixerTimeout": 60000,
+      "testTimeout": 90000,
+      "nightTimeout": 3600000
+    },
+    "target": {
+      "path": "D:\\my-night-shift\\.night\\targets\\fast-xml-parser",
+      "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+      "sourceDirs": [
+        "src"
+      ],
+      "install": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "test": [
+        "node",
+        "node_modules/jasmine/bin/jasmine.js",
+        "spec/*spec.js"
+      ],
+      "reporter": "jasmine",
+      "checks": {
+        "typecheck": [
+          "npm",
+          "run",
+          "test-types"
+        ],
+        "lint": [
+          "npm",
+          "run",
+          "lint"
+        ],
+        "build": [
+          "npm",
+          "run",
+          "bundle"
+        ]
+      },
+      "allowedRules": [
+        "S1128",
+        "S1066",
+        "S1854",
+        "S3626",
+        "S1481",
+        "S1126",
+        "S3723"
+      ],
+      "diffBudget": 40
+    },
+    "smoke": "43bf3dc7-232c-431f-81e4-e0e3e2f40f62"
+  },
+  "checkpoint": {
+    "id": "workflow_checkpoint_ff4a004a-dff7-4ece-b190-4902996bb4e6",
+    "phase": "finished",
+    "superstep": 4,
+    "createdAt": "2026-12-21T17:30:39.850Z",
+    "completedNodeIds": [
+      "input",
+      "setup",
+      "plan1",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "setup",
+      "plan1",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-setup",
+      "setup-plan1",
+      "plan1-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "runId": "3e2a7eda-2e4f-4150-a8e3-1e57fb2476bf"
+      },
+      "nodes": {
+        "input": {
+          "runId": "3e2a7eda-2e4f-4150-a8e3-1e57fb2476bf"
+        },
+        "setup": {
+          "id": "tool_call_5058a04c-36c7-43b1-ad01-c1d41160101f",
+          "name": "setup",
+          "ok": true,
+          "content": {
+            "base": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+            "phase": "plan",
+            "completed": []
+          },
+          "metadata": {
+            "durationMs": 33458
+          }
+        },
+        "plan1": {
+          "id": "run_56d0f2eb-89a0-4c96-8681-9cccd962d60f",
+          "agentId": "Planner",
+          "sessionId": "session_9e931fd3-9a8e-4d4a-b8ec-dad8142825fc",
+          "traceId": "trace_cf376d43-5efc-47be-b544-e2fab5b77509",
+          "content": "night: report",
+          "toolResults": [
+            {
+              "id": "21ebb490-58a9-4207-8349-dbbe9654a374",
+              "name": "run_Planner",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+              },
+              "metadata": {
+                "durationMs": 2
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Reporter",
+            "reason": "night (report)",
+            "payload": {
+              "packet": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+            }
+          }
+        },
+        "report": {
+          "id": "run_7bf33b0d-93de-4bff-8938-b76b0247ba48",
+          "agentId": "Reporter",
+          "sessionId": "session_e35fa0ea-6348-4c54-af7e-539909b7a8a4",
+          "traceId": "trace_8a6936b2-0e3a-4f1d-a267-73a803e0d517",
+          "content": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}",
+          "toolResults": [
+            {
+              "id": "822e5b3e-804d-4e34-bdae-7f27d8a12c34",
+              "name": "run_Reporter",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+              },
+              "metadata": {
+                "durationMs": 6
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0
+        },
+        "final": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T17:30:06.194Z",
+          "endedAt": "2026-12-21T17:30:06.199Z",
+          "input": {
+            "runId": "3e2a7eda-2e4f-4150-a8e3-1e57fb2476bf"
+          },
+          "output": {
+            "runId": "3e2a7eda-2e4f-4150-a8e3-1e57fb2476bf"
+          }
+        },
+        {
+          "nodeId": "setup",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T17:30:06.204Z",
+          "endedAt": "2026-12-21T17:30:39.666Z",
+          "input": {
+            "runId": "3e2a7eda-2e4f-4150-a8e3-1e57fb2476bf"
+          },
+          "output": {
+            "id": "tool_call_5058a04c-36c7-43b1-ad01-c1d41160101f",
+            "name": "setup",
+            "ok": true,
+            "content": {
+              "base": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+              "phase": "plan",
+              "completed": []
+            },
+            "metadata": {
+              "durationMs": 33458
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5058a04c-36c7-43b1-ad01-c1d41160101f",
+            "name": "setup",
+            "ok": true,
+            "content": {
+              "base": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+              "phase": "plan",
+              "completed": []
+            },
+            "metadata": {
+              "durationMs": 33458
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "plan1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T17:30:39.670Z",
+          "endedAt": "2026-12-21T17:30:39.824Z",
+          "input": {
+            "base": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+            "phase": "plan",
+            "completed": []
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "report",
+              "update": {
+                "id": "run_56d0f2eb-89a0-4c96-8681-9cccd962d60f",
+                "agentId": "Planner",
+                "sessionId": "session_9e931fd3-9a8e-4d4a-b8ec-dad8142825fc",
+                "traceId": "trace_cf376d43-5efc-47be-b544-e2fab5b77509",
+                "content": "night: report",
+                "toolResults": [
+                  {
+                    "id": "21ebb490-58a9-4207-8349-dbbe9654a374",
+                    "name": "run_Planner",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 2
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Reporter",
+                  "reason": "night (report)",
+                  "payload": {
+                    "packet": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+                  }
+                }
+              },
+              "payload": {
+                "report": {
+                  "toAgentId": "Reporter",
+                  "reason": "night (report)",
+                  "payload": {
+                    "packet": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_56d0f2eb-89a0-4c96-8681-9cccd962d60f",
+          "runtimeTraceId": "trace_cf376d43-5efc-47be-b544-e2fab5b77509"
+        },
+        {
+          "nodeId": "report",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-21T17:30:39.831Z",
+          "endedAt": "2026-12-21T17:30:39.842Z",
+          "input": {
+            "toAgentId": "Reporter",
+            "reason": "night (report)",
+            "payload": {
+              "packet": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+            }
+          },
+          "output": {
+            "id": "run_7bf33b0d-93de-4bff-8938-b76b0247ba48",
+            "agentId": "Reporter",
+            "sessionId": "session_e35fa0ea-6348-4c54-af7e-539909b7a8a4",
+            "traceId": "trace_8a6936b2-0e3a-4f1d-a267-73a803e0d517",
+            "content": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}",
+            "toolResults": [
+              {
+                "id": "822e5b3e-804d-4e34-bdae-7f27d8a12c34",
+                "name": "run_Reporter",
+                "ok": true,
+                "content": {
+                  "packet": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+                },
+                "metadata": {
+                  "durationMs": 6
+                }
+              }
+            ],
+            "learningItems": 1,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_7bf33b0d-93de-4bff-8938-b76b0247ba48",
+          "runtimeTraceId": "trace_8a6936b2-0e3a-4f1d-a267-73a803e0d517"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-21T17:30:39.846Z",
+          "endedAt": "2026-12-21T17:30:39.847Z",
+          "input": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}",
+          "output": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+        }
+      ],
+      "commandPayloads": {
+        "plan1": {
+          "report": {
+            "toAgentId": "Reporter",
+            "reason": "night (report)",
+            "payload": {
+              "packet": "{\"base\":\"d92f44ff1046c42f6d67889737365e75ba664cf4\",\"phase\":\"report\",\"completed\":[],\"stop\":\"model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62\"}"
+            }
+          }
+        }
+      }
+    },
+    "graphFingerprint": "cccfef0ff7d8aaa34de73db15fbf7f002a17ebd3702a532702c428e81b6275e7"
+  }
+}

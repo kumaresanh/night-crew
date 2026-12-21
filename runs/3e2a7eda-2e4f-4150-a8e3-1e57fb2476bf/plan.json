@@ -1,0 +1,2297 @@
+{
+  "source": "Local SonarJS (no Cloud project configured)",
+  "decisions": [
+    {
+      "issue": {
+        "id": "local-002ebe9416c1e1d0",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 41,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-05a4f900ef31a421",
+        "rule": "S1135",
+        "file": "src/v6/valueParsers/booleanParser.js",
+        "line": 15,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-067df1f5ec557e78",
+        "rule": "S3776",
+        "file": "src/validator.js",
+        "line": 221,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 28 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-0aecc534566407ad",
+        "rule": "S2310",
+        "file": "src/v6/TagPath.js",
+        "line": 20,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-10de8389e2ac8b5c",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 526,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-1102da2a4a718800",
+        "rule": "S1135",
+        "file": "src/v6/OutputBuilders/JsObjBuilder.js",
+        "line": 129,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-112464ab5dbfc593",
+        "rule": "S1135",
+        "file": "src/v6/inputSource/StringSource.js",
+        "line": 110,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-136df9a907fc76ba",
+        "rule": "S1135",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 221,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-1a69d91f2f63e16d",
+        "rule": "S5843",
+        "file": "src/v6/valueParsers/currency.js",
+        "line": 17,
+        "message": "Simplify this regular expression to reduce its complexity from 30 to the 20 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-1b3c831aaf236725",
+        "rule": "S6353",
+        "file": "src/v6/EntitiesParser.js",
+        "line": 16,
+        "message": "Use concise character class syntax '\\d' instead of '[0-9]'.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-1e3d474e0f280462",
+        "rule": "S125",
+        "file": "src/v6/TagPath.js",
+        "line": 79,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-218937cad9c6c6ab",
+        "rule": "S1135",
+        "file": "src/v6/inputSource/BufferSource.js",
+        "line": 64,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-26e4990825cf90c2",
+        "rule": "S1135",
+        "file": "src/v6/OutputBuilders/JsMinArrBuilder.js",
+        "line": 38,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-2725ce2dd24e70b2",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 85,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-27302c83bb15aa85",
+        "rule": "S6353",
+        "file": "src/v6/valueParsers/EntitiesParser.js",
+        "line": 16,
+        "message": "Use concise character class syntax '\\d' instead of '[0-9]'.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-28500af4c3301d50",
+        "rule": "S125",
+        "file": "src/v6/OutputBuilders/JsMinArrBuilder.js",
+        "line": 76,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-2b0fc68e9ac7b959",
+        "rule": "S1135",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 193,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-2d9b82a52b73687a",
+        "rule": "S125",
+        "file": "src/validator.js",
+        "line": 412,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-342c936bcfb6206a",
+        "rule": "S125",
+        "file": "src/v6/inputSource/StringSource.js",
+        "line": 97,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-34fff4abc225e19d",
+        "rule": "S101",
+        "file": "src/v6/valueParsers/number.js",
+        "line": 4,
+        "message": "Rename class \"numParser\" to match the regular expression ^[A-Z][a-zA-Z0-9]*$.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-366fdc1ea7ce6f59",
+        "rule": "S1135",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 127,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-392e75f341eb96cb",
+        "rule": "S125",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 319,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-399fc897c256f52a",
+        "rule": "S125",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 15,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-3ca57b2607aad91b",
+        "rule": "S1135",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 510,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-445d1213b2ab0153",
+        "rule": "S2310",
+        "file": "src/v6/TagPath.js",
+        "line": 27,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-445d1213b2ab0153",
+        "rule": "S2310",
+        "file": "src/v6/TagPath.js",
+        "line": 27,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-4714751197bf79bc",
+        "rule": "S125",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 70,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-4774a7f0b60e7f7d",
+        "rule": "S2310",
+        "file": "src/xmlparser/DocTypeReader.js",
+        "line": 73,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-4a9d27a4f126e330",
+        "rule": "S101",
+        "file": "src/v6/valueParsers/booleanParser.js",
+        "line": 1,
+        "message": "Rename class \"boolParser\" to match the regular expression ^[A-Z][a-zA-Z0-9]*$.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-4cdd652489b32bc4",
+        "rule": "S125",
+        "file": "src/xmlparser/xmlNode.js",
+        "line": 18,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-4d1baaf3e7264c1e",
+        "rule": "S930",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 39,
+        "message": "This function expects 1 argument, but 3 were provided.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Not a suggestion rule"
+      },
+      "chosen": false,
+      "reason": "Not a suggestion rule"
+    },
+    {
+      "issue": {
+        "id": "local-5d24edaf51a48074",
+        "rule": "S125",
+        "file": "src/validator.js",
+        "line": 497,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-5e18e523df92d9f9",
+        "rule": "S125",
+        "file": "src/v6/OutputBuilders/JsObjBuilder.js",
+        "line": 106,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-66418d3d067806a5",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 606,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-68a24bc6ff93e36d",
+        "rule": "S1135",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 138,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-69cec0ccf9ac2746",
+        "rule": "S125",
+        "file": "src/v6/inputSource/StringSource.js",
+        "line": 89,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-6d9be51edbac7122",
+        "rule": "S125",
+        "file": "src/validator.js",
+        "line": 62,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-6fcab2bb04da2f45",
+        "rule": "S2310",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 31,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-72e8d74208001a45",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 149,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-72e8d74208001a45",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 149,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-73d2243e85f52b31",
+        "rule": "S1871",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 123,
+        "message": "This branch's code block is the same as the block for the branch on line 119.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-75151495d5c00037",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 831,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-75949228e5b0ff4f",
+        "rule": "S6035",
+        "file": "src/v6/valueParsers/currency.js",
+        "line": 17,
+        "message": "Replace this alternation with a character class.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-75d48e6ade55294c",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 405,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-7887a5d9faa9929d",
+        "rule": "S125",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 19,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-7c09b3c821c7ebf4",
+        "rule": "S3776",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 714,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 17 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-80cb8896df44ccf0",
+        "rule": "S125",
+        "file": "src/validator.js",
+        "line": 10,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-81619d33e81f1eaa",
+        "rule": "S1135",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 716,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-82f59a1fc37b0af3",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 587,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-835c4689d5058ae1",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 430,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-8400486fa8e70bc9",
+        "rule": "S1135",
+        "file": "src/v6/inputSource/StringSource.js",
+        "line": 99,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-8631423c48f7a642",
+        "rule": "S1135",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 197,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-877ea97a4407a362",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 412,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-88ca6262784e201e",
+        "rule": "S1135",
+        "file": "src/v6/OutputBuilders/JsObjBuilder.js",
+        "line": 84,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-89d5a963b7bfd643",
+        "rule": "S5852",
+        "file": "src/v6/valueParsers/currency.js",
+        "line": 17,
+        "message": "Make sure the regex used here, which is vulnerable to super-linear runtime due to backtracking, cannot lead to denial of service.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Not a suggestion rule"
+      },
+      "chosen": false,
+      "reason": "Not a suggestion rule"
+    },
+    {
+      "issue": {
+        "id": "local-8ba9b1a45c98799f",
+        "rule": "S2310",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 37,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-8effd5362e5f72a0",
+        "rule": "S125",
+        "file": "src/v6/OutputBuilders/JsArrBuilder.js",
+        "line": 65,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9265abfdb93fde3d",
+        "rule": "S2310",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 28,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-93323d7bf2fb36f9",
+        "rule": "S3776",
+        "file": "src/xmlparser/node2json.js",
+        "line": 48,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 57 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-98417a76bff1793b",
+        "rule": "S1135",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 45,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9947f5f002dcd8de",
+        "rule": "S1135",
+        "file": "src/v6/OutputBuilders/BaseOutputBuilder.js",
+        "line": 8,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9c4777ed26483b1f",
+        "rule": "S4144",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 183,
+        "message": "Update this function so that its implementation is not identical to the one on line 177.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9d3a8681b7bdc56a",
+        "rule": "S1135",
+        "file": "src/v6/OutputBuilders/ParserOptionsBuilder.js",
+        "line": 43,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9d796a4a445eb999",
+        "rule": "S125",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 62,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9e595639b6bdff40",
+        "rule": "S1135",
+        "file": "src/v6/inputSource/StringSource.js",
+        "line": 98,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9f171cfdd188b3bf",
+        "rule": "S3776",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 110,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 16 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a05d8b4a4ef044de",
+        "rule": "S2310",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 46,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a129613e3614972c",
+        "rule": "S1135",
+        "file": "src/v6/XmlSpecialTagsReader.js",
+        "line": 18,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a1a31ba25c1aa3a5",
+        "rule": "S3776",
+        "file": "src/v6/XmlSpecialTagsReader.js",
+        "line": 39,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 35 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a1b40c4ad2fae773",
+        "rule": "S125",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 139,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a574661ae5ad98f5",
+        "rule": "S1135",
+        "file": "src/v6/XmlSpecialTagsReader.js",
+        "line": 49,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a6675ae379da1e12",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 826,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a827179be879e464",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 57,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-aaa185f080511b07",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 530,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-aaa60f3aa7003f2f",
+        "rule": "S2589",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 42,
+        "message": "This always evaluates to truthy. Consider refactoring this code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-aafc39a83b221985",
+        "rule": "S6035",
+        "file": "src/v6/valueParsers/currency.js",
+        "line": 17,
+        "message": "Replace this alternation with a character class.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-aead53a6d6e59d9d",
+        "rule": "S2310",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 34,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-b091b24e1db14595",
+        "rule": "S1135",
+        "file": "src/v6/OutputBuilders/JsMinArrBuilder.js",
+        "line": 63,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-b1c6324623b9679e",
+        "rule": "S1135",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 120,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-b2346b3b83675bab",
+        "rule": "S1135",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 168,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-b4c0ef2b4729b72e",
+        "rule": "S1135",
+        "file": "src/v6/OutputBuilders/JsArrBuilder.js",
+        "line": 54,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-b4c4c0eeabb5a1d2",
+        "rule": "S3776",
+        "file": "src/v6/inputSource/StringSource.js",
+        "line": 50,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 20 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-b76e9a8595cb68c9",
+        "rule": "S1135",
+        "file": "src/v6/OutputBuilders/JsArrBuilder.js",
+        "line": 79,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ba23b3c7892e14b0",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 835,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-bab215ea6f50acad",
+        "rule": "S125",
+        "file": "src/v6/OutputBuilders/BaseOutputBuilder.js",
+        "line": 3,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-bb030967a95eb546",
+        "rule": "S125",
+        "file": "src/v6/OutputBuilders/JsArrBuilder.js",
+        "line": 67,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-bdc7a45796b121d5",
+        "rule": "S3776",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 9,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 30 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-bdd6a2784922512a",
+        "rule": "S125",
+        "file": "src/validator.js",
+        "line": 414,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c2afe87e066b1011",
+        "rule": "S1135",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 715,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c3f22137bac87125",
+        "rule": "S3776",
+        "file": "src/validator.js",
+        "line": 344,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 28 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c42436d0e753f684",
+        "rule": "S1135",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 128,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c5431f43351c2d08",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 858,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c7a9b67e218071f7",
+        "rule": "S1135",
+        "file": "src/v6/OutputBuilders/JsArrBuilder.js",
+        "line": 37,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c859da2759d14e67",
+        "rule": "S3776",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 800,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 65 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c8861b3c8b490a80",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 729,
+        "message": "Remove this assignment of \"index\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c8bd16e13fe201b1",
+        "rule": "S3776",
+        "file": "src/xmlparser/DocTypeReader.js",
+        "line": 283,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 33 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-cbd7a253ace45c8f",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 161,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-cbd7a253ace45c8f",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 161,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-cd52c83d83d592ce",
+        "rule": "S125",
+        "file": "src/v6/OutputBuilders/JsMinArrBuilder.js",
+        "line": 74,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-cdb0f2066cf5eaf4",
+        "rule": "S101",
+        "file": "src/v6/valueParsers/trim.js",
+        "line": 1,
+        "message": "Rename class \"trimmer\" to match the regular expression ^[A-Z][a-zA-Z0-9]*$.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ce1d1a0f7ac27db5",
+        "rule": "S125",
+        "file": "src/xmlparser/DocTypeReader.js",
+        "line": 56,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-d3a01f87975f13ac",
+        "rule": "S125",
+        "file": "src/xmlparser/node2json.js",
+        "line": 117,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-d64aed3c7d49e91e",
+        "rule": "S125",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 211,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-d6c3c3d4f23bfe6e",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 537,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-dbb76032dcb686d7",
+        "rule": "S125",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 88,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e0822d1034a1a77e",
+        "rule": "S3776",
+        "file": "src/validator.js",
+        "line": 11,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 134 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e0bc69896b4103e7",
+        "rule": "S125",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 15,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e15bb208df0d25c1",
+        "rule": "S3776",
+        "file": "src/v6/inputSource/BufferSource.js",
+        "line": 52,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 20 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e1f872a70e576af9",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 144,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e285d035359060a4",
+        "rule": "S125",
+        "file": "src/v6/XMLParser.js",
+        "line": 27,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e4130fea85370e2a",
+        "rule": "S5868",
+        "file": "src/util.js",
+        "line": 6,
+        "message": "Move this Unicode combined character '\\u00B7\\u0300' outside of the character class",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Not a suggestion rule"
+      },
+      "chosen": false,
+      "reason": "Not a suggestion rule"
+    },
+    {
+      "issue": {
+        "id": "local-e5fa32ed51cd6925",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 32,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e67e0975b287b08c",
+        "rule": "S3776",
+        "file": "src/v6/TagPath.js",
+        "line": 2,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 24 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e76d49a637e00456",
+        "rule": "S125",
+        "file": "src/xmlparser/XMLParser.js",
+        "line": 41,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e7cbc977186c5f6d",
+        "rule": "S1135",
+        "file": "src/xmlparser/node2json.js",
+        "line": 98,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e967c8b70445d2e9",
+        "rule": "S3776",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 292,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 263 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ea45e202846bc1a0",
+        "rule": "S2310",
+        "file": "src/xmlparser/DocTypeReader.js",
+        "line": 65,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ecb8d1fdf00fb584",
+        "rule": "S3776",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 208,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 46 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ece4a798109d9270",
+        "rule": "S2310",
+        "file": "src/xmlparser/DocTypeReader.js",
+        "line": 47,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ed629d2528cb527f",
+        "rule": "S1135",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 107,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ed856a900f7e44cd",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 844,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ede09e486240ee10",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 823,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ee630a7fbb00efd7",
+        "rule": "S3776",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 44,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 16 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-eec4833650475bfc",
+        "rule": "S3776",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 151,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 23 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ef49696c290be025",
+        "rule": "S3776",
+        "file": "src/xmlparser/DocTypeReader.js",
+        "line": 13,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 65 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-f36e82847ee4d83e",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 152,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-f36e82847ee4d83e",
+        "rule": "S2310",
+        "file": "src/validator.js",
+        "line": 152,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-f693120d649d7dee",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 360,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-f94c87016b187e00",
+        "rule": "S2310",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 393,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ff2bfa17c58e181d",
+        "rule": "S2703",
+        "file": "src/v6/XmlSpecialTagsReader.js",
+        "line": 95,
+        "message": "Add the \"let\", \"const\" or \"var\" keyword to this declaration of \"text\" to make it explicit.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-161b348c3d9797fb",
+        "rule": "S3626",
+        "file": "src/v6/EntitiesParser.js",
+        "line": 43,
+        "message": "Remove this redundant jump.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-ebadb76e4a2447ac",
+        "rule": "S3626",
+        "file": "src/v6/valueParsers/EntitiesParser.js",
+        "line": 43,
+        "message": "Remove this redundant jump.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-6110ffab9b554b30",
+        "rule": "S1126",
+        "file": "src/v6/XMLParser.js",
+        "line": 81,
+        "message": "Replace this if-then-else flow by a single return statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-b6aa58c5bcc3e5c1",
+        "rule": "S1126",
+        "file": "src/v6/TagPath.js",
+        "line": 56,
+        "message": "Replace this if-then-else flow by a single return statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-0e9dc7a6b6f8f541",
+        "rule": "S1128",
+        "file": "src/xmlparser/OptionsBuilder.js",
+        "line": 2,
+        "message": "Remove this unused import of 'COMMON_HTML'.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": true,
+      "reason": "Covered, allowed S1128; safety/value rank 70"
+    },
+    {
+      "issue": {
+        "id": "local-48e81075f3541c79",
+        "rule": "S1128",
+        "file": "src/xmlparser/OptionsBuilder.js",
+        "line": 2,
+        "message": "Remove this unused import of 'CURRENCY'.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-b4897f67a7f7ec90",
+        "rule": "S1128",
+        "file": "src/v6/Xml2JsParser.js",
+        "line": 6,
+        "message": "Remove this unused import of 'TagPathMatcher'.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-3d18fc60b376b6e7",
+        "rule": "S1066",
+        "file": "src/validator.js",
+        "line": 293,
+        "message": "Merge this if statement with the nested one.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": true,
+      "reason": "Covered, allowed S1066; safety/value rank 81"
+    },
+    {
+      "issue": {
+        "id": "local-598ac23f3f60c737",
+        "rule": "S1066",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 126,
+        "message": "Merge this if statement with the nested one.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-9fb6f3cfa6b52f3a",
+        "rule": "S1066",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 459,
+        "message": "Merge this if statement with the nested one.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": true,
+      "reason": "Covered, allowed S1066; safety/value rank 81"
+    },
+    {
+      "issue": {
+        "id": "local-edcbf83c96ad6a9f",
+        "rule": "S1066",
+        "file": "src/v6/valueParsers/currency.js",
+        "line": 24,
+        "message": "Merge this if statement with the nested one.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-22ed5236e18bff5a",
+        "rule": "S1854",
+        "file": "src/v6/OutputBuilders/JsMinArrBuilder.js",
+        "line": 57,
+        "message": "Remove this useless assignment to variable \"nodeName\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-40fd66dc221a9472",
+        "rule": "S1854",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 336,
+        "message": "Remove this useless assignment to variable \"textData\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-41b3c044c4921da3",
+        "rule": "S1854",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 511,
+        "message": "Remove this useless assignment to variable \"rawAttrs\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-1754b30c1d67dcc0",
+        "rule": "S1481",
+        "file": "src/v6/OutputBuilders/JsMinArrBuilder.js",
+        "line": 57,
+        "message": "Remove the declaration of the unused 'nodeName' variable.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-03a64d726e1572d1",
+        "rule": "S3723",
+        "file": "src/v6/valueParsers/EntitiesParser.js",
+        "line": 47,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-0a2caa39472829e6",
+        "rule": "S3723",
+        "file": "src/xmlparser/DocTypeReader.js",
+        "line": 398,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-1a242a35391361db",
+        "rule": "S3723",
+        "file": "src/xmlparser/DocTypeReader.js",
+        "line": 148,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": true,
+      "reason": "Covered, allowed S3723; safety/value rank 111"
+    },
+    {
+      "issue": {
+        "id": "local-1daeded998a19143",
+        "rule": "S3723",
+        "file": "src/v6/OutputBuilders/ParserOptionsBuilder.js",
+        "line": 40,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-2d7ea6b238b3c3c2",
+        "rule": "S3723",
+        "file": "src/v6/OutputBuilders/JsObjBuilder.js",
+        "line": 80,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-36110826dd176979",
+        "rule": "S3723",
+        "file": "src/v6/XmlSpecialTagsReader.js",
+        "line": 37,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-3c16407ce44a10d4",
+        "rule": "S3723",
+        "file": "src/xmlparser/DocTypeReader.js",
+        "line": 279,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-4b68af0d6cd9ee5b",
+        "rule": "S3723",
+        "file": "src/v6/EntitiesParser.js",
+        "line": 47,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-4ca48c1006ba6b90",
+        "rule": "S3723",
+        "file": "src/v6/OptionsBuilder.js",
+        "line": 17,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-57746a23d77a089c",
+        "rule": "S3723",
+        "file": "src/xmlparser/OptionsBuilder.js",
+        "line": 29,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-5a764d3fc3b1a65f",
+        "rule": "S3723",
+        "file": "src/xmlparser/OptionsBuilder.js",
+        "line": 75,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-5bd08e85077098e5",
+        "rule": "S3723",
+        "file": "src/validator.js",
+        "line": 510,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-5ce01f07ea22d39a",
+        "rule": "S3723",
+        "file": "src/util.js",
+        "line": 58,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Night issue cap"
+    },
+    {
+      "issue": {
+        "id": "local-6a792e0d588b64ef",
+        "rule": "S3723",
+        "file": "src/validator.js",
+        "line": 7,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-6c7093d443f646ab",
+        "rule": "S3723",
+        "file": "src/v6/OutputBuilders/ParserOptionsBuilder.js",
+        "line": 89,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-6e844b0203c908d3",
+        "rule": "S3723",
+        "file": "src/xmlparser/OrderedObjParser.js",
+        "line": 819,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-7bb1c82b7c246ba8",
+        "rule": "S3723",
+        "file": "src/fxp.js",
+        "line": 13,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Night issue cap"
+    },
+    {
+      "issue": {
+        "id": "local-8dd2243bbdc02aab",
+        "rule": "S3723",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 24,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-93c744c2ca2356fc",
+        "rule": "S3723",
+        "file": "src/v6/OutputBuilders/ParserOptionsBuilder.js",
+        "line": 23,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-9724c92105e0c00c",
+        "rule": "S3723",
+        "file": "src/v6/OutputBuilders/ParserOptionsBuilder.js",
+        "line": 36,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-99de815e116c1d1f",
+        "rule": "S3723",
+        "file": "src/v6/EntitiesParser.js",
+        "line": 59,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-a16128ee191e7053",
+        "rule": "S3723",
+        "file": "src/fxp.js",
+        "line": 8,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Night issue cap"
+    },
+    {
+      "issue": {
+        "id": "local-a1e46dbc560702d2",
+        "rule": "S3723",
+        "file": "src/v6/XmlPartReader.js",
+        "line": 149,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-b11910f8e6a0e381",
+        "rule": "S3723",
+        "file": "src/v6/inputSource/BufferSource.js",
+        "line": 3,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-b5af3e16b8735ec5",
+        "rule": "S3723",
+        "file": "src/xmlparser/OptionsBuilder.js",
+        "line": 57,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-bc3d317f88e25174",
+        "rule": "S3723",
+        "file": "src/xmlparser/OptionsBuilder.js",
+        "line": 135,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-c52e45eacff830d6",
+        "rule": "S3723",
+        "file": "src/xmlparser/node2json.js",
+        "line": 59,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Night issue cap"
+    },
+    {
+      "issue": {
+        "id": "local-cf798a5745cba422",
+        "rule": "S3723",
+        "file": "src/validator.js",
+        "line": 308,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-dc7ce5ac392ddda5",
+        "rule": "S3723",
+        "file": "src/xmlparser/DocTypeReader.js",
+        "line": 53,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-e4ca9190de5ab3f9",
+        "rule": "S3723",
+        "file": "src/xmlparser/OptionsBuilder.js",
+        "line": 81,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "One issue per file"
+    },
+    {
+      "issue": {
+        "id": "local-e7b00c2d9379c730",
+        "rule": "S3723",
+        "file": "src/v6/valueParsers/EntitiesParser.js",
+        "line": 58,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    }
+  ],
+  "stop": "model limit reached during smoke 43bf3dc7-232c-431f-81e4-e0e3e2f40f62"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "typecheck",
+    "ok": true,
+    "detail": "pass",
+    "raw": {
+      "argv": [
+        "npm",
+        "run",
+        "test-types"
+      ],
+      "status": 0,
+      "stdout": "\n> fast-xml-parser@5.12.1 test-types\n> tsc --noEmit spec/typings/typings-test.ts\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "lint",
+    "ok": false,
+    "detail": "lint: exit 2; see raw output",
+    "raw": {
+      "argv": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "status": 2,
+      "stdout": "\n> fast-xml-parser@5.12.1 lint\n> eslint src/**/*.js spec/**/*.js benchmark/**/*.js\n\n",
+      "stderr": "\nOops! Something went wrong! :(\n\nESLint: 8.57.1\n\nNo files matching the pattern \"benchmark/**/*.js\" were found.\nPlease check for typing mistakes in the pattern.\n\n"
+    }
+  },
+  {
+    "name": "build",
+    "ok": true,
+    "detail": "pass",
+    "raw": {
+      "argv": [
+        "npm",
+        "run",
+        "bundle"
+      ],
+      "status": 0,
+      "stdout": "\n> fast-xml-parser@5.12.1 bundle\n> webpack --config webpack.cjs.config.js\n\nasset \u001b[1m\u001b[32m./lib/fxp.cjs\u001b[39m\u001b[22m 77.1 KiB \u001b[1m\u001b[33m[compared for emit]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main)\norphan modules 279 KiB \u001b[1m\u001b[33m[orphan]\u001b[39m\u001b[22m 39 modules\nruntime modules 670 bytes 3 modules\n\u001b[1m./src/fxp.js + 34 modules\u001b[39m\u001b[22m 265 KiB \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.105.2 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 2553 ms\n\nasset \u001b[1m\u001b[32m./lib/fxp.min.js\u001b[39m\u001b[22m 78.6 KiB \u001b[1m\u001b[33m[compared for emit]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main) 1 related asset\norphan modules 261 KiB \u001b[1m\u001b[33m[orphan]\u001b[39m\u001b[22m 39 modules\nruntime modules 670 bytes 3 modules\n\u001b[1m./src/fxp.js + 34 modules\u001b[39m\u001b[22m 247 KiB \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.105.2 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 3053 ms\n\nasset \u001b[1m\u001b[32m./lib/fxbuilder.min.js\u001b[39m\u001b[22m 22 KiB \u001b[1m\u001b[33m[compared for emit]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main) 1 related asset\norphan modules 83.8 KiB \u001b[1m\u001b[33m[orphan]\u001b[39m\u001b[22m 9 modules\nruntime modules 670 bytes 3 modules\n\u001b[1m./src/xmlbuilder/json2xml.js + 7 modules\u001b[39m\u001b[22m 76 KiB \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.105.2 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 2571 ms\n\nasset \u001b[1m\u001b[32m./lib/fxparser.min.js\u001b[39m\u001b[22m 64.5 KiB \u001b[1m\u001b[33m[compared for emit]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main) 1 related asset\norphan modules 222 KiB \u001b[1m\u001b[33m[orphan]\u001b[39m\u001b[22m 33 modules\nruntime modules 670 bytes 3 modules\n\u001b[1m./src/xmlparser/XMLParser.js + 28 modules\u001b[39m\u001b[22m 211 KiB \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.105.2 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 2923 ms\n\nasset \u001b[1m\u001b[32m./lib/fxvalidator.min.js\u001b[39m\u001b[22m 5.93 KiB \u001b[1m\u001b[33m[compared for emit]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main) 1 related asset\nruntime modules 670 bytes 3 modules\norphan modules 1.38 KiB \u001b[1m\u001b[33m[orphan]\u001b[39m\u001b[22m 1 module\n\u001b[1m./src/validator.js + 1 modules\u001b[39m\u001b[22m 15.2 KiB \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.105.2 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 1728 ms\n",
+      "stderr": ""
+    }
+  }
+]

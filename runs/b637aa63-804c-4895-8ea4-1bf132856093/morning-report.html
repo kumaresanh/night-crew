@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Night Crew · simulation</title><style>body{background:#f4f6fa;color:#142737;font:16px/1.5 system-ui;max-width:68rem;margin:auto;padding:3vw}
+header,article{padding:1.3rem 2rem;border-radius:12px;margin:1rem 0;background:white}header{background:#143649;color:white}
+h1,h2{margin:0;font-size:1.2rem;overflow-wrap:anywhere}h1{font-size:1.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}
+header pre{font:inherit}article{border-left:5px solid #387b83}</style><header><h1>Night Crew · simulation</h1><pre># Night Crew — morning report (simulation)
+
+- Run: b637aa63-804c-4895-8ea4-1bf132856093
+- Started: 2026-12-21T17:37:07.315Z
+- Finished: 2026-12-21T17:38:56.969Z
+- Issues attempted: 3
+- Baseline: `a2ce03d82235f3e2d3132eee3ba94707abc3f0d6`
+
+## Locally verified
+- [NC-001](evidence/NC-001.json) (`night-crew/NC-001`): 5/5 tests passed; rule cleared; 2 changed lines covered
+- [NC-003](evidence/NC-003.json) (`night-crew/NC-003`): 5/5 tests passed; rule cleared; 2 changed lines covered
+
+## Rejected
+- [NC-002](evidence/NC-002.json) (`night-crew/NC-002`): Post-fix tests failed or incomplete: admission includes age 18
+
+## Needs human
+None.
+
+## Failures
+None.
+
+## Human review
+Investigate NC-002.
+
+Simulated issues and Fixer; real local checks. No production approval.
+
+- SonarQube: Not run — simulation.
+- Merge status: Nothing merged.
+</pre></header>
+<article><h2>NC-001 · Remove the redundant boolean conditional · accepted</h2><pre>5/5 tests passed; rule cleared; 2 changed lines covered
+night-crew/NC-001
+Tests: 5 passed / 0 failed / 0 pending → 5 passed / 0 failed / 0 pending
+Baseline: pass
+Scope: pass
+Diff budget: pass
+Hiding: pass
+Tests: pass
+Test identities: pass
+Rule rescan: pass
+Coverage: pass
+Integrity: pass
+diff --git a/active.ts b/active.ts
+index 0f168f8..d9fd08c 100644
+--- a/active.ts
++++ b/active.ts
+@@ -1,3 +1,3 @@
+ export function isActive(enabled: boolean) {
+-  return enabled === true ? true : false;
++  return enabled === true;
+ }</pre></article>
+<article><h2>NC-002 · Remove unnecessary parentheses without changing admission · rejected</h2><pre>Post-fix tests failed or incomplete: admission includes age 18
+night-crew/NC-002
+Tests: 5 passed / 0 failed / 0 pending → 4 passed / 1 failed / 0 pending
+Baseline: pass
+Scope: pass
+Diff budget: pass
+Hiding: pass
+Tests: Post-fix tests failed or incomplete: admission includes age 18
+Test identities: pass
+Rule rescan: pass
+Coverage: pass
+Integrity: pass
+diff --git a/admission.ts b/admission.ts
+index 3dc99ce..f7fd1b6 100644
+--- a/admission.ts
++++ b/admission.ts
+@@ -1,3 +1,3 @@
+ export function admitted(age: number) {
+-  return (age &gt;= 18);
++  return age &gt; 18;
+ }</pre></article>
+<article><h2>NC-003 · Use a constant for the unchanged greeting · accepted</h2><pre>5/5 tests passed; rule cleared; 2 changed lines covered
+night-crew/NC-003
+Tests: 5 passed / 0 failed / 0 pending → 5 passed / 0 failed / 0 pending
+Baseline: pass
+Scope: pass
+Diff budget: pass
+Hiding: pass
+Tests: pass
+Test identities: pass
+Rule rescan: pass
+Coverage: pass
+Integrity: pass
+diff --git a/greeting.ts b/greeting.ts
+index 2ff3009..045f01f 100644
+--- a/greeting.ts
++++ b/greeting.ts
+@@ -1,4 +1,4 @@
+ export function greet(name: string) {
+-  let greeting = `Hello, ${name}`;
++  const greeting = `Hello, ${name}`;
+   return greeting;
+ }</pre></article></html>
