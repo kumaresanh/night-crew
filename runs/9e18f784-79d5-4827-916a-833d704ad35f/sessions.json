@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "sessions": [
+    {
+      "id": "subagent_session_b804db26-465e-4c53-84d1-7e1c2938561f",
+      "supervisorId": "subagent_supervisor_f1dc3b2f-de43-4913-9bdc-831309332769",
+      "supervisorProcessId": 24436,
+      "task": "NC-001",
+      "profileId": "pretend-fixer",
+      "profileName": "Simulated Fixer",
+      "runtime": "shell",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T07:38:34.639Z",
+      "updatedAt": "2026-12-21T07:38:34.712Z",
+      "startedAt": "2026-12-21T07:38:34.639Z",
+      "endedAt": "2026-12-21T07:38:34.712Z",
+      "budget": {
+        "maxDurationMs": 60000
+      },
+      "result": {
+        "id": "subagent_0054a691-4a70-4c83-99f8-330f8ab3059d",
+        "profileId": "pretend-fixer",
+        "profileName": "Simulated Fixer",
+        "runtime": "shell",
+        "status": "succeeded",
+        "command": "C:\\Program Files\\nodejs\\node.exe",
+        "args": [
+          "D:\\my-night-shift\\dist\\src\\simulation\\pretend-fixer.js"
+        ],
+        "cwd": ".",
+        "startedAt": "2026-12-21T07:38:34.645Z",
+        "endedAt": "2026-12-21T07:38:34.712Z",
+        "durationMs": 67,
+        "exitCode": 0,
+        "stdout": "simulated edit applied\n",
+        "stderr": "",
+        "timedOut": false,
+        "cancelled": false,
+        "timeoutMs": 60000,
+        "summary": "Subagent pretend-fixer succeeded after 67ms.",
+        "evidence": {
+          "commandLine": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "D:\\my-night-shift\\dist\\src\\simulation\\pretend-fixer.js"
+          ],
+          "sandboxMode": "local",
+          "taskPreview": "NC-001",
+          "stdoutPreview": "simulated edit applied\n",
+          "stderrPreview": "",
+          "stdoutBytes": 23,
+          "stderrBytes": 0
+        },
+        "metadata": {
+          "subagentSupervisorId": "subagent_supervisor_f1dc3b2f-de43-4913-9bdc-831309332769",
+          "subagentSessionId": "subagent_session_b804db26-465e-4c53-84d1-7e1c2938561f",
+          "subagentDepth": 1,
+          "subagentRoot": ""
+        }
+      },
+      "metadata": {
+        "subagentSupervisorId": "subagent_supervisor_f1dc3b2f-de43-4913-9bdc-831309332769",
+        "subagentSessionId": "subagent_session_b804db26-465e-4c53-84d1-7e1c2938561f",
+        "subagentDepth": 1,
+        "subagentRoot": ""
+      }
+    },
+    {
+      "id": "subagent_session_66b6d564-917f-4e04-802f-4a855402947b",
+      "supervisorId": "subagent_supervisor_705bb3ee-3a89-467f-ab3e-dd75c7121ba4",
+      "supervisorProcessId": 24436,
+      "task": "NC-002",
+      "profileId": "pretend-fixer",
+      "profileName": "Simulated Fixer",
+      "runtime": "shell",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T07:38:37.645Z",
+      "updatedAt": "2026-12-21T07:38:37.728Z",
+      "startedAt": "2026-12-21T07:38:37.645Z",
+      "endedAt": "2026-12-21T07:38:37.728Z",
+      "budget": {
+        "maxDurationMs": 60000
+      },
+      "result": {
+        "id": "subagent_29865a38-bf3d-4f31-93db-b3750b9daa48",
+        "profileId": "pretend-fixer",
+        "profileName": "Simulated Fixer",
+        "runtime": "shell",
+        "status": "succeeded",
+        "command": "C:\\Program Files\\nodejs\\node.exe",
+        "args": [
+          "D:\\my-night-shift\\dist\\src\\simulation\\pretend-fixer.js"
+        ],
+        "cwd": ".",
+        "startedAt": "2026-12-21T07:38:37.657Z",
+        "endedAt": "2026-12-21T07:38:37.728Z",
+        "durationMs": 71,
+        "exitCode": 0,
+        "stdout": "simulated edit applied\n",
+        "stderr": "",
+        "timedOut": false,
+        "cancelled": false,
+        "timeoutMs": 60000,
+        "summary": "Subagent pretend-fixer succeeded after 71ms.",
+        "evidence": {
+          "commandLine": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "D:\\my-night-shift\\dist\\src\\simulation\\pretend-fixer.js"
+          ],
+          "sandboxMode": "local",
+          "taskPreview": "NC-002",
+          "stdoutPreview": "simulated edit applied\n",
+          "stderrPreview": "",
+          "stdoutBytes": 23,
+          "stderrBytes": 0
+        },
+        "metadata": {
+          "subagentSupervisorId": "subagent_supervisor_705bb3ee-3a89-467f-ab3e-dd75c7121ba4",
+          "subagentSessionId": "subagent_session_66b6d564-917f-4e04-802f-4a855402947b",
+          "subagentDepth": 1,
+          "subagentRoot": ""
+        }
+      },
+      "metadata": {
+        "subagentSupervisorId": "subagent_supervisor_705bb3ee-3a89-467f-ab3e-dd75c7121ba4",
+        "subagentSessionId": "subagent_session_66b6d564-917f-4e04-802f-4a855402947b",
+        "subagentDepth": 1,
+        "subagentRoot": ""
+      }
+    },
+    {
+      "id": "subagent_session_5cfcd605-72f3-4fd9-984a-5d3aa6f2f329",
+      "supervisorId": "subagent_supervisor_966036e2-2e9d-4098-87aa-0ab31785bd85",
+      "supervisorProcessId": 24436,
+      "task": "NC-003",
+      "profileId": "pretend-fixer",
+      "profileName": "Simulated Fixer",
+      "runtime": "shell",
+      "status": "succeeded",
+      "createdAt": "2026-12-21T07:38:40.746Z",
+      "updatedAt": "2026-12-21T07:38:40.847Z",
+      "startedAt": "2026-12-21T07:38:40.746Z",
+      "endedAt": "2026-12-21T07:38:40.847Z",
+      "budget": {
+        "maxDurationMs": 60000
+      },
+      "result": {
+        "id": "subagent_dc934a86-39ab-463a-aead-54939651dd0e",
+        "profileId": "pretend-fixer",
+        "profileName": "Simulated Fixer",
+        "runtime": "shell",
+        "status": "succeeded",
+        "command": "C:\\Program Files\\nodejs\\node.exe",
+        "args": [
+          "D:\\my-night-shift\\dist\\src\\simulation\\pretend-fixer.js"
+        ],
+        "cwd": ".",
+        "startedAt": "2026-12-21T07:38:40.756Z",
+        "endedAt": "2026-12-21T07:38:40.847Z",
+        "durationMs": 91,
+        "exitCode": 0,
+        "stdout": "simulated edit applied\n",
+        "stderr": "",
+        "timedOut": false,
+        "cancelled": false,
+        "timeoutMs": 60000,
+        "summary": "Subagent pretend-fixer succeeded after 91ms.",
+        "evidence": {
+          "commandLine": [
+            "C:\\Program Files\\nodejs\\node.exe",
+            "D:\\my-night-shift\\dist\\src\\simulation\\pretend-fixer.js"
+          ],
+          "sandboxMode": "local",
+          "taskPreview": "NC-003",
+          "stdoutPreview": "simulated edit applied\n",
+          "stderrPreview": "",
+          "stdoutBytes": 23,
+          "stderrBytes": 0
+        },
+        "metadata": {
+          "subagentSupervisorId": "subagent_supervisor_966036e2-2e9d-4098-87aa-0ab31785bd85",
+          "subagentSessionId": "subagent_session_5cfcd605-72f3-4fd9-984a-5d3aa6f2f329",
+          "subagentDepth": 1,
+          "subagentRoot": ""
+        }
+      },
+      "metadata": {
+        "subagentSupervisorId": "subagent_supervisor_966036e2-2e9d-4098-87aa-0ab31785bd85",
+        "subagentSessionId": "subagent_session_5cfcd605-72f3-4fd9-984a-5d3aa6f2f329",
+        "subagentDepth": 1,
+        "subagentRoot": ""
+      }
+    }
+  ]
+}

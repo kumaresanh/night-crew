@@ -1,0 +1,463 @@
+{
+  "id": "memb_44922d7aca2470735fdadeb0482d45387da8baa9ee5a3c22639512ea22d41aae",
+  "fingerprint": "44922d7aca2470735fdadeb0482d45387da8baa9ee5a3c22639512ea22d41aae",
+  "fingerprintVersion": "sha256-v2",
+  "exportedAt": "2026-12-21T07:38:42.116Z",
+  "snapshot": {
+    "id": "memv_8cba592c",
+    "fingerprint": "8cba592c",
+    "generatedAt": "2026-12-21T07:38:42.115Z",
+    "records": [
+      {
+        "kind": "record",
+        "id": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+        "updatedAt": "2026-12-21T07:38:36.003Z",
+        "fingerprint": "610efe3e",
+        "metadata": {
+          "scope": "global",
+          "kind": null,
+          "tags": [
+            "simulation",
+            "NC-001"
+          ]
+        }
+      },
+      {
+        "kind": "record",
+        "id": "mem_dd734c61-ed07-4b62-9442-1551201a5767",
+        "updatedAt": "2026-12-21T07:38:39.070Z",
+        "fingerprint": "c29734e7",
+        "metadata": {
+          "scope": "global",
+          "kind": null,
+          "tags": [
+            "simulation",
+            "NC-002"
+          ]
+        }
+      },
+      {
+        "kind": "record",
+        "id": "mem_e01e1f88-65ac-4d23-a3fd-74b040e2c06f",
+        "updatedAt": "2026-12-21T07:38:42.115Z",
+        "fingerprint": "77cc6fc1",
+        "metadata": {
+          "scope": "global",
+          "kind": null,
+          "tags": [
+            "simulation",
+            "NC-003"
+          ]
+        }
+      }
+    ],
+    "blocks": [],
+    "operationsThrough": "memop_ff17d892-f1de-4efb-9319-588c42db7648",
+    "stats": {
+      "records": 3,
+      "blocks": 0,
+      "operations": 2
+    }
+  },
+  "records": [
+    {
+      "content": "Simulation NC-001: accepted — Permitted edit; 5/5 tests passed",
+      "scope": "global",
+      "tags": [
+        "simulation",
+        "NC-001"
+      ],
+      "importance": 0.5,
+      "id": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+      "createdAt": "2026-12-21T07:38:36.003Z",
+      "updatedAt": "2026-12-21T07:38:36.003Z"
+    },
+    {
+      "content": "Simulation NC-002: rejected — Post-fix tests failed or incomplete: admission includes age 18",
+      "scope": "global",
+      "tags": [
+        "simulation",
+        "NC-002"
+      ],
+      "importance": 0.5,
+      "id": "mem_dd734c61-ed07-4b62-9442-1551201a5767",
+      "createdAt": "2026-12-21T07:38:39.070Z",
+      "updatedAt": "2026-12-21T07:38:39.070Z"
+    },
+    {
+      "content": "Simulation NC-003: accepted — Permitted edit; 5/5 tests passed",
+      "scope": "global",
+      "tags": [
+        "simulation",
+        "NC-003"
+      ],
+      "importance": 0.5,
+      "id": "mem_e01e1f88-65ac-4d23-a3fd-74b040e2c06f",
+      "createdAt": "2026-12-21T07:38:42.115Z",
+      "updatedAt": "2026-12-21T07:38:42.115Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operations": [
+    {
+      "id": "memop_f2d1b274-a370-4150-b7cb-04f2801193ae",
+      "kind": "snapshot.restore",
+      "createdAt": "2026-12-21T07:38:42.115Z",
+      "before": {
+        "id": "memv_54e97151",
+        "fingerprint": "54e97151",
+        "generatedAt": "2026-12-21T07:38:42.114Z",
+        "records": [],
+        "blocks": [],
+        "stats": {
+          "records": 0,
+          "blocks": 0,
+          "operations": 0
+        }
+      },
+      "after": {
+        "id": "memb_fac937cc88a0c560c6210972b6dcc07e0b3973b32e40e9542cff9d8d6a76592e",
+        "fingerprint": "fac937cc88a0c560c6210972b6dcc07e0b3973b32e40e9542cff9d8d6a76592e",
+        "fingerprintVersion": "sha256-v2",
+        "exportedAt": "2026-12-21T07:38:39.072Z",
+        "snapshot": {
+          "id": "memv_7b3ddcd1",
+          "fingerprint": "7b3ddcd1",
+          "generatedAt": "2026-12-21T07:38:39.071Z",
+          "records": [
+            {
+              "kind": "record",
+              "id": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+              "updatedAt": "2026-12-21T07:38:36.003Z",
+              "fingerprint": "610efe3e",
+              "metadata": {
+                "scope": "global",
+                "kind": null,
+                "tags": [
+                  "simulation",
+                  "NC-001"
+                ]
+              }
+            },
+            {
+              "kind": "record",
+              "id": "mem_dd734c61-ed07-4b62-9442-1551201a5767",
+              "updatedAt": "2026-12-21T07:38:39.070Z",
+              "fingerprint": "c29734e7",
+              "metadata": {
+                "scope": "global",
+                "kind": null,
+                "tags": [
+                  "simulation",
+                  "NC-002"
+                ]
+              }
+            }
+          ],
+          "blocks": [],
+          "operationsThrough": "memop_9e3418d8-0537-4faf-b8f8-abb1fa82ac72",
+          "stats": {
+            "records": 2,
+            "blocks": 0,
+            "operations": 2
+          }
+        },
+        "records": [
+          {
+            "id": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+            "scope": "global",
+            "content": "Simulation NC-001: accepted — Permitted edit; 5/5 tests passed",
+            "tags": [
+              "simulation",
+              "NC-001"
+            ],
+            "importance": 0.5,
+            "createdAt": "2026-12-21T07:38:36.003Z",
+            "updatedAt": "2026-12-21T07:38:36.003Z"
+          },
+          {
+            "id": "mem_dd734c61-ed07-4b62-9442-1551201a5767",
+            "scope": "global",
+            "content": "Simulation NC-002: rejected — Post-fix tests failed or incomplete: admission includes age 18",
+            "tags": [
+              "simulation",
+              "NC-002"
+            ],
+            "importance": 0.5,
+            "createdAt": "2026-12-21T07:38:39.070Z",
+            "updatedAt": "2026-12-21T07:38:39.070Z"
+          }
+        ],
+        "blocks": [],
+        "links": [],
+        "operations": [
+          {
+            "id": "memop_f5e9d6ce-109b-4047-996c-85fb69e04709",
+            "kind": "snapshot.restore",
+            "createdAt": "2026-12-21T07:38:39.069Z",
+            "before": {
+              "id": "memv_54e97151",
+              "fingerprint": "54e97151",
+              "generatedAt": "2026-12-21T07:38:39.062Z",
+              "records": [],
+              "blocks": [],
+              "stats": {
+                "records": 0,
+                "blocks": 0,
+                "operations": 0
+              }
+            },
+            "after": {
+              "id": "memb_ddcf77bc1229ade6beea3139e6ea0d6e4cc9917147f5cf88f79e27f679a8d67e",
+              "fingerprint": "ddcf77bc1229ade6beea3139e6ea0d6e4cc9917147f5cf88f79e27f679a8d67e",
+              "fingerprintVersion": "sha256-v2",
+              "exportedAt": "2026-12-21T07:38:36.266Z",
+              "snapshot": {
+                "id": "memv_846a5f81",
+                "fingerprint": "846a5f81",
+                "generatedAt": "2026-12-21T07:38:36.265Z",
+                "records": [
+                  {
+                    "kind": "record",
+                    "id": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+                    "updatedAt": "2026-12-21T07:38:36.003Z",
+                    "fingerprint": "610efe3e",
+                    "metadata": {
+                      "scope": "global",
+                      "kind": null,
+                      "tags": [
+                        "simulation",
+                        "NC-001"
+                      ]
+                    }
+                  }
+                ],
+                "blocks": [],
+                "operationsThrough": "memop_3e22a5b6-ba5d-4bb9-8f5d-25d5c4f24b52",
+                "stats": {
+                  "records": 1,
+                  "blocks": 0,
+                  "operations": 1
+                }
+              },
+              "records": [
+                {
+                  "id": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+                  "scope": "global",
+                  "content": "Simulation NC-001: accepted — Permitted edit; 5/5 tests passed",
+                  "tags": [
+                    "simulation",
+                    "NC-001"
+                  ],
+                  "importance": 0.5,
+                  "createdAt": "2026-12-21T07:38:36.003Z",
+                  "updatedAt": "2026-12-21T07:38:36.003Z"
+                }
+              ],
+              "blocks": [],
+              "links": [],
+              "operations": [
+                {
+                  "id": "memop_3e22a5b6-ba5d-4bb9-8f5d-25d5c4f24b52",
+                  "kind": "record.put",
+                  "createdAt": "2026-12-21T07:38:36.264Z",
+                  "memoryId": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+                  "after": {
+                    "id": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+                    "scope": "global",
+                    "content": "Simulation NC-001: accepted — Permitted edit; 5/5 tests passed",
+                    "tags": [
+                      "simulation",
+                      "NC-001"
+                    ],
+                    "importance": 0.5,
+                    "createdAt": "2026-12-21T07:38:36.003Z",
+                    "updatedAt": "2026-12-21T07:38:36.003Z"
+                  }
+                },
+                {
+                  "id": "memop_f31020e4-58e8-4ea1-8e51-2d7e42937332",
+                  "kind": "snapshot.create",
+                  "createdAt": "2026-12-21T07:38:36.265Z",
+                  "after": {
+                    "id": "memv_846a5f81",
+                    "fingerprint": "846a5f81",
+                    "generatedAt": "2026-12-21T07:38:36.265Z",
+                    "records": [
+                      {
+                        "kind": "record",
+                        "id": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+                        "updatedAt": "2026-12-21T07:38:36.003Z",
+                        "fingerprint": "610efe3e",
+                        "metadata": {
+                          "scope": "global",
+                          "kind": null,
+                          "tags": [
+                            "simulation",
+                            "NC-001"
+                          ]
+                        }
+                      }
+                    ],
+                    "blocks": [],
+                    "operationsThrough": "memop_3e22a5b6-ba5d-4bb9-8f5d-25d5c4f24b52",
+                    "stats": {
+                      "records": 1,
+                      "blocks": 0,
+                      "operations": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "memop_9e3418d8-0537-4faf-b8f8-abb1fa82ac72",
+            "kind": "record.put",
+            "createdAt": "2026-12-21T07:38:39.071Z",
+            "memoryId": "mem_dd734c61-ed07-4b62-9442-1551201a5767",
+            "after": {
+              "id": "mem_dd734c61-ed07-4b62-9442-1551201a5767",
+              "scope": "global",
+              "content": "Simulation NC-002: rejected — Post-fix tests failed or incomplete: admission includes age 18",
+              "tags": [
+                "simulation",
+                "NC-002"
+              ],
+              "importance": 0.5,
+              "createdAt": "2026-12-21T07:38:39.070Z",
+              "updatedAt": "2026-12-21T07:38:39.070Z"
+            }
+          },
+          {
+            "id": "memop_dc7fe481-01c2-472b-919c-5e89eaaa7e21",
+            "kind": "snapshot.create",
+            "createdAt": "2026-12-21T07:38:39.072Z",
+            "after": {
+              "id": "memv_7b3ddcd1",
+              "fingerprint": "7b3ddcd1",
+              "generatedAt": "2026-12-21T07:38:39.071Z",
+              "records": [
+                {
+                  "kind": "record",
+                  "id": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+                  "updatedAt": "2026-12-21T07:38:36.003Z",
+                  "fingerprint": "610efe3e",
+                  "metadata": {
+                    "scope": "global",
+                    "kind": null,
+                    "tags": [
+                      "simulation",
+                      "NC-001"
+                    ]
+                  }
+                },
+                {
+                  "kind": "record",
+                  "id": "mem_dd734c61-ed07-4b62-9442-1551201a5767",
+                  "updatedAt": "2026-12-21T07:38:39.070Z",
+                  "fingerprint": "c29734e7",
+                  "metadata": {
+                    "scope": "global",
+                    "kind": null,
+                    "tags": [
+                      "simulation",
+                      "NC-002"
+                    ]
+                  }
+                }
+              ],
+              "blocks": [],
+              "operationsThrough": "memop_9e3418d8-0537-4faf-b8f8-abb1fa82ac72",
+              "stats": {
+                "records": 2,
+                "blocks": 0,
+                "operations": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "memop_ff17d892-f1de-4efb-9319-588c42db7648",
+      "kind": "record.put",
+      "createdAt": "2026-12-21T07:38:42.115Z",
+      "memoryId": "mem_e01e1f88-65ac-4d23-a3fd-74b040e2c06f",
+      "after": {
+        "id": "mem_e01e1f88-65ac-4d23-a3fd-74b040e2c06f",
+        "scope": "global",
+        "content": "Simulation NC-003: accepted — Permitted edit; 5/5 tests passed",
+        "tags": [
+          "simulation",
+          "NC-003"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-21T07:38:42.115Z",
+        "updatedAt": "2026-12-21T07:38:42.115Z"
+      }
+    },
+    {
+      "id": "memop_caa23751-82be-4c40-a32f-cd5f14ca173a",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-21T07:38:42.115Z",
+      "after": {
+        "id": "memv_8cba592c",
+        "fingerprint": "8cba592c",
+        "generatedAt": "2026-12-21T07:38:42.115Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_aad7d4c7-5cfc-48c8-8a02-58985e7d62d0",
+            "updatedAt": "2026-12-21T07:38:36.003Z",
+            "fingerprint": "610efe3e",
+            "metadata": {
+              "scope": "global",
+              "kind": null,
+              "tags": [
+                "simulation",
+                "NC-001"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_dd734c61-ed07-4b62-9442-1551201a5767",
+            "updatedAt": "2026-12-21T07:38:39.070Z",
+            "fingerprint": "c29734e7",
+            "metadata": {
+              "scope": "global",
+              "kind": null,
+              "tags": [
+                "simulation",
+                "NC-002"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_e01e1f88-65ac-4d23-a3fd-74b040e2c06f",
+            "updatedAt": "2026-12-21T07:38:42.115Z",
+            "fingerprint": "77cc6fc1",
+            "metadata": {
+              "scope": "global",
+              "kind": null,
+              "tags": [
+                "simulation",
+                "NC-003"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_ff17d892-f1de-4efb-9319-588c42db7648",
+        "stats": {
+          "records": 3,
+          "blocks": 0,
+          "operations": 2
+        }
+      }
+    }
+  ]
+}
