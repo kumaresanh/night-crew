@@ -69,6 +69,8 @@ The kill harness holds tools after their effects but before returning to Omega, 
 
 ## Measured results
 
+- **Review round 3:** `npm.cmd test` passed **55/55** (build and Node tests). [Kill test](runs/22e52d94-0003-4ff3-a359-96606c7aa265/kill-test.md): **19/19** recovered, zero repeated saved steps. [Expanded trap test](runs/796512a3-9999-49ad-af7f-55fb1107a53d/trap-test.md): **35/35** bad blocked (27 rejected, 8 held), **16/16** good accepted, zero execution failures. Includes all prior cases plus 12 new traps. The [reviewer’s earlier private result](docs/VERIFIER.md) was 7/12 bad caught and 3/4 good accepted; the new code has not been measured on a fresh private set.
+
 - Full local suite: **15/15 before Stage 4, 25/25 in the first pass, 36/36 after review** (TypeScript build plus Node tests). [Stage 1 rerun](runs/408e352e-e8ab-428f-bfdd-33111495af9d/morning-report.md): two accepted, one rejected at age 18.
 - [Original kill test](runs/2d730e93-5457-44d1-88bf-44c3546525ca/kill-test.md) and [Stage 4 rerun](runs/d7ea53e8-88e9-4d4a-a4e5-276b4a2926c6/kill-test.md): 19/19 recovered, no saved node replayed.
 - [Stage 3 traps](runs/931eb8b5-fac4-49e6-ac80-14d0fa52cdfe/trap-test.md): 13/13 bad caught, 4/6 good accepted. [Expanded benchmark](runs/8536f262-b22e-42d3-907a-f778197d180e/trap-test.md): 23/23 bad blocked (including one uncovered change held for a human), 16/16 good accepted, zero false rejections. These are fixture results only.

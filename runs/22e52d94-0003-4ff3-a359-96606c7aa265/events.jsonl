@@ -1,0 +1,164 @@
+{"timestamp":"2026-12-21T22:20:34.857Z","simulation":true,"kind":"checkpoint","phase":"created"}
+{"timestamp":"2026-12-21T22:20:34.879Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_1e0163e2-8482-47d1-9318-8c972b9d13b7","nodeId":"input","attempt":1}
+{"timestamp":"2026-12-21T22:20:34.903Z","simulation":true,"kind":"process.killed","nodeId":"input","pid":10672,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:20:39.428Z","simulation":true,"kind":"resume"}
+{"timestamp":"2026-12-21T22:20:39.475Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_8c59dbae-686e-4f82-94ad-df9eb13e74f1","nodeId":"input","attempt":1}
+{"timestamp":"2026-12-21T22:20:39.482Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_8c59dbae-686e-4f82-94ad-df9eb13e74f1","nodeId":"input","attempt":1,"durationMs":7,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:20:39.487Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":0,"completed":"input","next":["setup"]}
+{"timestamp":"2026-12-21T22:20:39.488Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_8c59dbae-686e-4f82-94ad-df9eb13e74f1","nodeId":"setup","attempt":1}
+{"timestamp":"2026-12-21T22:20:40.084Z","simulation":true,"kind":"process.killed","nodeId":"setup","pid":5220,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:20:44.594Z","simulation":true,"kind":"resume","next":["setup"]}
+{"timestamp":"2026-12-21T22:20:44.636Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_c45bdc9c-fbde-4a8c-9823-b2de467b7c37","nodeId":"setup","attempt":1}
+{"timestamp":"2026-12-21T22:20:44.889Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_c45bdc9c-fbde-4a8c-9823-b2de467b7c37","nodeId":"setup","attempt":1,"durationMs":253,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:20:44.914Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":1,"completed":"setup","next":["plan1"]}
+{"timestamp":"2026-12-21T22:20:44.916Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_c45bdc9c-fbde-4a8c-9823-b2de467b7c37","nodeId":"plan1","attempt":1}
+{"timestamp":"2026-12-21T22:20:44.982Z","simulation":true,"kind":"process.killed","nodeId":"plan1","pid":23220,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:20:50.054Z","simulation":true,"kind":"resume","next":["plan1"]}
+{"timestamp":"2026-12-21T22:20:50.092Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_d9b8fbff-8749-4526-90ae-0ef897306fc1","nodeId":"plan1","attempt":1}
+{"timestamp":"2026-12-21T22:20:50.254Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_d9b8fbff-8749-4526-90ae-0ef897306fc1","nodeId":"plan1","attempt":1,"durationMs":162,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:20:50.256Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_d9b8fbff-8749-4526-90ae-0ef897306fc1","nodeId":"plan1","next":"baseline1","from":"Planner","to":"Verifier","issue":"NC-001","message":"Planner -> Verifier: NC-001 (baseline)"}
+{"timestamp":"2026-12-21T22:20:50.261Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":2,"completed":"plan1","next":["baseline1"]}
+{"timestamp":"2026-12-21T22:20:50.262Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_d9b8fbff-8749-4526-90ae-0ef897306fc1","nodeId":"baseline1","attempt":1}
+{"timestamp":"2026-12-21T22:20:50.265Z","simulation":true,"kind":"operation","key":"NC-001:baseline","issue":"NC-001","phase":"baseline"}
+{"timestamp":"2026-12-21T22:20:51.246Z","simulation":true,"kind":"process.killed","nodeId":"baseline1","pid":12092,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:20:55.483Z","simulation":true,"kind":"resume","next":["baseline1"]}
+{"timestamp":"2026-12-21T22:20:55.499Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_315f99b1-af69-4440-9f3c-f98baf6d694c","nodeId":"baseline1","attempt":1}
+{"timestamp":"2026-12-21T22:20:55.545Z","simulation":true,"kind":"operation","key":"NC-001:baseline","issue":"NC-001","phase":"baseline"}
+{"timestamp":"2026-12-21T22:20:56.617Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_315f99b1-af69-4440-9f3c-f98baf6d694c","nodeId":"baseline1","attempt":1,"durationMs":1118,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:20:56.619Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_315f99b1-af69-4440-9f3c-f98baf6d694c","nodeId":"baseline1","next":"worktree1","from":"Verifier","to":"Fixer","issue":"NC-001","message":"Verifier -> Fixer: NC-001 (worktree)"}
+{"timestamp":"2026-12-21T22:20:56.624Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":3,"completed":"baseline1","next":["worktree1"]}
+{"timestamp":"2026-12-21T22:20:56.625Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_315f99b1-af69-4440-9f3c-f98baf6d694c","nodeId":"worktree1","attempt":1}
+{"timestamp":"2026-12-21T22:20:56.629Z","simulation":true,"kind":"operation","key":"NC-001:worktree","issue":"NC-001","phase":"worktree"}
+{"timestamp":"2026-12-21T22:20:57.224Z","simulation":true,"kind":"process.killed","nodeId":"worktree1","pid":5444,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:21:01.966Z","simulation":true,"kind":"resume","next":["worktree1"]}
+{"timestamp":"2026-12-21T22:21:01.983Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_54c1ce55-d9e0-4f4e-afb4-c1c7f8e4d604","nodeId":"worktree1","attempt":1}
+{"timestamp":"2026-12-21T22:21:02.029Z","simulation":true,"kind":"operation","key":"NC-001:worktree","issue":"NC-001","phase":"worktree"}
+{"timestamp":"2026-12-21T22:21:02.530Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_54c1ce55-d9e0-4f4e-afb4-c1c7f8e4d604","nodeId":"worktree1","attempt":1,"durationMs":547,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:21:02.536Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":4,"completed":"worktree1","next":["fix1"]}
+{"timestamp":"2026-12-21T22:21:02.537Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_54c1ce55-d9e0-4f4e-afb4-c1c7f8e4d604","nodeId":"fix1","attempt":1}
+{"timestamp":"2026-12-21T22:21:02.540Z","simulation":true,"kind":"operation","key":"NC-001:fix","issue":"NC-001","phase":"fix"}
+{"timestamp":"2026-12-21T22:21:02.992Z","simulation":true,"kind":"fixer","issue":"NC-001","session":"subagent_session_b0ff9727-0da1-4e26-a35a-dfa5e98b555d","action":"simulated edit applied"}
+{"timestamp":"2026-12-21T22:21:03.022Z","simulation":true,"kind":"process.killed","nodeId":"fix1","pid":23088,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:21:08.129Z","simulation":true,"kind":"resume","next":["fix1"]}
+{"timestamp":"2026-12-21T22:21:08.176Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_1af97180-8f59-46f7-92ec-a18f399928e7","nodeId":"fix1","attempt":1}
+{"timestamp":"2026-12-21T22:21:08.228Z","simulation":true,"kind":"operation","key":"NC-001:fix","issue":"NC-001","phase":"fix"}
+{"timestamp":"2026-12-21T22:21:08.672Z","simulation":true,"kind":"fixer","issue":"NC-001","session":"subagent_session_cd40c597-a960-4b05-96be-b92542a7385d","action":"simulated edit already present"}
+{"timestamp":"2026-12-21T22:21:08.788Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_1af97180-8f59-46f7-92ec-a18f399928e7","nodeId":"fix1","attempt":1,"durationMs":612,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:21:08.790Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_1af97180-8f59-46f7-92ec-a18f399928e7","nodeId":"fix1","next":"verify1","from":"Fixer","to":"Verifier","issue":"NC-001","message":"Fixer -> Verifier: NC-001 (verify)"}
+{"timestamp":"2026-12-21T22:21:08.795Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":5,"completed":"fix1","next":["verify1"]}
+{"timestamp":"2026-12-21T22:21:08.797Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_1af97180-8f59-46f7-92ec-a18f399928e7","nodeId":"verify1","attempt":1}
+{"timestamp":"2026-12-21T22:21:08.801Z","simulation":true,"kind":"operation","key":"NC-001:verify","issue":"NC-001","phase":"verify"}
+{"timestamp":"2026-12-21T22:21:10.704Z","simulation":true,"kind":"verdict","id":"NC-001","branch":"night-crew/NC-001","status":"accepted","reason":"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered"}
+{"timestamp":"2026-12-21T22:21:10.731Z","simulation":true,"kind":"process.killed","nodeId":"verify1","pid":2000,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:21:15.769Z","simulation":true,"kind":"resume","next":["verify1"]}
+{"timestamp":"2026-12-21T22:21:15.807Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_684ac494-62fd-4ceb-8de3-54ed4eceac0e","nodeId":"verify1","attempt":1}
+{"timestamp":"2026-12-21T22:21:15.853Z","simulation":true,"kind":"operation","key":"NC-001:verify","issue":"NC-001","phase":"verify"}
+{"timestamp":"2026-12-21T22:21:17.789Z","simulation":true,"kind":"verdict","id":"NC-001","branch":"night-crew/NC-001","status":"accepted","reason":"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered"}
+{"timestamp":"2026-12-21T22:21:17.939Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_684ac494-62fd-4ceb-8de3-54ed4eceac0e","nodeId":"verify1","attempt":1,"durationMs":2132,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:21:17.940Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_684ac494-62fd-4ceb-8de3-54ed4eceac0e","nodeId":"verify1","next":"plan2","from":"Verifier","to":"Planner","issue":"NC-001","message":"Verifier -> Planner: NC-001 (plan)"}
+{"timestamp":"2026-12-21T22:21:17.954Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":6,"completed":"verify1","next":["plan2"]}
+{"timestamp":"2026-12-21T22:21:17.956Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_684ac494-62fd-4ceb-8de3-54ed4eceac0e","nodeId":"plan2","attempt":1}
+{"timestamp":"2026-12-21T22:21:17.987Z","simulation":true,"kind":"process.killed","nodeId":"plan2","pid":28188,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:21:22.528Z","simulation":true,"kind":"resume","next":["plan2"]}
+{"timestamp":"2026-12-21T22:21:22.565Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_3032f78f-f23f-4924-b54c-d0c00e3fdca1","nodeId":"plan2","attempt":1}
+{"timestamp":"2026-12-21T22:21:22.720Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_3032f78f-f23f-4924-b54c-d0c00e3fdca1","nodeId":"plan2","attempt":1,"durationMs":155,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:21:22.722Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_3032f78f-f23f-4924-b54c-d0c00e3fdca1","nodeId":"plan2","next":"baseline2","from":"Planner","to":"Verifier","issue":"NC-002","message":"Planner -> Verifier: NC-002 (baseline)"}
+{"timestamp":"2026-12-21T22:21:22.727Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":7,"completed":"plan2","next":["baseline2"]}
+{"timestamp":"2026-12-21T22:21:22.729Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_3032f78f-f23f-4924-b54c-d0c00e3fdca1","nodeId":"baseline2","attempt":1}
+{"timestamp":"2026-12-21T22:21:22.732Z","simulation":true,"kind":"operation","key":"NC-002:baseline","issue":"NC-002","phase":"baseline"}
+{"timestamp":"2026-12-21T22:21:23.730Z","simulation":true,"kind":"process.killed","nodeId":"baseline2","pid":24988,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:21:28.181Z","simulation":true,"kind":"resume","next":["baseline2"]}
+{"timestamp":"2026-12-21T22:21:28.233Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_757d7662-ad09-409e-9044-db4f37f9c3ec","nodeId":"baseline2","attempt":1}
+{"timestamp":"2026-12-21T22:21:28.283Z","simulation":true,"kind":"operation","key":"NC-002:baseline","issue":"NC-002","phase":"baseline"}
+{"timestamp":"2026-12-21T22:21:29.340Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_757d7662-ad09-409e-9044-db4f37f9c3ec","nodeId":"baseline2","attempt":1,"durationMs":1107,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:21:29.342Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_757d7662-ad09-409e-9044-db4f37f9c3ec","nodeId":"baseline2","next":"worktree2","from":"Verifier","to":"Fixer","issue":"NC-002","message":"Verifier -> Fixer: NC-002 (worktree)"}
+{"timestamp":"2026-12-21T22:21:29.348Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":8,"completed":"baseline2","next":["worktree2"]}
+{"timestamp":"2026-12-21T22:21:29.349Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_757d7662-ad09-409e-9044-db4f37f9c3ec","nodeId":"worktree2","attempt":1}
+{"timestamp":"2026-12-21T22:21:29.353Z","simulation":true,"kind":"operation","key":"NC-002:worktree","issue":"NC-002","phase":"worktree"}
+{"timestamp":"2026-12-21T22:21:29.931Z","simulation":true,"kind":"process.killed","nodeId":"worktree2","pid":24440,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:21:34.402Z","simulation":true,"kind":"resume","next":["worktree2"]}
+{"timestamp":"2026-12-21T22:21:34.421Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_4c0f920b-7622-469f-a650-9ad8ee1ab01e","nodeId":"worktree2","attempt":1}
+{"timestamp":"2026-12-21T22:21:34.470Z","simulation":true,"kind":"operation","key":"NC-002:worktree","issue":"NC-002","phase":"worktree"}
+{"timestamp":"2026-12-21T22:21:34.972Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_4c0f920b-7622-469f-a650-9ad8ee1ab01e","nodeId":"worktree2","attempt":1,"durationMs":551,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:21:35.000Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":9,"completed":"worktree2","next":["fix2"]}
+{"timestamp":"2026-12-21T22:21:35.002Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_4c0f920b-7622-469f-a650-9ad8ee1ab01e","nodeId":"fix2","attempt":1}
+{"timestamp":"2026-12-21T22:21:35.008Z","simulation":true,"kind":"operation","key":"NC-002:fix","issue":"NC-002","phase":"fix"}
+{"timestamp":"2026-12-21T22:21:35.482Z","simulation":true,"kind":"fixer","issue":"NC-002","session":"subagent_session_a011fa6e-0c60-4fdb-9485-98640e9a353b","action":"simulated edit applied"}
+{"timestamp":"2026-12-21T22:21:35.528Z","simulation":true,"kind":"process.killed","nodeId":"fix2","pid":15560,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:21:40.144Z","simulation":true,"kind":"resume","next":["fix2"]}
+{"timestamp":"2026-12-21T22:21:40.189Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_dce6f870-33e3-4db9-9a54-e2294bf98fef","nodeId":"fix2","attempt":1}
+{"timestamp":"2026-12-21T22:21:40.242Z","simulation":true,"kind":"operation","key":"NC-002:fix","issue":"NC-002","phase":"fix"}
+{"timestamp":"2026-12-21T22:21:40.634Z","simulation":true,"kind":"fixer","issue":"NC-002","session":"subagent_session_883bb1bd-c7a1-418a-999e-749946649c78","action":"simulated edit already present"}
+{"timestamp":"2026-12-21T22:21:40.776Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_dce6f870-33e3-4db9-9a54-e2294bf98fef","nodeId":"fix2","attempt":1,"durationMs":587,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:21:40.778Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_dce6f870-33e3-4db9-9a54-e2294bf98fef","nodeId":"fix2","next":"verify2","from":"Fixer","to":"Verifier","issue":"NC-002","message":"Fixer -> Verifier: NC-002 (verify)"}
+{"timestamp":"2026-12-21T22:21:40.784Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":10,"completed":"fix2","next":["verify2"]}
+{"timestamp":"2026-12-21T22:21:40.785Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_dce6f870-33e3-4db9-9a54-e2294bf98fef","nodeId":"verify2","attempt":1}
+{"timestamp":"2026-12-21T22:21:40.789Z","simulation":true,"kind":"operation","key":"NC-002:verify","issue":"NC-002","phase":"verify"}
+{"timestamp":"2026-12-21T22:21:42.754Z","simulation":true,"kind":"verdict","id":"NC-002","branch":"night-crew/NC-002","status":"rejected","reason":"Post-fix tests failed or incomplete: admission includes age 18"}
+{"timestamp":"2026-12-21T22:21:42.788Z","simulation":true,"kind":"process.killed","nodeId":"verify2","pid":28024,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:21:47.222Z","simulation":true,"kind":"resume","next":["verify2"]}
+{"timestamp":"2026-12-21T22:21:47.268Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_3d3bdf9c-ef1e-4cba-801a-d47da60b678a","nodeId":"verify2","attempt":1}
+{"timestamp":"2026-12-21T22:21:47.319Z","simulation":true,"kind":"operation","key":"NC-002:verify","issue":"NC-002","phase":"verify"}
+{"timestamp":"2026-12-21T22:21:49.232Z","simulation":true,"kind":"verdict","id":"NC-002","branch":"night-crew/NC-002","status":"rejected","reason":"Post-fix tests failed or incomplete: admission includes age 18"}
+{"timestamp":"2026-12-21T22:21:49.344Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_3d3bdf9c-ef1e-4cba-801a-d47da60b678a","nodeId":"verify2","attempt":1,"durationMs":2076,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:21:49.346Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_3d3bdf9c-ef1e-4cba-801a-d47da60b678a","nodeId":"verify2","next":"plan3","from":"Verifier","to":"Planner","issue":"NC-002","message":"Verifier -> Planner: NC-002 (plan)"}
+{"timestamp":"2026-12-21T22:21:49.353Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":11,"completed":"verify2","next":["plan3"]}
+{"timestamp":"2026-12-21T22:21:49.354Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_3d3bdf9c-ef1e-4cba-801a-d47da60b678a","nodeId":"plan3","attempt":1}
+{"timestamp":"2026-12-21T22:21:49.385Z","simulation":true,"kind":"process.killed","nodeId":"plan3","pid":11556,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:21:54.279Z","simulation":true,"kind":"resume","next":["plan3"]}
+{"timestamp":"2026-12-21T22:21:54.318Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_a0a8fa1c-c203-4b80-9b70-a07a09b84e0a","nodeId":"plan3","attempt":1}
+{"timestamp":"2026-12-21T22:21:54.471Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_a0a8fa1c-c203-4b80-9b70-a07a09b84e0a","nodeId":"plan3","attempt":1,"durationMs":153,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:21:54.472Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_a0a8fa1c-c203-4b80-9b70-a07a09b84e0a","nodeId":"plan3","next":"baseline3","from":"Planner","to":"Verifier","issue":"NC-003","message":"Planner -> Verifier: NC-003 (baseline)"}
+{"timestamp":"2026-12-21T22:21:54.478Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":12,"completed":"plan3","next":["baseline3"]}
+{"timestamp":"2026-12-21T22:21:54.480Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_a0a8fa1c-c203-4b80-9b70-a07a09b84e0a","nodeId":"baseline3","attempt":1}
+{"timestamp":"2026-12-21T22:21:54.484Z","simulation":true,"kind":"operation","key":"NC-003:baseline","issue":"NC-003","phase":"baseline"}
+{"timestamp":"2026-12-21T22:21:55.453Z","simulation":true,"kind":"process.killed","nodeId":"baseline3","pid":27176,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:21:59.945Z","simulation":true,"kind":"resume","next":["baseline3"]}
+{"timestamp":"2026-12-21T22:21:59.964Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_1f12b41d-064f-46d8-8563-65600e492947","nodeId":"baseline3","attempt":1}
+{"timestamp":"2026-12-21T22:22:00.009Z","simulation":true,"kind":"operation","key":"NC-003:baseline","issue":"NC-003","phase":"baseline"}
+{"timestamp":"2026-12-21T22:22:01.098Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_1f12b41d-064f-46d8-8563-65600e492947","nodeId":"baseline3","attempt":1,"durationMs":1134,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:22:01.100Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_1f12b41d-064f-46d8-8563-65600e492947","nodeId":"baseline3","next":"worktree3","from":"Verifier","to":"Fixer","issue":"NC-003","message":"Verifier -> Fixer: NC-003 (worktree)"}
+{"timestamp":"2026-12-21T22:22:01.107Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":13,"completed":"baseline3","next":["worktree3"]}
+{"timestamp":"2026-12-21T22:22:01.108Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_1f12b41d-064f-46d8-8563-65600e492947","nodeId":"worktree3","attempt":1}
+{"timestamp":"2026-12-21T22:22:01.117Z","simulation":true,"kind":"operation","key":"NC-003:worktree","issue":"NC-003","phase":"worktree"}
+{"timestamp":"2026-12-21T22:22:01.697Z","simulation":true,"kind":"process.killed","nodeId":"worktree3","pid":9660,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:22:06.360Z","simulation":true,"kind":"resume","next":["worktree3"]}
+{"timestamp":"2026-12-21T22:22:06.405Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_7a0132b4-df4f-4d28-b542-d8ad1aaeec6f","nodeId":"worktree3","attempt":1}
+{"timestamp":"2026-12-21T22:22:06.452Z","simulation":true,"kind":"operation","key":"NC-003:worktree","issue":"NC-003","phase":"worktree"}
+{"timestamp":"2026-12-21T22:22:06.982Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_7a0132b4-df4f-4d28-b542-d8ad1aaeec6f","nodeId":"worktree3","attempt":1,"durationMs":578,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:22:06.988Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":14,"completed":"worktree3","next":["fix3"]}
+{"timestamp":"2026-12-21T22:22:06.989Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_7a0132b4-df4f-4d28-b542-d8ad1aaeec6f","nodeId":"fix3","attempt":1}
+{"timestamp":"2026-12-21T22:22:06.993Z","simulation":true,"kind":"operation","key":"NC-003:fix","issue":"NC-003","phase":"fix"}
+{"timestamp":"2026-12-21T22:22:07.392Z","simulation":true,"kind":"fixer","issue":"NC-003","session":"subagent_session_da62f802-ecad-4fd1-8d7b-21787300dccc","action":"simulated edit applied"}
+{"timestamp":"2026-12-21T22:22:07.447Z","simulation":true,"kind":"process.killed","nodeId":"fix3","pid":19244,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:22:11.831Z","simulation":true,"kind":"resume","next":["fix3"]}
+{"timestamp":"2026-12-21T22:22:11.876Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_0889fc53-dd54-4eab-8544-a791ec6410ca","nodeId":"fix3","attempt":1}
+{"timestamp":"2026-12-21T22:22:11.922Z","simulation":true,"kind":"operation","key":"NC-003:fix","issue":"NC-003","phase":"fix"}
+{"timestamp":"2026-12-21T22:22:12.349Z","simulation":true,"kind":"fixer","issue":"NC-003","session":"subagent_session_3fc3e819-d3fe-4884-aa31-5a65ca76eb7f","action":"simulated edit already present"}
+{"timestamp":"2026-12-21T22:22:12.487Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_0889fc53-dd54-4eab-8544-a791ec6410ca","nodeId":"fix3","attempt":1,"durationMs":611,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:22:12.490Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_0889fc53-dd54-4eab-8544-a791ec6410ca","nodeId":"fix3","next":"verify3","from":"Fixer","to":"Verifier","issue":"NC-003","message":"Fixer -> Verifier: NC-003 (verify)"}
+{"timestamp":"2026-12-21T22:22:12.497Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":15,"completed":"fix3","next":["verify3"]}
+{"timestamp":"2026-12-21T22:22:12.498Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_0889fc53-dd54-4eab-8544-a791ec6410ca","nodeId":"verify3","attempt":1}
+{"timestamp":"2026-12-21T22:22:12.502Z","simulation":true,"kind":"operation","key":"NC-003:verify","issue":"NC-003","phase":"verify"}
+{"timestamp":"2026-12-21T22:22:14.437Z","simulation":true,"kind":"verdict","id":"NC-003","branch":"night-crew/NC-003","status":"accepted","reason":"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered"}
+{"timestamp":"2026-12-21T22:22:14.478Z","simulation":true,"kind":"process.killed","nodeId":"verify3","pid":3972,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:22:19.269Z","simulation":true,"kind":"resume","next":["verify3"]}
+{"timestamp":"2026-12-21T22:22:19.287Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_e05ffd8f-893b-429f-874a-b6357b2a3e80","nodeId":"verify3","attempt":1}
+{"timestamp":"2026-12-21T22:22:19.332Z","simulation":true,"kind":"operation","key":"NC-003:verify","issue":"NC-003","phase":"verify"}
+{"timestamp":"2026-12-21T22:22:21.342Z","simulation":true,"kind":"verdict","id":"NC-003","branch":"night-crew/NC-003","status":"accepted","reason":"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered"}
+{"timestamp":"2026-12-21T22:22:21.478Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_e05ffd8f-893b-429f-874a-b6357b2a3e80","nodeId":"verify3","attempt":1,"durationMs":2191,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:22:21.480Z","simulation":true,"kind":"handoff","workflowRunId":"workflow_run_e05ffd8f-893b-429f-874a-b6357b2a3e80","nodeId":"verify3","next":"report","from":"Verifier","to":"Reporter","issue":"NC-003","message":"Verifier -> Reporter: NC-003 (report)"}
+{"timestamp":"2026-12-21T22:22:21.486Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":16,"completed":"verify3","next":["report"]}
+{"timestamp":"2026-12-21T22:22:21.488Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_e05ffd8f-893b-429f-874a-b6357b2a3e80","nodeId":"report","attempt":1}
+{"timestamp":"2026-12-21T22:22:21.526Z","simulation":true,"kind":"process.killed","nodeId":"report","pid":22180,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:22:26.173Z","simulation":true,"kind":"resume","next":["report"]}
+{"timestamp":"2026-12-21T22:22:26.191Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_e9468395-5883-43ff-823d-aa91676fce6f","nodeId":"report","attempt":1}
+{"timestamp":"2026-12-21T22:22:26.352Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_e9468395-5883-43ff-823d-aa91676fce6f","nodeId":"report","attempt":1,"durationMs":162,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:22:26.358Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":17,"completed":"report","next":["final"]}
+{"timestamp":"2026-12-21T22:22:26.359Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_e9468395-5883-43ff-823d-aa91676fce6f","nodeId":"final","attempt":1}
+{"timestamp":"2026-12-21T22:22:26.393Z","simulation":true,"kind":"process.killed","nodeId":"final","pid":24464,"signal":"SIGKILL"}
+{"timestamp":"2026-12-21T22:22:30.746Z","simulation":true,"kind":"resume","next":["final"]}
+{"timestamp":"2026-12-21T22:22:30.790Z","simulation":true,"kind":"workflow.step.started","workflowRunId":"workflow_run_a7ed5bd3-e6b4-4a26-8c83-eee79f71d9c9","nodeId":"final","attempt":1}
+{"timestamp":"2026-12-21T22:22:30.794Z","simulation":true,"kind":"workflow.step.finished","workflowRunId":"workflow_run_a7ed5bd3-e6b4-4a26-8c83-eee79f71d9c9","nodeId":"final","attempt":1,"durationMs":5,"status":"succeeded"}
+{"timestamp":"2026-12-21T22:22:30.799Z","simulation":true,"kind":"checkpoint","phase":"after_superstep","step":18,"completed":"final","next":[]}
+{"timestamp":"2026-12-21T22:22:30.804Z","simulation":true,"kind":"checkpoint","phase":"finished","step":18,"completed":"final","next":[]}
