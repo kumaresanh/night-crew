@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { capabilityDiff } from './capabilities.js';
 import { git } from './git.js';
 import { slowdown, TestIntegrityError } from './integrity.js';
 import { uncoveredLines } from './coverage.js';
@@ -85,6 +86,9 @@ export function reviewPatch(review: Review): Outcome {
     if (!check('Diff budget', problem, lines)) return result;
     const original = git(root, 'show', `${base}:${file}`);
     const patched = readFileSync(join(root, file), 'utf8');
+    const { capabilities, assertions } = capabilityDiff(file, original, patched, lines);
+    check('Capabilities', capabilities.length ? `New capabilities: ${capabilities.join('; ')}` : undefined, capabilities, true);
+    check('Type assertions', assertions.length ? `New type assertions: ${assertions.join('; ')}` : undefined, assertions, true);
     if (!check('Hiding', hiding(patched, file, lines.added))) return result;
     const after = result.after = review.tests();
     check('Test integrity');
