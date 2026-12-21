@@ -1,0 +1,13 @@
+{
+  "source": "CSS Tree f8980154f79110833bf56c391cd45fe5f9205752 (MIT), run 75fb2e51, Node 26.15.0 Mocha rerun; [startOffset, endOffset, count] in original LF files",
+  "syntax": {
+    "text": "export function SyntaxError(message, source, offset, line, column, baseLine = 1, baseColumn = 1) {\n    const error = Object.assign(createCustomError('SyntaxError', message), {\n        source,\n        offset,\n        line,\n        column,\n        sourceFragment(extraLines) {\n            return sourceFragment({ source, line, column, baseLine, baseColumn }, isNaN(extraLines) ? 0 : extraLines);\n        },\n        get formattedMessage() {\n            return (\n                `Parse error: ${message}\\n` +\n                sourceFragment({ source, line, column, baseLine, baseColumn }, 2)\n            );\n        }\n    });\n\n    return error;\n}",
+    "before": [[1911,2544,1604],[2150,2307,4],[2279,2282,2],[2283,2295,2],[2317,2515,1604]],
+    "after": [[1911,2518,1604],[2143,2300,4],[2272,2275,2],[2276,2288,2],[2310,2508,1604]]
+  },
+  "names": {
+    "text": "function getVendorPrefix(str, offset) {\n    offset = offset || 0;\n\n    // verdor prefix should be at least 3 chars length\n    if (str.length - offset >= 3) {\n        // vendor prefix starts with hyper minus following non-hyper minus\n        if (str.charCodeAt(offset) === HYPHENMINUS &&\n            str.charCodeAt(offset + 1) !== HYPHENMINUS) {\n            // vendor prefix should contain a hyper minus at the ending\n            const secondDashIndex = str.indexOf('-', offset + 2);\n\n            if (secondDashIndex !== -1) {\n                return str.substring(offset, secondDashIndex + 1);\n            }\n        }\n    }\n\n    return '';\n}",
+    "before": [[465,1105,79],[525,529,61],[621,1087,73],[749,806,36],[808,1081,32],[1087,1104,47]],
+    "after": [[465,1067,79],[525,529,61],[620,744,73],[745,798,36],[800,1049,32],[1049,1066,47]]
+  }
+}

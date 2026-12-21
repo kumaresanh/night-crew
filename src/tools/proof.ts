@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { git } from './git.js';
+import { uncoveredLines } from './coverage.js';
 import { fixerArtifacts, hiding, patchLines, protectedPath } from './safety.js';
 import type { TestSummary } from './tests.js';
 
@@ -33,11 +34,6 @@ export function scanProblem({ before, after, original }: ReturnType<Review['scan
     if (prior < 0) return `${finding.rule === original.rule ? 'Issue remains or recurs' : 'New issue'}: ${finding.rule} line ${finding.line}`;
     remaining.splice(prior, 1);
   }
-}
-
-function coverageProblem(review: Review, after: TestSummary, lines: ReturnType<typeof patchLines>) {
-  const missing = (tests: TestSummary, changed: number[]) => changed.filter(n => !tests.coverage?.[review.file]?.includes(n));
-  return { before: missing(review.before, lines.removed), after: missing(after, lines.added) };
 }
 
 function testProblem(before: TestSummary, after: TestSummary) {
@@ -86,7 +82,9 @@ export function reviewPatch(review: Review): Outcome {
     const lines = patchLines(result.diff);
     const { size, problem } = patchSize(lines, review.budget);
     if (!check('Diff budget', problem, lines)) return result;
-    if (!check('Hiding', hiding(readFileSync(join(root, file), 'utf8'), file, lines.added))) return result;
+    const original = git(root, 'show', `${base}:${file}`);
+    const patched = readFileSync(join(root, file), 'utf8');
+    if (!check('Hiding', hiding(patched, file, lines.added))) return result;
     const after = result.after = review.tests();
     const identities = (t: TestSummary) => JSON.stringify([[...t.names].sort(), [...(t.pending ?? [])].sort()]);
     const same = identities(before) === identities(after);
@@ -95,13 +93,16 @@ export function reviewPatch(review: Review): Outcome {
     for (const item of review.commands()) check(item.name, item.ok ? undefined : item.detail, item.raw, item.human, item.detail);
     const scan = review.scan();
     check('Rule rescan', scanProblem(scan, lines), scan);
-    const uncovered = coverageProblem(review, after, lines);
+    const uncovered = {
+      before: uncoveredLines(file, original, lines.removed, before.coverage?.[file]),
+      after: uncoveredLines(file, patched, lines.added, after.coverage?.[file]),
+    };
     const proven = !uncovered.before.length && !uncovered.after.length;
     check('Coverage', proven ? undefined : `not proven by tests: ${JSON.stringify(uncovered)}`, uncovered, true);
     check('Integrity', scope() ?? (diff() === result.diff ? undefined : 'Patch changed during verification'));
     if (!result.reason) {
       result.status = 'accepted';
-      result.reason = `${after.passed}/${before.passed} tests passed; rule cleared; ${size} changed lines covered`;
+      result.reason = `${after.passed}/${before.passed} tests passed; rule cleared; ${size} changed lines; executable lines covered`;
     }
   } catch (error) {
     check('Evidence', String(error), undefined, true);

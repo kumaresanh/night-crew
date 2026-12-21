@@ -3,6 +3,25 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+
+// Walk parsed tokens, not trimmed lines: comments can span lines and strings can contain comment markers.
+export function uncoveredLines(file: string, text: string, changed: number[], covered: number[] = []) {
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+  const code = new Set<number>();
+  function visit(node: ts.Node) {
+    if (!ts.isToken(node)) {
+      for (const child of node.getChildren(source)) if (!ts.isJSDoc(child)) visit(child);
+      return;
+    }
+    if (node.kind === ts.SyntaxKind.EndOfFileToken || /^[{}()[\],;]$/.test(node.getText(source))) return;
+    const start = source.getLineAndCharacterOfPosition(node.getStart(source)).line;
+    const end = source.getLineAndCharacterOfPosition(node.end).line;
+    for (let line = start; line <= end; line++) code.add(line + 1);
+  }
+  visit(source);
+  return changed.filter(line => code.has(line) && !covered.includes(line));
+}
 
 export type Coverage = Record<string, number[]>;
 type Range = { startOffset: number; endOffset: number; count: number };
