@@ -1,0 +1,16 @@
+{
+  "completed": [
+    {
+      "id": "local-30f4b683c3a9703e",
+      "branch": "night-crew/local-30f4b683c3a9703e",
+      "status": "accepted",
+      "reason": "16725/16725 tests passed; rule cleared; 12 changed lines; executable lines covered"
+    },
+    {
+      "id": "local-5001b543686e2663",
+      "branch": "night-crew/local-5001b543686e2663",
+      "status": "accepted",
+      "reason": "16725/16725 tests passed; rule cleared; 6 changed lines; executable lines covered"
+    }
+  ]
+}

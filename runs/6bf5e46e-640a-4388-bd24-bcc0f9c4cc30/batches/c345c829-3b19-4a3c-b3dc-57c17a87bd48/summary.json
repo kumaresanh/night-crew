@@ -1,0 +1,16 @@
+{
+  "completed": [
+    {
+      "id": "local-2ead47d79c2b79e9",
+      "branch": "night-crew/local-2ead47d79c2b79e9",
+      "status": "accepted",
+      "reason": "16725/16725 tests passed; rule cleared; 4 changed lines; executable lines covered"
+    },
+    {
+      "id": "local-30f4b683c3a9703e",
+      "branch": "",
+      "status": "rejected",
+      "reason": "New issue: S3776 line 92"
+    }
+  ]
+}

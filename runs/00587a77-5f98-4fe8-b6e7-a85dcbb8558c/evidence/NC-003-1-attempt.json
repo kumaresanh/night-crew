@@ -1,0 +1,9 @@
+{
+  "session": "subagent_session_6c35c764-1529-45f2-9406-89333b36f706",
+  "exit": 0,
+  "reason": "done",
+  "limit": false,
+  "elapsedMs": 20846,
+  "resultFile": "NC-003-1-result.json",
+  "requests": 3
+}

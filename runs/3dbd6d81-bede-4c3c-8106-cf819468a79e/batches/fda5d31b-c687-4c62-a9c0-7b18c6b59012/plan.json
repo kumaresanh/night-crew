@@ -1,0 +1,1866 @@
+{
+  "source": "Local SonarJS (no Cloud project configured)",
+  "decisions": [
+    {
+      "issue": {
+        "id": "local-0123270d54939714",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3744,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-01b7cea49e143979",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 1061,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-08519239264abf5a",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 3993,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 22 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-09238052ca9742b2",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 1357,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-0bab02284f66f1b2",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 1357,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-12d72fe0e6978c2a",
+        "rule": "S1135",
+        "file": "decimal.js",
+        "line": 522,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-13d33c6d29bdb190",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4574,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-16bbc49512b8a90c",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 296,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-20cf6d47603b41ee",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 5807,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 91 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-23fe2d4620a768fd",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3633,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-24b4f63bfe019f90",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 296,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-27352211f0138441",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 3731,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 37 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-28e50d1bc992da1e",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 2187,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 19 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-2c0fa847bde52529",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3325,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-2d455c8dcd4219c6",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 2992,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 118 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-355192e497cd61c7",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3845,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-37c76538c62da855",
+        "rule": "S2310",
+        "file": "decimal.js",
+        "line": 4261,
+        "message": "Remove this assignment of \"k\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-3ac5779a59fd010c",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3321,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-3fda42ef2dc80356",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 2000,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 37 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-402bfaeaa3bee0ca",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 2080,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 17 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-42ce8325957c8797",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 262,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-450bb3b8129143a5",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4235,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-4588ea984a9ad519",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 1344,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 31 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-4765dd5ef1d3aad5",
+        "rule": "S1135",
+        "file": "decimal.js",
+        "line": 575,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-479b5eb55010a2da",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4576,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-4addaad7c4e04aef",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4484,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-5274319326007e9a",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 5756,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 18 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-5583a23dbc0357f2",
+        "rule": "S2245",
+        "file": "decimal.js",
+        "line": 5559,
+        "message": "Make sure that using this pseudorandom number generator is safe here.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Not a suggestion rule"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a suggestion rule"
+    },
+    {
+      "issue": {
+        "id": "local-5849ce5da4db755e",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 281,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 36 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-58e55a9e1cc6469d",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 5125,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 69 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-5a131f0fc910b90f",
+        "rule": "S1135",
+        "file": "decimal.js",
+        "line": 495,
+        "message": "Complete the task associated to this \"TODO\" comment.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-5ee7f3c5cfab240f",
+        "rule": "S1439",
+        "file": "decimal.js",
+        "line": 3252,
+        "message": "Remove this \"out\" label.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-5f0eada6fb6a3cb9",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3325,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-61bd148381185984",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3745,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-627f6f4e60e24bea",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3004,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-6539435459d71fd1",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4483,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-6a778905d489156b",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 4499,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 127 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-6e9edef19905dd3a",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3007,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-7032fb4015cc4705",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 2319,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-7a579c908074b2ca",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 317,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-7d5323e09928c67b",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3745,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-7d6c9ecc6f9a37ec",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 1357,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-7e8853498d580cec",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4483,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-8237245157deb675",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 300,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-8309de3912a7157c",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4484,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-849761b77762f140",
+        "rule": "S1764",
+        "file": "decimal.js",
+        "line": 3745,
+        "message": "Correct one of the identical sub-expressions on both sides of operator \"/\"",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Not a suggestion rule"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a suggestion rule"
+    },
+    {
+      "issue": {
+        "id": "local-84b90bb09814749a",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 1479,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 28 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-898c60a1bdc412a4",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4483,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-8dbcd1284cd234bb",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 1035,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 42 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-8fd1e6ee511d6293",
+        "rule": "S1994",
+        "file": "decimal.js",
+        "line": 5633,
+        "message": "This loop's stop condition tests \"rd[0], rd\" but the incrementer updates \"e\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-94a10f04f9e66959",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3326,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9900199d385f8d3e",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 5767,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9c6068079eee5bb8",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 296,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9dbc9e79524c6b2b",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 1061,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-9e43a9bfd08aac31",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3845,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a08a8da0ab1a3290",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 1781,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a52b7a4154a4b077",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 3832,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 42 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a7e96fe11e8fbf75",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 709,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-a8a042a3b597b3aa",
+        "rule": "S1119",
+        "file": "decimal.js",
+        "line": 3252,
+        "message": "Refactor the code to remove this label and the need for it.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-afda513e4dd69982",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4624,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-b2881069647005a0",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 4204,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 22 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-b5caa74529d21c4d",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 4657,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 38 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-bab66767b5397897",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 2815,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 30 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-bbdca3a612a7ab32",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 4060,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 26 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c2d5b7af0dfcb48c",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4624,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c6a84d9d39dc4853",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 833,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c7e6fcd3307297f6",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 3744,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-cbe7fff48a6b34a3",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4730,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-d14a627e58f9e611",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 2064,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-d54cce963d7543ab",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 5030,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 31 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e04dc7cf794b6e6f",
+        "rule": "S125",
+        "file": "decimal.js",
+        "line": 3407,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e115d72e1e131edc",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 1761,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 17 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e42308850bf42520",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 1160,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 50 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-eccc5925828f58f5",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 4484,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-ee03a7c60ae5fbca",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 3247,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 105 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-f116291e29933bb9",
+        "rule": "S3358",
+        "file": "decimal.js",
+        "line": 5689,
+        "message": "Extract this nested ternary operation into an independent statement.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-f4e46ccfb49bcb33",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 5547,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 33 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-f767275624814a18",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 4425,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 38 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-f8825636d0ed819b",
+        "rule": "S3776",
+        "file": "decimal.js",
+        "line": 2308,
+        "message": "Refactor this function to reduce its Cognitive Complexity from 37 to the 15 allowed.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-f961c4ccbff4f592",
+        "rule": "S125",
+        "file": "decimal.js",
+        "line": 4039,
+        "message": "Remove this commented out code.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c3191e9383325765",
+        "rule": "S1940",
+        "file": "decimal.js",
+        "line": 1710,
+        "message": "Use the opposite operator (<=) instead.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "prior": {
+        "branch": "night-crew/local-c3191e9383325765",
+        "commit": "f7b13335da7156278f59c66e15ce02ced81d66ee",
+        "status": "already-fixed"
+      },
+      "reason": "already-fixed: night-crew/local-c3191e9383325765 f7b13335da7156278f59c66e15ce02ced81d66ee"
+    },
+    {
+      "issue": {
+        "id": "local-49ecce682e1a1a8f",
+        "rule": "S1854",
+        "file": "decimal.js",
+        "line": 4392,
+        "message": "Remove this useless assignment to variable \"t\".",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": true,
+      "reason": "Covered, allowed S1854; ordered queue"
+    },
+    {
+      "issue": {
+        "id": "local-0cb40c33a354c77e",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 1816,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-0dbd3b2657e110fc",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 537,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-1d00401b947792c3",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 2982,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-26f1e73cc39d03d7",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 5559,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-2fe95ddf8f98e0b5",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 2989,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-34f0d8f515ef38e4",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 4329,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-3fa43ee00247f786",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 4583,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-639803c083ddefa5",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 2875,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-780378323c3cfee3",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 1555,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-7ffa0381f3429edf",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 620,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-89adeab55c49c105",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 2725,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-8c08cdbce931ba66",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 3285,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-a9ba5e5bb34197c2",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 5397,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-ab44b262323dd94e",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 1295,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-bfc12e0ac12456be",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 4616,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-cef32be36fa8eef6",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 5591,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Issue line not exercised by tests"
+    },
+    {
+      "issue": {
+        "id": "local-d173e9670286817c",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 4551,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-da384943f189deff",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 5570,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-ecf6da75d4668b6d",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 4021,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-f35ccf76e9a61e43",
+        "rule": "S1264",
+        "file": "decimal.js",
+        "line": 3081,
+        "message": "Replace this \"for\" loop with a \"while\" loop.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-04d0e2ab2b0a46d7",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 2312,
+        "message": "Extract the assignment of \"y\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-0a71d8822f7432f4",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 3274,
+        "message": "Extract the assignment of \"xdi\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-23ede5cb2a057856",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 1766,
+        "message": "Extract the assignment of \"y\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-24131e9be9d896da",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 1130,
+        "message": "Extract the assignment of \"k\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-30c4efc948ad3ff0",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 544,
+        "message": "Extract the assignment of \"Ctor.rounding\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-313b0b7d94290802",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 5241,
+        "message": "Extract the assignment of \"x\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-31f8198dfea01bf1",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 2393,
+        "message": "Extract the assignment of \"r\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-3798e1218b25d950",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 5376,
+        "message": "Extract the assignment of \"x\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-3c6a8e694ac456ab",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 4990,
+        "message": "Extract the assignment of \"x\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-549155e1f8a0e16c",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 3938,
+        "message": "Extract the assignment of \"external\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-5ada22ccbc05e39a",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 4014,
+        "message": "Extract the assignment of \"i\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-623b3f2fd161fce5",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 3804,
+        "message": "Extract the assignment of \"external\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-6c4aac94a38d5874",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 5999,
+        "message": "Extract the assignment of \"x\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-70c55bcc9c8a9b99",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 1572,
+        "message": "Extract the assignment of \"xd[--i]\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-7774bec197d9e51b",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 3859,
+        "message": "Extract the assignment of \"e\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-8af22bf367ce0f6e",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 3896,
+        "message": "Extract the assignment of \"external\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-b02cd793b291e3b3",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 1098,
+        "message": "Extract the assignment of \"k\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-b4a514be21e5ca43",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 5589,
+        "message": "Extract the assignment of \"k\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-b6f7d4f39d6c90f2",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 544,
+        "message": "Extract the assignment of \"Ctor.precision\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-bdb92cdb1ddc88b7",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 678,
+        "message": "Extract the assignment of \"Ctor.precision\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-bf3e1da798b43e75",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 5672,
+        "message": "Extract the assignment of \"x\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local"
+      },
+      "eligible": true,
+      "chosen": false,
+      "reason": "One issue per file per night"
+    },
+    {
+      "issue": {
+        "id": "local-d40affb0c9f9ba6b",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 3938,
+        "message": "Extract the assignment of \"Ctor.precision\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-d48b5e1c7dea754c",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 678,
+        "message": "Extract the assignment of \"Ctor.rounding\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-e438829e34c725af",
+        "rule": "S1121",
+        "file": "decimal.js",
+        "line": 3804,
+        "message": "Extract the assignment of \"Ctor.precision\" from this expression.",
+        "severity": "MAJOR",
+        "source": "local",
+        "unsafe": "Assignment order needs review"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Assignment order needs review"
+    },
+    {
+      "issue": {
+        "id": "local-69b34989541d8152",
+        "rule": "S3723",
+        "file": "decimal.js",
+        "line": 5329,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-8846506376d9c9c8",
+        "rule": "S3723",
+        "file": "decimal.js",
+        "line": 2319,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-c206ed2b0bce6a3f",
+        "rule": "S3723",
+        "file": "decimal.js",
+        "line": 110,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-e15d59b8706acd8b",
+        "rule": "S3723",
+        "file": "decimal.js",
+        "line": 109,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "local-eac84b672f8a57e5",
+        "rule": "S3723",
+        "file": "decimal.js",
+        "line": 5042,
+        "message": "Missing trailing comma.",
+        "severity": "MINOR",
+        "source": "local"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    }
+  ]
+}

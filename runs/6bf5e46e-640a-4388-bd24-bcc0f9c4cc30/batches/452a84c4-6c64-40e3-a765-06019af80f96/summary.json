@@ -1,0 +1,10 @@
+{
+  "completed": [
+    {
+      "id": "local-0e9dc7a6b6f8f541",
+      "branch": "night-crew/local-0e9dc7a6b6f8f541",
+      "status": "accepted",
+      "reason": "341/341 tests passed; rule cleared; 2 changed lines; executable lines covered"
+    }
+  ]
+}
