@@ -5,6 +5,7 @@ import test from 'node:test';
 import { defaults } from '../src/config.js';
 import { runQueue, startQueue, type Queue } from '../src/real/queue.js';
 import { allocate, watch, type Entry } from '../src/real/schedule.js';
+import { LocalSonarJsSource } from '../src/real/local.js';
 import { scratch } from '../src/real/worktree.js';
 import { git } from '../src/tools/git.js';
 import { testDir } from './sample.js';
@@ -58,6 +59,14 @@ test('two disposable target scans produce one ordered report without a smoke or 
       test: ['node', '--test', '--test-reporter=tap', 'a.test.mjs'], reporter: 'node-tap' as const,
       checks: {}, allowedRules: ['S1488'], diffBudget: 40 } };
   });
+  for (const { name, target } of targets) {
+    const issue = new LocalSonarJsSource(target.path).scan('a.js').find(f => f.rule === 'S1488')!;
+    git(target.path, 'switch', '-c', `night-crew/${issue.id}`);
+    writeFileSync(join(target.path, name === 'first' ? 'a.js' : 'other.js'), 'export function f(x) { return x + 1; }\n');
+    git(target.path, 'add', '.');
+    git(target.path, 'commit', '-m', 'Earlier night');
+    git(target.path, 'switch', 'main');
+  }
   const queue: Queue = { targets, id: crypto.randomUUID(), started: new Date().toISOString(), limits: defaults, once: true, rounds: [] };
   t.after(() => {
     for (const batch of queue.rounds.flatMap(r => r.batches)) rmSync(scratch(batch.id, ''), { recursive: true, force: true });
@@ -65,5 +74,13 @@ test('two disposable target scans produce one ordered report without a smoke or 
   await runQueue(dir, queue);
   const summary = readFileSync(join(dir, 'morning-report.md'), 'utf8');
   assert.match(summary, /first · Local SonarJS.*No supervised smoke receipt\nsecond · Local SonarJS/);
+  assert.match(summary, /Attempted 0 .*Already-fixed 1 · Branch needs-human 1/);
+  assert.match(summary, /already-fixed: night-crew\/local-\w+ [a-f0-9]{40}/);
+  for (const batch of queue.rounds[0].batches) {
+    const path = join(dir, 'batches', batch.id);
+    const plan = JSON.parse(readFileSync(join(path, 'plan.json'), 'utf8'));
+    assert.equal(plan.decisions.some((d: { chosen: boolean }) => d.chosen), false);
+    assert.doesNotMatch(readFileSync(join(path, 'events.jsonl'), 'utf8'), /tirion-start/);
+  }
   assert.deepEqual(queue.rounds[0].batches.map(b => b.completed), [[], []]);
 });

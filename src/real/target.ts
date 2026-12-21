@@ -47,12 +47,16 @@ function skip(issue: Issue, target: Target, coverage: Coverage) {
   if (!coverage[issue.file]?.includes(issue.line)) return 'Issue line not exercised by tests';
 }
 
-export function plan(issues: Issue[], target: Target, coverage: Coverage, limit: number) {
+export type Prior = { branch: string; commit: string; status: 'already-fixed' | 'needs-human' };
+export function plan(issues: Issue[], target: Target, coverage: Coverage, limit: number, lookup?: (issue: Issue) => Prior | undefined) {
   const files = new Set<string>();
   let style = 0;
   const score = (issue: Issue) => 10 * safety.indexOf(issue.rule) + severity.indexOf(issue.severity);
   return [...issues].sort((a, b) => score(a) - score(b) || a.id.localeCompare(b.id)).map(issue => {
     const excluded = skip(issue, target, coverage);
+    const prior = excluded ? undefined : lookup?.(issue);
+    if (prior) return { issue, eligible: false, chosen: false, prior,
+      reason: `${prior.status}: ${prior.branch} ${prior.commit}${prior.status === 'needs-human' ? ' does not confirm a change to this file' : ''}` };
     let reason = excluded;
     if (!reason && files.has(issue.file)) reason = 'One issue per file';
     if (!reason && files.size >= limit) reason = 'Night issue cap';

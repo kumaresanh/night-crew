@@ -57,7 +57,15 @@ export async function prepareTarget(dir: string, run: Run) {
     const before = observedBaseline(files, capture => targetTests(root, target, remaining(run), capture));
     record(dir, 'baseline.json', before);
     if (git(root, 'status', '--porcelain')) throw new Error('Tests changed baseline');
-    result.decisions = plan(issues, target, before.coverage ?? {}, run.limits.maxIssues);
+    const refs = git(target.path, 'for-each-ref', '--format=%(refname:lstrip=2) %(objectname)', 'refs/heads/night-crew/');
+    const branches = new Map(refs.split('\n').map(line => line.split(' ') as [string, string]));
+    result.decisions = plan(issues, target, before.coverage ?? {}, run.limits.maxIssues, issue => {
+      const branch = `night-crew/${issue.id}`;
+      const commit = branches.get(branch);
+      if (!commit) return;
+      const touched = git(target.path, 'diff-tree', '--root', '--no-commit-id', '--name-only', '-r', commit, '--', `:(literal)${issue.file}`);
+      return { branch, commit, status: touched ? 'already-fixed' : 'needs-human' };
+    });
     const checks = Object.entries(target.checks).map(([name, argv]) => command(root, name, argv, remaining(run)));
     for (const check of checks) if (!check.ok) check.detail = `pre-existing failure: ${check.detail}`;
     record(dir, 'baseline-checks.json', checks);

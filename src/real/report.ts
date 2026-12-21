@@ -49,14 +49,21 @@ header pre{font:inherit}article{border-left:5px solid #387b83}</style><header><h
 ${articles.join('\n')}</html>\n`;
 }
 
+function priorCounts(rows: Iterable<Plan['decisions'][number]>) {
+  const all = [...rows];
+  const fixed = all.filter(d => d.prior?.status === 'already-fixed').length;
+  return `Already-fixed ${fixed} · Branch needs-human ${all.length - fixed}`;
+}
+
 export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
   const items = p.completed.map(s => load<Evidence>(dir, `evidence/${s.id}.json`));
   const before = existsSync(join(dir, 'baseline.json')) ? baselineEvidence(dir) : undefined;
   const checks = existsSync(join(dir, 'baseline-checks.json')) ? load<Check[]>(dir, 'baseline-checks.json') : [];
   const stopped = p.stop ?? items.find(i => i.reason === 'model limit reached')?.reason;
   const total = (status: string) => items.filter(i => i.status === status).length;
+  const prior = plan.decisions.filter(d => d.prior);
   const title = `Night Crew · real target · ${plan.source}`;
-  const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')}`,
+  const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
     `Model limit: ${stopped?.includes('model limit') ? 'reached' : 'not reported'} · ${stopped ?? 'Queue complete'}`,
     `${plan.decisions.length} findings · ${plan.decisions.filter(d => d.chosen).length} selected · ${count(before)}`,
     ...checks.map(c => `Baseline ${c.name}: ${c.ok ? 'PASS' : c.detail}`),
@@ -68,6 +75,7 @@ export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
     const text = card(item ?? { issue, reason: stopped ?? 'Not reached', status: 'needs-human' }, before);
     return { title: label, text };
   });
+  for (const row of prior) cards.push({ title: `${row.issue.id} · ${row.issue.file}`, text: row.reason });
   record(dir, 'summary.json', { completed: p.completed, stop: stopped });
   writeReport(dir, title, summary, cards, '[All selection decisions](plan.json)');
 }
@@ -85,10 +93,16 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
   const items = batches.flatMap(batch => batch.completed ?? []);
   const total = (status: string) => items.filter(i => i.status === status).length;
   const cards = [], notes = [], links = [];
+  const prior = new Map<string, Plan['decisions'][number]>();
   for (const batch of batches) {
     const path = join(dir, 'batches', batch.id);
     if (!existsSync(join(path, 'plan.json'))) continue;
     const plan = load<Plan>(path, 'plan.json');
+    for (const row of plan.decisions) {
+      if (row.prior && !batches.some(b => b.name === batch.name && b.completed?.some(s => s.id === row.issue.id))) {
+        prior.set(`${batch.name} · ${row.issue.id}`, row);
+      }
+    }
     notes.push(`${batch.name} · ${plan.source} · ${batch.completed?.length ?? 0} attempted · ${batch.stop ?? plan.stop ?? batch.revision}`);
     links.push(`[${batch.name}: plan](batches/${batch.id}/plan.json)`);
     for (const item of batch.completed ?? []) {
@@ -98,9 +112,10 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
       cards.push({ title, text: card(proof, baselineEvidence(path)), style: formatting(rule) });
     }
   }
-  const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')}`,
+  const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
     `Model limit: ${stop.includes('model limit') ? 'reached' : 'not reported'} · ${stop} · no merge approval`,
     `${queue.id} · ${queue.started} → ${new Date().toISOString()}`, ...notes].join('\n');
+  for (const [key, row] of prior) cards.push({ title: `${key} · ${row.issue.file}`, text: row.reason, style: formatting(row.issue.rule) });
   cards.sort((a, b) => Number(a.style) - Number(b.style));
   writeReport(dir, 'Night Crew · real target queue', summary, cards, links.join(' · '));
 }

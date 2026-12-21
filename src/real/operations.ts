@@ -57,7 +57,13 @@ async function finalize(dir: string, run: Run, item: Evidence) {
   const target = run.target!;
   if (item.status !== 'accepted') return;
   const root = scratch(run.id, `edit-${issue.id}`);
-  item.commit = publishLocal(target, root, issue, item.reason, item.hash!, dir);
+  try {
+    item.commit = publishLocal(target, root, issue, item.reason, item.hash!, dir);
+  } catch (error) {
+    item.status = 'needs-human';
+    item.reason = `Local publication requires review: ${String(error)}`;
+    return;
+  }
   item.branch = `night-crew/${issue.id}`;
   try {
     item.gate = await qualityGate(target.project, setting('SONAR_TOKEN'), { branch: item.branch });
@@ -85,8 +91,10 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue): Promise<
     if (!baselineEvidence(dir).ok) return { issue, status: 'needs-human', reason: 'Baseline failed' };
     return { ...p, phase: 'worktree' };
   }
+  if ((p.phase === 'worktree' || p.phase === 'fix') && git(target.path, 'branch', '--list', `night-crew/${issue.id}`)) {
+    return { issue, status: 'needs-human', reason: 'Branch appeared after planning' };
+  }
   if (p.phase === 'worktree') {
-    if (git(target.path, 'branch', '--list', `night-crew/${issue.id}`)) throw new Error('Branch already exists');
     const root = checkout(target, run.id, key);
     if (git(root, 'status', '--porcelain', '--ignored')) throw new Error('Unexpected worktree contents');
     return { ...p, phase: 'fix' };
