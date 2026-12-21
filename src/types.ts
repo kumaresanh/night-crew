@@ -1,0 +1,18 @@
+import type { Outcome } from './agents/verifier.js';
+import type { Limits } from './config.js';
+import type { TestSummary } from './tools/tests.js';
+
+export type Run = { id: string; started: string; limits: Limits };
+export type Summary = { id: string; branch: string; status: Outcome['status']; reason: string };
+export type Phase = 'plan' | 'baseline' | 'worktree' | 'fix' | 'verify' | 'report';
+export type Packet = {
+  base: string;
+  phase: Phase;
+  completed: Summary[];
+  issue?: string;
+  before?: TestSummary;
+  session?: string;
+  action?: string;
+  failure?: string;
+  stop?: string;
+};
