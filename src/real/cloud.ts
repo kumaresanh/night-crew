@@ -1,0 +1,123 @@
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import { save } from '../tools/logger.js';
+
+export type Issue = {
+  id: string; rule: string; file: string; line: number; message: string; severity: string;
+  source: 'cloud' | 'local'; unsafe?: string;
+};
+export interface IssueSource { issues(): Promise<Issue[]> }
+
+type Fields = Record<string, unknown>;
+function object(value: unknown): value is Fields {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+async function request(path: string, params: Record<string, string>, token?: string): Promise<Fields> {
+  const url = new URL(path, 'https://sonarcloud.io/api/');
+  url.search = new URLSearchParams(params).toString();
+  for (let attempt = 0; ; attempt++) {
+    let response: Response;
+    try {
+      response = await fetch(url, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        redirect: 'error', signal: AbortSignal.timeout(15_000),
+      });
+    } catch {
+      throw new Error('SonarQube Cloud request failed or timed out');
+    }
+    if (response.status === 429) {
+      const after = response.headers.get('retry-after') ?? '1';
+      const ms = /^\d+$/.test(after) ? Number(after) * 1000 : Date.parse(after) - Date.now();
+      if (attempt || !Number.isFinite(ms) || ms > 5000) throw new Error('SonarQube Cloud rate limited (HTTP 429)');
+      await delay(Math.max(0, ms));
+      continue;
+    }
+    if (!response.ok) throw new Error(`SonarQube Cloud HTTP ${response.status}`);
+    // Never propagate transport diagnostics, response bodies on errors, or echoed credentials.
+    const data: unknown = await response.json().catch(() => null);
+    if (!object(data) || (token && JSON.stringify(data).includes(token))) {
+      throw new Error('Invalid SonarQube Cloud response');
+    }
+    return data;
+  }
+}
+
+function issue(value: unknown, project: string): Issue {
+  if (!object(value) || typeof value.key !== 'string' || !value.key || typeof value.message !== 'string') {
+    throw new Error('Invalid SonarQube Cloud issue');
+  }
+  const rule = typeof value.rule === 'string' ? /^(?:[\w.-]+:)?(S\d+)$/.exec(value.rule)?.[1] ?? '' : '';
+  const prefix = `${project}:`;
+  const file = typeof value.component === 'string' && value.component.startsWith(prefix)
+    ? value.component.slice(prefix.length) : '';
+  const line = typeof value.line === 'number' && Number.isSafeInteger(value.line) && value.line > 0 ? value.line : 0;
+  const severity = typeof value.severity === 'string' ? value.severity : '';
+  const result: Issue = { id: value.key, rule, file, line, message: value.message, severity, source: 'cloud' };
+  if (value.type !== 'CODE_SMELL') result.unsafe = 'Not a code smell';
+  else if (!rule || !line || !severity || (value.project !== undefined && value.project !== project) ||
+    (value.textRange !== undefined && (!object(value.textRange) || value.textRange.startLine !== line)) ||
+    /[:\\\x00-\x1f]/.test(file) || file.split('/').some(part => !part || part === '.' || part === '..')) {
+    result.unsafe = 'Ambiguous issue or file location';
+  } else if (value.flows !== undefined) {
+    if (!Array.isArray(value.flows) || value.flows.some(flow => !object(flow) || !Array.isArray(flow.locations) ||
+      flow.locations.some(location => !object(location) || location.component !== value.component))) {
+      result.unsafe = 'Multi-file or ambiguous issue flow';
+    }
+  }
+  return result;
+}
+
+export class SonarQubeCloudSource implements IssueSource {
+  readonly #token?: string;
+  constructor(private project: string, private dir: string, token?: string) {
+    this.#token = token;
+  }
+
+  async issues(): Promise<Issue[]> {
+    if (!this.project.trim()) throw new Error('SonarQube Cloud project required');
+    const path = join(this.dir, 'cloud-issues.json');
+    if (existsSync(path)) {
+      const cache = JSON.parse(readFileSync(path, 'utf8'));
+      if (cache.project !== this.project || !Array.isArray(cache.issues)) throw new Error('Invalid Cloud issue cache');
+      return cache.issues;
+    }
+    const issues: Issue[] = [];
+    const seen = new Set<string>();
+    let total: number | undefined;
+    for (let page = 1; ; page++) {
+      const data = await request('issues/search', {
+        componentKeys: this.project, resolved: 'false', ps: '500', p: String(page),
+      }, this.#token);
+      const count = object(data.paging) ? data.paging.total : data.total;
+      if (!Array.isArray(data.issues) || typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0 ||
+        (total !== undefined && total !== count) || (object(data.paging) && data.paging.pageIndex !== undefined && data.paging.pageIndex !== page)) {
+        throw new Error('Invalid or changing SonarQube Cloud pagination');
+      }
+      total = count;
+      if (total > 10_000) throw new Error('Too many issues for SonarQube Cloud search (10,000 limit)');
+      for (const item of data.issues) {
+        const parsed = issue(item, this.project);
+        if (seen.has(parsed.id)) throw new Error('Duplicate SonarQube Cloud issue across pages');
+        seen.add(parsed.id);
+        issues.push(parsed);
+      }
+      if (issues.length === total) break;
+      if (!data.issues.length || issues.length > total) throw new Error('Inconsistent SonarQube Cloud issue count');
+    }
+    mkdirSync(this.dir, { recursive: true });
+    save(path, JSON.stringify({ project: this.project, issues }, null, 2) + '\n');
+    return issues;
+  }
+}
+
+export async function qualityGate(project: string | undefined, token: string | undefined,
+  ref: { branch: string } | { pullRequest: string }): Promise<{ status: string; raw?: unknown }> {
+  if (!project?.trim() || !token?.trim()) return { status: 'gate not checked' };
+  const raw = await request('qualitygates/project_status', { projectKey: project, ...ref }, token);
+  if (!object(raw.projectStatus) || typeof raw.projectStatus.status !== 'string' || !raw.projectStatus.status) {
+    throw new Error('Invalid SonarQube Cloud quality gate response');
+  }
+  return { status: raw.projectStatus.status, raw };
+}
