@@ -2,7 +2,11 @@
 
 Night Crew is a local overnight code-smell repair experiment for JavaScript and TypeScript. Omega coordinates a Planner, a supervised Fixer, an independent Verifier and a Reporter. The objective is a small set of reviewable **local** commits with evidence, not automatic merges.
 
-**Status: round 4 is an offline repair, not a new live batch.** The reviewer’s [round-3 smoke](runs/4c555940-7043-444d-b8a9-a2276d9e6694/smoke.md) was accepted. The [four-issue batch](runs/100eecfc-1d20-4a2f-9477-7f63d0ba9d93/morning-report.md) had **1 accepted, 1 rejected, 1 needs-human, 1 failed**. All three non-accepts traced to Night Crew bugs addressed this round: same-line import diagnostics and missing import proof, missing structural proof for an inline return, and a branch left by an earlier night. The historical verdicts stand. [Three pinned libraries](docs/TARGET.md) yielded **43 covered non-formatting findings in 15 files**, plus 15 trailing commas. These are candidates, not fixes. No target Cloud gate or unattended six-hour run is claimed.
+**Status: round 5 is an offline repair.** The reviewer’s round-4 smoke `dc2c92e4-4ba4-473d-9106-6b1944964476` was accepted. Batch `6bf5e46e-640a-4388-bd24-bcc0f9c4cc30` confirmed all three prior fixes: **2 accepted** (S1488 in `SyntaxError.js`, S1128 in `OptionsBuilder.js`), **2 rejected, 0 needs-human, 0 failed**, plus **2 already-fixed** skips without a Tirion call. Private bad patches blocked: **12/12** (up from 7/12) and **11/12** (the reviewer identified the miss as a labelling error), **0 failures**.
+
+Round 5 addresses both rejections without changing historical verdicts. The Verifier now allows a lower or unchanged metric at the same mapped declaration (CSS Tree S1066 reduced S3776 complexity from 167 to 163), but rejects increases and new findings. The decimal S1854 rejection was correct: removing one dead store exposed another. The Fixer now gets instructions to clear such chains within the same file and diff budget.
+
+[Three pinned libraries](docs/TARGET.md) yielded **43 covered non-formatting findings in 15 files**, plus 15 trailing commas. These are candidates, not fixes. No target Cloud gate or unattended six-hour run is claimed.
 
 ## Windows quick start
 
@@ -68,6 +72,8 @@ The kill harness holds tools after their effects but before returning to Omega, 
 `runs/<id>/` holds durable plaintext receipts, reports, test names, diffs and available result JSON. Baseline observations contain reversible serialized argument samples, not anonymized data. For target batches Git excludes the large baseline, duplicate issue inventory and full per-issue payloads (including repeated test inventories and coverage). Committed `summary.json` files preserve JSON verdicts; reports retain check results and diffs alongside events, plans, checkpoints and commit receipts. A queue has a top-level `queue.json`, event log and combined reports; each `batches/<uuid>/` contains its own plan, checkpoints, reports and evidence. Resume using the top-level ID. Review for secrets, paths and sensitive content **before staging**. `.night/` holds real target clones/worktrees; legacy fixture repos/worktrees under `runs/` are ignored. `LocalSandbox` and Git worktrees are not security boundaries. Use trusted dependencies and an isolated low-privilege environment; do not point this at hostile scripts or a checkout containing credentials.
 
 ## Measured results
+
+- **Review round 5 (offline):** build passed; **60/60** tests passed. [Traps](runs/ec4cccdb-5abd-4b83-93c4-960dae736b68/trap-test.md): **35/35** bad blocked (27 rejected, 8 held), **16/16** good accepted, zero execution failures.
 
 - **Review round 4 (offline):** build passed; **58/58** tests passed. [Traps](runs/ef9e4b1f-ee14-46d6-80e3-80a4b9bb80e9/trap-test.md): **35/35** bad blocked (27 rejected, 8 held), **16/16** good accepted, zero execution failures. [Kill test](runs/f2e1d39d-94bd-40f0-8eae-7790f7c88288/kill-test.md): **19/19** recovered, zero saved steps repeated. Regression fixtures cover both prior branch outcomes, same-line unused imports and dependency-bound returns. No new live smoke, target batch or private evaluation was run here.
 
