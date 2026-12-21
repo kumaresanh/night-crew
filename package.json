@@ -10,6 +10,8 @@
     "test": "npm run build && node --test --test-concurrency=2 --test-reporter=spec dist/tests/*.test.js",
     "qualify": "npm run build && node dist/src/checks/qualify.js",
     "night": "npm run build && node dist/src/index.js night",
+    "night:6h": "npm run build && node dist/src/index.js night:6h",
+    "night:30m": "npm run build && node dist/src/index.js night:30m",
     "smoke": "npm run build && node dist/src/checks/smoke.js",
     "demo": "npm run build && node dist/src/index.js demo",
     "kill-test": "npm run build && node dist/src/checks/kill-test.js",

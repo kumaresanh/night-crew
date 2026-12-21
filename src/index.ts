@@ -8,7 +8,8 @@ import { night } from './workflow/night.js';
 import { restore } from './workflow/checkpoint.js';
 import type { Run } from './types.js';
 
-const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/;
+import { launchArgs, uuid } from './cli/preset.js';
+
 function start(command: string, requested?: string, smoke?: string, once = false): Run | Queue | undefined {
   if (command === 'resume' && requested && uuid.test(requested) && !smoke) return;
   const id = crypto.randomUUID(), started = new Date().toISOString();
@@ -32,7 +33,7 @@ async function dispatchQueue(dir: string, id: string, run?: Run | Queue) {
 }
 
 async function main() {
-  const [command, requested, smoke, ...extra] = process.argv.slice(2);
+  const [command, requested, smoke, ...extra] = launchArgs(process.argv.slice(2));
   const once = command === 'night' && extra.length === 1 && extra[0] === '--once';
   if (extra.length && !once) throw new Error('Unexpected arguments');
   const run = start(command, requested, smoke, once);
