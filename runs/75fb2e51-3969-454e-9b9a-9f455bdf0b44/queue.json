@@ -1,0 +1,208 @@
+{
+  "id": "75fb2e51-3969-454e-9b9a-9f455bdf0b44",
+  "started": "2026-12-21T18:13:21.139Z",
+  "limits": {
+    "maxIssues": 4,
+    "maxFixes": 4,
+    "maxRetries": 2,
+    "fixerTimeout": 60000,
+    "testTimeout": 90000,
+    "nightTimeout": 3600000
+  },
+  "targets": [
+    {
+      "name": "css-tree",
+      "target": {
+        "path": "D:\\my-night-shift\\.night\\targets\\css-tree",
+        "revision": "f8980154f79110833bf56c391cd45fe5f9205752",
+        "sourceDirs": [
+          "lib"
+        ],
+        "install": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "test": [
+          "node",
+          "lib/__tests/*.js",
+          "lib/__tests/helpers/setup.js"
+        ],
+        "reporter": "mocha",
+        "checks": {
+          "lint": [
+            "npm",
+            "run",
+            "lint"
+          ],
+          "build": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "allowedRules": [
+          "S1488",
+          "S1066",
+          "S1854",
+          "S1871",
+          "S4624",
+          "S1121"
+        ],
+        "diffBudget": 40
+      }
+    },
+    {
+      "name": "decimal",
+      "target": {
+        "path": "D:\\my-night-shift\\.night\\targets\\decimal.js",
+        "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+        "sourceDirs": [
+          "decimal.js"
+        ],
+        "install": [
+          "npm",
+          "install",
+          "--ignore-scripts",
+          "--package-lock=false",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "test": [
+          "node",
+          "test/test.js"
+        ],
+        "reporter": "group-counts",
+        "checks": {
+          "syntax": [
+            "node",
+            "--check",
+            "decimal.js"
+          ]
+        },
+        "allowedRules": [
+          "S1264",
+          "S1940",
+          "S1854",
+          "S1121"
+        ],
+        "diffBudget": 40
+      }
+    },
+    {
+      "name": "fast-xml-parser",
+      "target": {
+        "path": "D:\\my-night-shift\\.night\\targets\\fast-xml-parser",
+        "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+        "sourceDirs": [
+          "src"
+        ],
+        "install": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "test": [
+          "node",
+          "node_modules/jasmine/bin/jasmine.js",
+          "spec/*spec.js"
+        ],
+        "reporter": "jasmine",
+        "checks": {
+          "typecheck": [
+            "npm",
+            "run",
+            "test-types"
+          ],
+          "lint": [
+            "node",
+            "node_modules/eslint/bin/eslint.js",
+            "src",
+            "--parser-options",
+            "{\"ecmaVersion\":2022}",
+            "--format",
+            "json"
+          ],
+          "build": [
+            "npm",
+            "run",
+            "bundle"
+          ]
+        },
+        "allowedRules": [
+          "S1128",
+          "S1066",
+          "S1854",
+          "S3626",
+          "S1481",
+          "S1126",
+          "S1488",
+          "S1871",
+          "S6353",
+          "S6035",
+          "S3723"
+        ],
+        "diffBudget": 40
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "batches": [
+        {
+          "name": "css-tree",
+          "revision": "f8980154f79110833bf56c391cd45fe5f9205752",
+          "id": "44426c18-aff5-4916-9e5d-27c9ebdd67a6",
+          "completed": [
+            {
+              "id": "local-2ead47d79c2b79e9",
+              "branch": "",
+              "status": "needs-human",
+              "reason": "not proven by tests: {\"before\":[68],\"after\":[]}"
+            },
+            {
+              "id": "local-13f044e7a6a931a6",
+              "branch": "",
+              "status": "needs-human",
+              "reason": "not proven by tests: {\"before\":[26],\"after\":[26]}"
+            }
+          ]
+        },
+        {
+          "name": "decimal",
+          "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+          "id": "56a61881-ff5b-4daa-b974-a049ff7a50b7",
+          "completed": [
+            {
+              "id": "local-c3191e9383325765",
+              "branch": "night-crew/local-c3191e9383325765",
+              "status": "accepted",
+              "reason": "28831/28831 tests passed; rule cleared; 2 changed lines covered"
+            }
+          ]
+        },
+        {
+          "name": "fast-xml-parser",
+          "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+          "id": "f6cc0fc8-1870-4327-b981-886f32b0b91b",
+          "completed": [
+            {
+              "id": "local-0e9dc7a6b6f8f541",
+              "branch": "",
+              "status": "rejected",
+              "reason": "Issue remains or recurs: S1128 line 2"
+            }
+          ]
+        }
+      ],
+      "allocated": true,
+      "finished": true
+    }
+  ],
+  "smoke": "0fbc0aef-72d0-4aee-b349-1de4d582ad65",
+  "once": true
+}

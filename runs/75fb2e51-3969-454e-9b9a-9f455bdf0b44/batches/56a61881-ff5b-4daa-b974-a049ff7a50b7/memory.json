@@ -1,0 +1,103 @@
+{
+  "id": "memb_dc19b7cc28699f11a7bcf601afd35332b0335834d3843d7b7a4dea3198585497",
+  "fingerprint": "dc19b7cc28699f11a7bcf601afd35332b0335834d3843d7b7a4dea3198585497",
+  "fingerprintVersion": "sha256-v2",
+  "exportedAt": "2026-12-21T18:16:02.861Z",
+  "snapshot": {
+    "id": "memv_74ae8146",
+    "fingerprint": "74ae8146",
+    "generatedAt": "2026-12-21T18:16:02.861Z",
+    "records": [
+      {
+        "kind": "record",
+        "id": "mem_7f00ade7-5e56-4b4a-900f-2061d430d926",
+        "updatedAt": "2026-12-21T18:16:02.860Z",
+        "fingerprint": "f2dbb2b3",
+        "metadata": {
+          "scope": "global",
+          "kind": null,
+          "tags": [
+            "target",
+            "local-c3191e9383325765"
+          ]
+        }
+      }
+    ],
+    "blocks": [],
+    "operationsThrough": "memop_66afb8be-2479-42ad-a3cc-ffa4067c1c80",
+    "stats": {
+      "records": 1,
+      "blocks": 0,
+      "operations": 1
+    }
+  },
+  "records": [
+    {
+      "content": "Target local-c3191e9383325765: accepted — 28831/28831 tests passed; rule cleared; 2 changed lines covered",
+      "scope": "global",
+      "tags": [
+        "target",
+        "local-c3191e9383325765"
+      ],
+      "importance": 0.5,
+      "id": "mem_7f00ade7-5e56-4b4a-900f-2061d430d926",
+      "createdAt": "2026-12-21T18:16:02.860Z",
+      "updatedAt": "2026-12-21T18:16:02.860Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operations": [
+    {
+      "id": "memop_66afb8be-2479-42ad-a3cc-ffa4067c1c80",
+      "kind": "record.put",
+      "createdAt": "2026-12-21T18:16:02.861Z",
+      "memoryId": "mem_7f00ade7-5e56-4b4a-900f-2061d430d926",
+      "after": {
+        "id": "mem_7f00ade7-5e56-4b4a-900f-2061d430d926",
+        "scope": "global",
+        "content": "Target local-c3191e9383325765: accepted — 28831/28831 tests passed; rule cleared; 2 changed lines covered",
+        "tags": [
+          "target",
+          "local-c3191e9383325765"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-21T18:16:02.860Z",
+        "updatedAt": "2026-12-21T18:16:02.860Z"
+      }
+    },
+    {
+      "id": "memop_d9378c28-31da-41e0-a120-fa03989de1c7",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-21T18:16:02.861Z",
+      "after": {
+        "id": "memv_74ae8146",
+        "fingerprint": "74ae8146",
+        "generatedAt": "2026-12-21T18:16:02.861Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_7f00ade7-5e56-4b4a-900f-2061d430d926",
+            "updatedAt": "2026-12-21T18:16:02.860Z",
+            "fingerprint": "f2dbb2b3",
+            "metadata": {
+              "scope": "global",
+              "kind": null,
+              "tags": [
+                "target",
+                "local-c3191e9383325765"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_66afb8be-2479-42ad-a3cc-ffa4067c1c80",
+        "stats": {
+          "records": 1,
+          "blocks": 0,
+          "operations": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "completed": [
+    {
+      "id": "local-c3191e9383325765",
+      "branch": "",
+      "status": "failed",
+      "reason": "fix: Error: Error: Branch already exists"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "memb_3805af75693b89bf363e1ac357f297e28f7e74cd5a2ba48480916dd6d04c99ca",
+  "fingerprint": "3805af75693b89bf363e1ac357f297e28f7e74cd5a2ba48480916dd6d04c99ca",
+  "fingerprintVersion": "sha256-v2",
+  "exportedAt": "2026-12-21T22:34:21.687Z",
+  "snapshot": {
+    "id": "memv_6ab891d9",
+    "fingerprint": "6ab891d9",
+    "generatedAt": "2026-12-21T22:34:21.687Z",
+    "records": [
+      {
+        "kind": "record",
+        "id": "mem_f05e3edd-a097-4b12-84bd-7a1b4effabf5",
+        "updatedAt": "2026-12-21T22:34:21.686Z",
+        "fingerprint": "05021fc1",
+        "metadata": {
+          "scope": "global",
+          "kind": null,
+          "tags": [
+            "target",
+            "local-c3191e9383325765"
+          ]
+        }
+      }
+    ],
+    "blocks": [],
+    "operationsThrough": "memop_7d023972-4cc3-4817-adf1-2b58ea8b65c6",
+    "stats": {
+      "records": 1,
+      "blocks": 0,
+      "operations": 1
+    }
+  },
+  "records": [
+    {
+      "content": "Target local-c3191e9383325765: failed — fix: Error: Error: Branch already exists",
+      "scope": "global",
+      "tags": [
+        "target",
+        "local-c3191e9383325765"
+      ],
+      "importance": 0.5,
+      "id": "mem_f05e3edd-a097-4b12-84bd-7a1b4effabf5",
+      "createdAt": "2026-12-21T22:34:21.686Z",
+      "updatedAt": "2026-12-21T22:34:21.686Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operations": [
+    {
+      "id": "memop_7d023972-4cc3-4817-adf1-2b58ea8b65c6",
+      "kind": "record.put",
+      "createdAt": "2026-12-21T22:34:21.686Z",
+      "memoryId": "mem_f05e3edd-a097-4b12-84bd-7a1b4effabf5",
+      "after": {
+        "id": "mem_f05e3edd-a097-4b12-84bd-7a1b4effabf5",
+        "scope": "global",
+        "content": "Target local-c3191e9383325765: failed — fix: Error: Error: Branch already exists",
+        "tags": [
+          "target",
+          "local-c3191e9383325765"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-21T22:34:21.686Z",
+        "updatedAt": "2026-12-21T22:34:21.686Z"
+      }
+    },
+    {
+      "id": "memop_91d798da-f57b-4e4b-a569-056d7c27d7db",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-21T22:34:21.687Z",
+      "after": {
+        "id": "memv_6ab891d9",
+        "fingerprint": "6ab891d9",
+        "generatedAt": "2026-12-21T22:34:21.687Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_f05e3edd-a097-4b12-84bd-7a1b4effabf5",
+            "updatedAt": "2026-12-21T22:34:21.686Z",
+            "fingerprint": "05021fc1",
+            "metadata": {
+              "scope": "global",
+              "kind": null,
+              "tags": [
+                "target",
+                "local-c3191e9383325765"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_7d023972-4cc3-4817-adf1-2b58ea8b65c6",
+        "stats": {
+          "records": 1,
+          "blocks": 0,
+          "operations": 1
+        }
+      }
+    }
+  ]
+}

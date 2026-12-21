@@ -5,6 +5,16 @@ dist/
 .env.*
 !.env.example
 *.tmp
-runs/*/repo/
-runs/*/worktrees/
+runs/**/repo/
+runs/**/worktrees/
+runs/**/coverage/
+# Target batches: raw suite names, V8 coverage and observations are repeated
+# in baseline, proof and final receipts. Keep summary.json verdicts, reports
+# (including diffs), plans, checkpoints, events and publication receipts.
+runs/*/batches/*/baseline.json
+runs/*/batches/*/issues.json
+runs/*/batches/*/evidence/*.json
+!runs/*/batches/*/evidence/*-commit.json
+!runs/*/batches/*/evidence/*-attempts.json
+!runs/*/batches/*/evidence/*-attempt.json
 runs/**/evidence/tirion-sessions/

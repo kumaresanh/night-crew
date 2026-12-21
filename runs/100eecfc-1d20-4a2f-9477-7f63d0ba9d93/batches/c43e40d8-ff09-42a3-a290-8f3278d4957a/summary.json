@@ -1,0 +1,16 @@
+{
+  "completed": [
+    {
+      "id": "local-2ead47d79c2b79e9",
+      "branch": "",
+      "status": "needs-human",
+      "reason": "behaviour identity not proven: SyntaxError"
+    },
+    {
+      "id": "local-13f044e7a6a931a6",
+      "branch": "night-crew/local-13f044e7a6a931a6",
+      "status": "accepted",
+      "reason": "16725/16725 tests passed; rule cleared; 17 changed lines; executable lines covered"
+    }
+  ]
+}
