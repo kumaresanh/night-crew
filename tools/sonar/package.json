@@ -1,0 +1,10 @@
+{
+  "name": "night-crew-scanner",
+  "private": true,
+  "dependencies": {
+    "@typescript-eslint/parser": "^8.44.0",
+    "eslint": "^9.39.1",
+    "eslint-plugin-sonarjs": "^3.0.5",
+    "typescript": "~5.9.3"
+  }
+}
