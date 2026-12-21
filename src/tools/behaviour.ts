@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { bind } from './capabilities.js';
 import { childEnv } from './coverage.js';
+import { structural } from './structural.js';
 import { functions } from './functions.js';
 import type { Probe, Replay } from './replay.js';
 import type { TestSummary } from './tests.js';
@@ -59,6 +60,8 @@ function syntax(file: string, text: string, omitBodies: boolean) {
 }
 
 export function behaviour(file: string, before: string, after: string, baseline: TestSummary, rule: string, timeout = 3000) {
+  const result = structural(file, before, after);
+  if (result.proof || result.difference) return { compared: 0, unknown: [], exempt: false, reason: result.difference, ...result };
   const left = functions(file, before), right = functions(file, after);
   const unknown: string[] = [], probes: Probe[] = [];
   const checkers = new Map<ts.SourceFile, ts.TypeChecker>();
@@ -94,5 +97,5 @@ export function behaviour(file: string, before: string, after: string, baseline:
   const exempt = rule === 'S3723' && syntax(file, before, false) === syntax(file, after, false);
   const reason = report.difference ?? (unknown.length && !exempt ?
     `behaviour identity not proven: ${unknown.join(', ')}${baseline.captureError ? `; ${baseline.captureError}` : ''}` : undefined);
-  return { ...report, exempt, reason };
+  return { ...report, exempt, reason, proof: undefined };
 }

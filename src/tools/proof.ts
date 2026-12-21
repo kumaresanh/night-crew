@@ -22,18 +22,31 @@ export type Review = {
   root: string; base: string; file: string; budget: number; allowed?: string[];
   before: TestSummary; tests: () => TestSummary; commands: () => Check[];
   scope: () => string | undefined;
-  scan: () => { before: Finding[]; after: Finding[]; original: Pick<Finding, 'rule' | 'line'> };
+  scan: () => { before: Finding[]; after: Finding[]; original: Finding };
 };
 
 export function scanProblem({ before, after, original }: ReturnType<Review['scan']>, lines: ReturnType<typeof patchLines>) {
-  const index = before.findIndex(f => f.rule === original.rule && f.line === original.line);
+  const normalize = (message: string) => message.trim().replace(/\s+/g, ' ');
+  const same = (a: Finding, b: Finding) => a.rule === b.rule && normalize(a.message) === normalize(b.message);
+  let index = before.findIndex(f => same(f, original) && f.line === original.line);
+  if (index < 0) {
+    const nearby = before.filter(f => same(f, original) && Math.abs(f.line - original.line) <= 2);
+    if (nearby.length === 1) index = before.indexOf(nearby[0]);
+  }
   if (index < 0) return 'Original issue not reproduced locally';
   const remaining = before.filter((_, i) => i !== index);
   for (const finding of after) {
     const old = finding.line - lines.added.filter(n => n < finding.line).length;
     const mapped = lines.removed.reduce((line, n) => n <= line ? line + 1 : line, old);
-    const prior = remaining.findIndex(f => f.rule === finding.rule && f.message === finding.message &&
-      f.line === mapped && !lines.added.includes(finding.line));
+    const changed = lines.added.includes(finding.line);
+    const anchor = (line: number, deleted: number[]) => line - deleted.filter(n => n < line).length;
+    const start = (rows: number[]) => rows.find(n => anchor(n, rows) === old) ?? 0;
+    const offset = changed ? start(lines.added) - start(lines.removed) : 0;
+    if (changed && same(original, finding) && lines.removed.includes(before[index].line) &&
+        anchor(before[index].line, lines.removed) === old) return `Issue remains or recurs: ${finding.rule} line ${finding.line}`;
+    const prior = remaining.findIndex(f => same(f, finding) && (changed ?
+      lines.removed.includes(f.line) && anchor(f.line, lines.removed) === old && Math.abs(f.line + offset - finding.line) <= 3 :
+      f.line === mapped));
     if (prior < 0) return `${finding.rule === original.rule ? 'Issue remains or recurs' : 'New issue'}: ${finding.rule} line ${finding.line}`;
     remaining.splice(prior, 1);
   }
@@ -110,7 +123,7 @@ export function reviewPatch(review: Review): Outcome {
     check('Coverage', proven ? undefined : `not proven by tests: ${JSON.stringify(uncovered)}`, uncovered, true);
     const identity = behaviour(file, original, patched, before, scan.original.rule);
     check('Behaviour identity', identity.reason, identity, !identity.difference,
-      identity.exempt ? 'syntax-only trailing comma' : `${identity.compared} inputs compared`);
+      identity.proof ?? (identity.exempt ? 'syntax-only trailing comma' : `${identity.compared} inputs compared`));
     check('Integrity', scope() ?? (diff() === result.diff ? undefined : 'Patch changed during verification'));
     if (!result.reason) {
       result.status = 'accepted';

@@ -6,7 +6,9 @@ import { LocalSonarJsSource } from '../src/real/local.js';
 import { describeAttempt } from '../src/real/report.js';
 import { accounting, classify, prompt } from '../src/real/tirion.js';
 import { plan, type Target } from '../src/real/target.js';
-import { scanProblem } from '../src/tools/proof.js';
+import { git } from '../src/tools/git.js';
+import { behaviour } from '../src/tools/behaviour.js';
+import { reviewPatch, scanProblem } from '../src/tools/proof.js';
 import { hiding, patchLines, protectedPath } from '../src/tools/safety.js';
 import { testDir } from './sample.js';
 
@@ -45,6 +47,32 @@ test('Local SonarJS scans real syntax and Planner excludes unsafe, duplicate and
   const lines = { added: [2], removed: [2, 3] };
   assert.equal(scanProblem({ before, after, original: issue }, lines), undefined);
   assert.match(scanProblem({ before, after: before, original: issue }, lines)!, /remains/);
+});
+
+test('S1128: removing one unused binding preserves its same-line neighbour and module effects', t => {
+  const root = testDir(t), file = 'OptionsBuilder.js';
+  const source = `import { COMMON_HTML, CURRENCY } from '@nodable/entities';\n`;
+  const patch = source.replace('COMMON_HTML, ', '');
+  git(root, 'init', '-b', 'main');
+  writeFileSync(join(root, file), source);
+  git(root, 'add', '.');
+  git(root, 'commit', '-m', 'Imports');
+  const scanner = new LocalSonarJsSource(root);
+  const before = scanner.scan(file);
+  const original = before.find(f => f.message.includes('COMMON_HTML'))!;
+  writeFileSync(join(root, file), patch);
+  const after = scanner.scan(file);
+  assert.ok(after.some(f => f.message.includes('CURRENCY')));
+  const suite = { elapsedMs: 10, passed: 1, names: ['fixture'], failed: [], ok: true, coverage: { [file]: [1] } };
+  const result = reviewPatch({ root, file, base: 'HEAD', budget: 2, before: suite, tests: () => suite,
+    scope: () => undefined, commands: () => [], scan: () => ({ before: [...before].reverse(), original, after }) });
+  assert.equal(result.status, 'accepted', result.reason);
+  for (const extra of [original, after[0], { ...original, message: 'another unused import' }]) {
+    assert.ok(scanProblem({ before, original, after: [...after, extra] }, { added: [1], removed: [1] }));
+  }
+  const use = 'export const data = { COMMON_HTML };';
+  assert.match(behaviour(file, source + use, patch + use, suite, 'S1128').difference!, /referenced/);
+  assert.match(behaviour(file, `import 'effects';`, '', suite, 'S1128').reason!, /not proven/);
 });
 
 test('Tirion prompt and exit classification do not trust claims of success', () => {
