@@ -62,7 +62,8 @@ export function reviewPatch(review: Review): Outcome {
     if (!check('Diff budget', size && size <= review.budget ? undefined : `Changed ${size} lines; expected 1–${review.budget}`, lines)) return result;
     if (!check('Hiding', hiding(readFileSync(join(root, file), 'utf8'), file, lines.added))) return result;
     const after = result.after = review.tests();
-    const same = JSON.stringify([...before.names].sort()) === JSON.stringify([...after.names].sort());
+    const identities = (t: TestSummary) => JSON.stringify([[...t.names].sort(), [...(t.pending ?? [])].sort()]);
+    const same = identities(before) === identities(after);
     check('Tests', after.ok && after.passed >= before.passed ? undefined :
       `Post-fix tests failed or incomplete: ${after.failed.join(', ') || 'missing clean result'}`);
     check('Test identities', same ? undefined : 'Test identities changed');

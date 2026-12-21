@@ -6,9 +6,9 @@ import type { Issue } from './cloud.js';
 import type { Coverage } from '../tools/coverage.js';
 
 export type Target = {
-  path: string; revision: string; install: string[]; test: string[]; reporter: 'mocha-json' | 'node-tap';
+  path: string; revision: string; install: string[]; test: string[]; reporter: 'jasmine' | 'node-tap';
   checks: Record<string, string[]>; allowedRules: string[]; allowedFiles?: string[];
-  project?: string; diffBudget: number;
+  project?: string; diffBudget: number; sourceDirs?: string[];
 };
 export function setting(name: string) {
   return process.env[name] ?? (existsSync('.env') ? parseEnv(readFileSync('.env', 'utf8'))[name] : undefined);
@@ -21,8 +21,8 @@ function command(value: unknown): value is string[] {
 export function loadTarget(name: string): Target {
   if (!/^[\w-]+$/.test(name)) throw new Error('Expected a target name');
   const target: Target = JSON.parse(readFileSync(resolve('targets', `${name}.json`), 'utf8'));
-  if (!target.path || !/^[a-zA-Z0-9][\w.-]*$/.test(target.revision) || !command(target.install) ||
-      !command(target.test) || !['mocha-json', 'node-tap'].includes(target.reporter) || !target.checks ||
+  if (!target.path || !/^[a-f0-9]{40}$/.test(target.revision) || !command(target.install) ||
+      !command(target.test) || !['jasmine', 'node-tap'].includes(target.reporter) || !target.checks ||
       !Object.values(target.checks).every(command) || !command(target.allowedRules) ||
       (target.allowedFiles && !command(target.allowedFiles)) || !Number.isSafeInteger(target.diffBudget) || target.diffBudget < 1) {
     throw new Error('Invalid target configuration');
@@ -31,7 +31,7 @@ export function loadTarget(name: string): Target {
 }
 
 // Explicit, conservative subset: redundant wrappers, duplicate syntax and dead declarations.
-const safety = ['S1110', 'S1125', 'S1488', 'S3626', 'S1126', 'S1940', 'S4165', 'S1854', 'S1481'];
+const safety = ['S1110', 'S1125', 'S1488', 'S3626', 'S1126', 'S1940', 'S4165', 'S1128', 'S1066', 'S1854', 'S1481', 'S3723'];
 const severity = ['MAJOR', 'MINOR', 'INFO'];
 
 function skip(issue: Issue, target: Target, coverage: Coverage) {
@@ -39,6 +39,7 @@ function skip(issue: Issue, target: Target, coverage: Coverage) {
   if (!/^[\w-]{1,90}$/.test(issue.id)) return 'Unsafe issue key';
   if (!safety.includes(issue.rule) || !target.allowedRules.includes(issue.rule)) return 'Not an allowed low-risk smell';
   if (!severity.includes(issue.severity)) return 'Severity requires human review';
+  if (target.sourceDirs && !target.sourceDirs.some(dir => issue.file.startsWith(`${dir}/`))) return 'Outside source directories';
   if (protectedPath(issue.file, target.allowedFiles)) return 'Protected or out-of-scope file';
   if (!coverage[issue.file]?.includes(issue.line)) return 'Issue line not exercised by tests';
 }

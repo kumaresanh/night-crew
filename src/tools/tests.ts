@@ -4,6 +4,7 @@ export type TestSummary = {
   passed: number;
   names: string[];
   failed: string[];
+  pending?: string[];
   ok: boolean;
   coverage?: Coverage;
   raw?: { stdout: string; stderr: string; status: number | null };

@@ -1,4 +1,5 @@
 import { join } from 'node:path';
+import { simulatedPage } from '../real/report.js';
 import { save } from '../tools/logger.js';
 import type { Packet, Run } from '../types.js';
 
@@ -9,7 +10,7 @@ export function report(dir: string, run: Run, packet: Packet) {
     `- Issues attempted: ${packet.completed.length}`,
     `- Baseline: \`${packet.base}\``, '',
   ];
-  for (const [status, title] of [['accepted', 'Locally verified'], ['rejected', 'Rejected'], ['failed', 'Failures']] as const) {
+  for (const [status, title] of [['accepted', 'Locally verified'], ['rejected', 'Rejected'], ['needs-human', 'Needs human'], ['failed', 'Failures']] as const) {
     lines.push(`## ${title}`);
     const items = packet.completed.filter(item => item.status === status);
     for (const item of items) {
@@ -24,4 +25,5 @@ export function report(dir: string, run: Run, packet: Packet) {
     'Simulated issues and Fixer; real local checks. No production approval.', '',
     '- SonarQube: Not run — simulation.', '- Merge status: Nothing merged.', '');
   save(join(dir, 'morning-report.md'), lines.join('\n'));
+  simulatedPage(dir, packet, lines.join('\n'));
 }

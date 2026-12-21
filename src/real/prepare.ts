@@ -1,0 +1,77 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { git } from '../tools/git.js';
+import { log, save } from '../tools/logger.js';
+import type { TestSummary } from '../tools/tests.js';
+import type { Run } from '../types.js';
+import { SonarQubeCloudSource, type IssueSource } from './cloud.js';
+import { command, targetTests } from './commands.js';
+import { LocalSonarJsSource } from './local.js';
+import { plan, setting } from './target.js';
+import { classify } from './tirion.js';
+import { checkout } from './worktree.js';
+
+export type Plan = { decisions: ReturnType<typeof plan>; source: string; stop?: string };
+export const load = <T>(dir: string, name: string): T => JSON.parse(readFileSync(join(dir, name), 'utf8'));
+export const record = (dir: string, name: string, data: unknown) => save(join(dir, name), JSON.stringify(data, null, 2) + '\n');
+export const deadline = (run: Run) => Date.parse(run.started) + run.limits.nightTimeout;
+export function remaining(run: Run) {
+  const ms = deadline(run) - Date.now();
+  if (ms <= 0) throw new Error('Night time limit reached');
+  return Math.min(ms, run.limits.testTimeout);
+}
+
+function smokeStop(id?: string) {
+  if (!id) return 'No supervised smoke receipt';
+  const dir = resolve('runs', id);
+  const smoke = load<{ fixer: string; outcome?: { status: string }; attempts: { resultFile: string }[] }>(dir, 'smoke.json');
+  const result = load<{ exit_code: number; error?: string }>(dir, join('evidence', smoke.attempts[0].resultFile));
+  const reason = classify(result.exit_code, result.error ?? '');
+  if (reason === 'model limit reached') return `${reason} during smoke ${id}`;
+  if (smoke.fixer !== 'tirion' || smoke.outcome?.status !== 'accepted' || result.exit_code !== 0) return `Smoke failed: ${id}`;
+}
+
+export function install(dir: string, root: string, run: Run, key: string) {
+  const result = command(root, 'install', run.target!.install, remaining(run));
+  record(dir, `evidence/${key}-install.json`, result);
+  if (!result.ok) throw new Error(result.detail);
+  if (git(root, 'status', '--porcelain')) throw new Error('Install changed repository state');
+}
+
+export async function prepareTarget(dir: string, run: Run) {
+  const target = run.target!;
+  if (existsSync(join(dir, 'plan.json'))) return target.revision;
+  const source = target.project ? 'SonarQube Cloud' : 'Local SonarJS (no Cloud project configured)';
+  const result: Plan = { source, decisions: [] };
+  log(dir, 'source', { source });
+  console.log(source);
+  try {
+    if (git(target.path, 'rev-parse', 'HEAD') !== target.revision) throw new Error('Target HEAD differs from pinned revision');
+    const root = checkout(target, run.id, 'baseline');
+    install(dir, root, run, 'baseline');
+    const scanner: IssueSource = target.project ? new SonarQubeCloudSource(target.project, dir, setting('SONAR_TOKEN')) :
+      new LocalSonarJsSource(root, target.sourceDirs);
+    const issues = await scanner.issues();
+    record(dir, 'issues.json', issues);
+    const start = Date.now();
+    const before = targetTests(root, target, remaining(run));
+    record(dir, 'baseline.json', { ...before, elapsedMs: Date.now() - start });
+    if (git(root, 'status', '--porcelain')) throw new Error('Tests changed baseline');
+    result.decisions = plan(issues, target, before.coverage ?? {}, run.limits.maxIssues);
+    const checks = Object.entries(target.checks).map(([name, argv]) => command(root, name, argv, remaining(run)));
+    record(dir, 'baseline-checks.json', checks);
+    result.stop = smokeStop(run.smoke);
+    if (!before.ok) result.stop = 'NEEDS-HUMAN: failing or incomplete baseline';
+    log(dir, 'plan', { source, issues: issues.length, chosen: result.decisions.filter(d => d.chosen).length,
+      baseline: before.passed, stop: result.stop, failedChecks: checks.filter(c => !c.ok).map(c => c.name) });
+  } catch (error) {
+    result.stop = `NEEDS-HUMAN: setup failed: ${String(error)}`;
+    log(dir, 'setup-error', { reason: result.stop });
+  }
+  record(dir, 'plan.json', result);
+  return target.revision;
+}
+
+export function baselineEvidence(dir: string) {
+  return load<TestSummary>(dir, 'baseline.json');
+}

@@ -13,11 +13,12 @@ export async function loadMemory(dir: string) {
 }
 
 // Memory is a readable index, never the checkpoint or the source of a verdict.
-export async function remember(dir: string, summary: Summary) {
+export async function remember(dir: string, summary: Summary, simulation = true) {
   const store = await loadMemory(dir);
-  const content = `Simulation ${summary.id}: ${summary.status} — ${summary.reason}`;
+  const mode = simulation ? 'Simulation' : 'Target';
+  const content = `${mode} ${summary.id}: ${summary.status} — ${summary.reason}`;
   if (!(await store.list()).some(record => record.content === content)) {
-    await store.put({ content, scope: 'global', tags: ['simulation', summary.id], importance: 0.5 });
+    await store.put({ content, scope: 'global', tags: [mode.toLowerCase(), summary.id], importance: 0.5 });
     save(join(dir, 'memory.json'), JSON.stringify(await store.exportSnapshot(), null, 2));
   }
 }

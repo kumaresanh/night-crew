@@ -6,6 +6,8 @@ import {
 } from '@future-agi/omega-core';
 import { functionModel } from '@future-agi/omega-core/testing';
 import { agent, tool } from '@future-agi/omega-sdk';
+import { prepareTarget, record } from '../real/prepare.js';
+import { performTarget } from '../real/operations.js';
 import { prepareRepo } from '../tools/git.js';
 import { log, logStep } from '../tools/logger.js';
 import type { Packet, Phase, Run } from '../types.js';
@@ -23,9 +25,9 @@ const roles = {
 function crew(dir: string, run: Run, afterEffect: () => Promise<void>) {
   const providers = new ProviderRegistry();
   const tools = new ToolRegistry();
-  tools.register(tool({ name: 'setup', description: 'Initialize the sample repo', inputSchema: {},
+  tools.register(tool({ name: 'setup', description: 'Initialize the pinned baseline', inputSchema: {},
     execute: async () => {
-      const base = await prepareRepo(dir, run.limits.maxRetries);
+      const base = run.target ? await prepareTarget(dir, run) : await prepareRepo(dir, run.limits.maxRetries);
       await afterEffect();
       return { base, phase: 'plan', completed: [] };
     } }));
@@ -35,13 +37,13 @@ function crew(dir: string, run: Run, afterEffect: () => Promise<void>) {
         if (typeof packet !== 'string') throw new Error('Missing agent input');
         const work: Packet = JSON.parse(packet);
         if (owner[work.phase] !== name) throw new Error(`Wrong agent for ${work.phase}`);
-        const result = await perform(dir, run, work);
+        const result = await (run.target ? performTarget : perform)(dir, run, work);
         await afterEffect();
         return { packet: JSON.stringify(result) };
       } });
     tools.register(action);
     // Like scriptedModel, but selected by the incoming message rather than a volatile turn counter.
-    const model = functionModel({ id: `sim-${name}`, respond(request) {
+    const model = functionModel({ id: `${run.target ? 'target' : 'sim'}-${name}`, respond(request) {
       const message = request.messages.at(-1)!;
       const text = String(message.content);
       if (message.role === 'user') {
@@ -60,7 +62,7 @@ function crew(dir: string, run: Run, afterEffect: () => Promise<void>) {
       } };
     } });
     providers.register(model);
-    return agent({ id: name, name, instructions: `Perform the simulated ${name} role only.`,
+    return agent({ id: name, name, instructions: `Perform the ${name} role only.`,
       model: model.id, handoffs, tools: [action] }).spec;
   });
   return { agents, runtime: new OmegaRuntime({ providers, tools }) };
@@ -88,12 +90,13 @@ function graph(run: Run, agents: ReturnType<typeof crew>['agents']) {
   }
   steps.push(agentStep('report', spec('Reporter')), outputStep('final', { inputFrom: 'nodes.report.content' }));
   edges.push(workflowEdge('report', 'final'));
-  return defineWorkflow({ id: 'night-crew', name: 'Night Crew simulation', steps, edges }).workflow;
+  return defineWorkflow({ id: 'night-crew', name: run.target ? 'Night Crew target' : 'Night Crew simulation', steps, edges }).workflow;
 }
 
 export async function night(dir: string, start?: Run, pauseAfter?: string) {
   if (start) {
     mkdirSync(join(dir, 'evidence'));
+    if (start.target) record(dir, 'target.json', start.target);
     persist(dir, start);
   }
   const { run, checkpoint } = restore(dir);

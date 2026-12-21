@@ -7,7 +7,7 @@ export const defaults = {
 };
 export type Limits = typeof defaults;
 
-export function loadLimits(): Limits {
+export function loadLimits(real = false): Limits {
   const env = existsSync('.env') ? parseEnv(readFileSync('.env', 'utf8')) : {};
   function limit(name: string, fallback: number, min = 1, max = 2147483647) {
     const raw = env[name];
@@ -19,11 +19,11 @@ export function loadLimits(): Limits {
     return n;
   }
   return {
-    maxIssues: limit('MAX_ISSUES', defaults.maxIssues, 1, 3),
-    maxFixes: limit('MAX_FIXES', defaults.maxFixes, 1, 3),
+    maxIssues: limit('MAX_ISSUES', real ? 4 : defaults.maxIssues, 1, real ? 4 : 3),
+    maxFixes: limit('MAX_FIXES', real ? 4 : defaults.maxFixes, 1, real ? 4 : 3),
     maxRetries: limit('MAX_RETRIES', defaults.maxRetries, 0, 9),
     fixerTimeout: limit('FIXER_TIMEOUT_MS', defaults.fixerTimeout),
-    testTimeout: limit('TEST_TIMEOUT_MS', defaults.testTimeout),
-    nightTimeout: limit('NIGHT_TIMEOUT_MS', defaults.nightTimeout),
+    testTimeout: limit('TEST_TIMEOUT_MS', real ? 90000 : defaults.testTimeout),
+    nightTimeout: limit('NIGHT_TIMEOUT_MS', real ? 3600000 : defaults.nightTimeout),
   };
 }

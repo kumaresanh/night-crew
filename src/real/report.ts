@@ -1,0 +1,68 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { save } from '../tools/logger.js';
+import type { Check, Outcome } from '../tools/proof.js';
+import type { TestSummary } from '../tools/tests.js';
+import type { Packet, Run } from '../types.js';
+import type { Evidence } from './operations.js';
+import { baselineEvidence, load, type Plan } from './prepare.js';
+
+function escape(text: string) {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+const count = (t?: TestSummary) => t ? `${t.passed} passed / ${t.failed.length} failed / ${t.pending?.length ?? 0} pending` : 'not run';
+
+function card(item: Evidence, before?: TestSummary) {
+  const checks = item.checks?.map(check => `${check.ok ? 'PASS' : 'FAIL'} ${check.name}: ${check.detail}`) ?? [];
+  const attempts = item.attempts?.map(a => `Tirion: ${a.reason}; ${a.requests ?? '?'} requests; ${a.durationMs ?? a.elapsedMs} ms${a.durationMs === undefined ? ' wall' : ''}; ${a.costUSD === undefined ? 'cost unavailable' : `$${a.costUSD}`}`);
+  const { issue, after } = item;
+  const changed = item.checks?.find(c => c.name === 'Diff budget')?.raw;
+  return [issue.message, item.reason, `Tests: ${count(before)} → ${count(after)}`,
+    `Changed lines: ${changed ? JSON.stringify(changed) : 'not checked'} (removed: baseline; added: post-fix)`,
+    ...checks, ...(attempts ?? ['Tirion: not run']), `Branch: ${item.branch ?? 'none'} ${item.commit ?? ''}`,
+    `Gate: ${item.gate?.status ?? 'gate not checked'} · no merge approval`, '', item.diff || 'No diff recorded'].join('\n');
+}
+
+function page(title: string, summary: string, cards: { title: string; text: string }[]) {
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>${escape(title)}</title><style>body{background:#f4f6fa;color:#142737;font:16px/1.5 system-ui;max-width:68rem;margin:auto;padding:3vw}
+header,article{padding:1.3rem 2rem;border-radius:12px;margin:1rem 0;background:white}header{background:#143649;color:white}
+h1,h2{margin:0;font-size:1.2rem;overflow-wrap:anywhere}h1{font-size:1.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}
+header pre{font:inherit}article{border-left:5px solid #387b83}</style><header><h1>${escape(title)}</h1><pre>${escape(summary)}</pre></header>
+${cards.map(c => `<article><h2>${escape(c.title)}</h2><pre>${escape(c.text)}</pre></article>`).join('\n')}</html>\n`;
+}
+
+export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
+  const items = p.completed.map(s => load<Evidence>(dir, `evidence/${s.id}.json`));
+  const before = existsSync(join(dir, 'baseline.json')) ? baselineEvidence(dir) : undefined;
+  const checks = existsSync(join(dir, 'baseline-checks.json')) ? load<Check[]>(dir, 'baseline-checks.json') : [];
+  const stopped = p.stop ?? items.find(i => i.reason === 'model limit reached')?.reason;
+  const total = (status: string) => items.filter(i => i.status === status).length;
+  const title = `Night Crew · real target · ${plan.source}`;
+  const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')}`,
+    `Model limit: ${stopped?.includes('model limit') ? 'reached' : 'not reported'} · ${stopped ?? 'Queue complete'}`,
+    `${plan.decisions.length} findings · ${plan.decisions.filter(d => d.chosen).length} selected · ${count(before)}`,
+    ...checks.map(c => `Baseline ${c.name}: ${c.ok ? 'PASS' : c.detail}`),
+    'Real Tirion only; no simulated fixes. No push, PR or merge. Local branches are not merge approvals.',
+    `${run.id} · ${p.base} · ${run.started} → ${new Date().toISOString()}`].join('\n');
+  const cards = plan.decisions.filter(d => d.chosen).map(({ issue }) => {
+    const item = items.find(i => i.issue.id === issue.id);
+    const label = `${issue.id} · ${issue.rule} · ${issue.file}:${issue.line} · ${item?.status ?? 'not attempted'}`;
+    const text = card(item ?? { issue, reason: stopped ?? 'Not reached', status: 'needs-human' }, before);
+    return { title: label, text };
+  });
+  const fence = (text: string) => `\n\`\`\`text\n${text.replaceAll('```', '` ` `')}\n\`\`\`\n`;
+  save(join(dir, 'morning-report.md'), [`# ${title}`, fence(summary), '[All selection decisions](plan.json)',
+    ...cards.map(c => `## ${escape(c.title)}\n${fence(c.text)}`), ''].join('\n\n'));
+  save(join(dir, 'morning-report.html'), page(title, summary, cards));
+  console.log(summary);
+}
+
+export function simulatedPage(dir: string, p: Packet, summary: string) {
+  const cards = p.completed.map(s => {
+    const item = load<Outcome & { before?: TestSummary; title: string }>(dir, `evidence/${s.id}.json`);
+    return { title: `${s.id} · ${item.title} · ${s.status}`, text: [s.reason, s.branch,
+      `Tests: ${count(item.before)} → ${count(item.after)}`, ...item.checks?.map(c => `${c.name}: ${c.detail}`) ?? [], item.diff].join('\n') };
+  });
+  save(join(dir, 'morning-report.html'), page('Night Crew · simulation', summary, cards));
+}

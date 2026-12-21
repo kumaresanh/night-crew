@@ -1,4 +1,4 @@
-import { appendFileSync, renameSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AgentWorkflowStreamEvent } from '@future-agi/omega-core';
 
@@ -8,7 +8,7 @@ export function save(path: string, data: string) {
 }
 
 export function log(dir: string, kind: string, details: object) {
-  const entry = { timestamp: new Date().toISOString(), simulation: true, kind, ...details };
+  const entry = { timestamp: new Date().toISOString(), simulation: !existsSync(join(dir, 'target.json')), kind, ...details };
   appendFileSync(join(dir, 'events.jsonl'), JSON.stringify(entry) + '\n', { flush: true });
 }
 

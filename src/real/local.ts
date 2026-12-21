@@ -29,7 +29,7 @@ export class LocalSonarJsSource implements IssueSource {
   private readonly plugin: Plugin = tools('eslint-plugin-sonarjs');
   private readonly linter: Linter;
   private readonly parser: unknown = tools('@typescript-eslint/parser');
-  constructor(private root: string) {
+  constructor(private root: string, private sourceDirs: string[] = []) {
     this.linter = new (tools('eslint').Linter)({ cwd: root, configType: 'flat' });
   }
 
@@ -38,13 +38,14 @@ export class LocalSonarJsSource implements IssueSource {
     const config = { files: ['**/*.{js,ts,cjs,mjs,cts,mts,jsx,tsx}'], plugins: { sonarjs: this.plugin },
       languageOptions: { parser: this.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
       rules: { ...this.plugin.configs.recommended.rules, 'sonarjs/no-redundant-parentheses': 'warn',
-        'sonarjs/prefer-immediate-return': 'warn' } };
+        'sonarjs/prefer-immediate-return': 'warn', 'sonarjs/no-collapsible-if': 'warn',
+        'sonarjs/enforce-trailing-comma': ['warn', 'always-multiline'] } };
     const messages = this.linter.verify(text, [config], { filename: file, allowInlineConfig: false });
     return diagnostics(this.plugin, file, messages);
   }
 
   async issues() {
-    const files = git(this.root, 'ls-files', '-z').split('\0').filter(file => /\.[cm]?[jt]sx?$/.test(file));
+    const files = git(this.root, 'ls-files', '-z', '--', ...this.sourceDirs).split('\0').filter(file => /\.[cm]?[jt]sx?$/.test(file));
     return files.flatMap(file => this.scan(file));
   }
 }
