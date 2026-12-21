@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+import { deserialize, serialize } from 'node:v8';
+import { baseline } from '../src/agents/verifier.js';
+import { targetTests } from '../src/real/commands.js';
+import type { Target } from '../src/real/target.js';
+import { behaviour } from '../src/tools/behaviour.js';
+import { observedBaseline, type TestSummary } from '../src/tools/tests.js';
+import { sample, testDir } from './sample.js';
+
+function evidence(file: string, calls: Record<string, unknown[][]>): TestSummary {
+  const observations = Object.fromEntries(Object.entries(calls).map(([key, rows]) =>
+    [JSON.stringify([file, key]), rows.map(args => serialize(args).toString('base64'))]));
+  return { passed: 1, names: ['example'], failed: [], ok: true, observations };
+}
+
+test('fixture baseline records actual inputs and adjacent fractions reveal a test-passing regression', async t => {
+  const { dir, base } = await sample(t);
+  const before = await baseline(dir, base, 10000);
+  const file = 'admission.ts';
+  const calls = before.observations![JSON.stringify([file, 'admitted'])];
+  assert.deepEqual(calls.map(v => deserialize(Buffer.from(v, 'base64'))), [[18], [17], [19], [30], [50], [80], [100]]);
+  const source = 'export function admitted(age: number) { return (age >= 18); }';
+  const result = behaviour(file, source, source.replace('(age >= 18)', 'Math.round(age) >= 18'), before, 'return-parentheses');
+  assert.match(result.difference!, /behaviour changed for input .*17\.5.*before .*false.*after .*true/);
+});
+
+test('CommonJS arrow and ESM export are captured before mutation, with a bounded number of distinct samples', t => {
+  const root = testDir(t);
+  const target: Target = { path: root, revision: 'HEAD', install: [], checks: {}, allowedRules: [], diffBudget: 5,
+    reporter: 'node-tap', test: ['node', '--test', '--test-reporter=tap', 'check.mjs'] };
+  const cjs = 'exports.bump = a => ++a.count;';
+  const esm = 'export default function(x) { return x; }';
+  writeFileSync(join(root, 'a.cjs'), cjs);
+  writeFileSync(join(root, 'b.mjs'), esm);
+  writeFileSync(join(root, 'check.mjs'), `import test from 'node:test'; import b from './b.mjs'; import a from './a.cjs';
+    test('values', () => { for (let count=0; count<80; count++) b(a.bump({count})); });`);
+  const before = observedBaseline(['a.cjs', 'b.mjs'], capture => targetTests(root, target, 15000, capture));
+  const calls = before.observations?.[JSON.stringify(['a.cjs', 'exports.bump'])];
+  assert.equal(calls?.length, 24, before.captureError);
+  assert.deepEqual(deserialize(Buffer.from(calls![0], 'base64')), [{ count: 0 }]);
+  assert.match(behaviour('a.cjs', cjs, cjs.replace('++a.count', 'a.count + 1'), before, 'S1').difference!, /count/);
+  assert.match(behaviour('b.mjs', esm, esm.replace('return x;', 'return x === 13 ? 7 : x;'), before, 'S1').difference!, /13/);
+});
+
+test('signed zero, non-finite, nullish, empty containers, unicode and long strings are exercised', () => {
+  const source = 'function f(x) { return false; }';
+  for (const [value, condition] of [[2, 'Object.is(x, -0)'], [3, 'Number.isNaN(x)'], [4, 'x === -Infinity'],
+    [2, 'x === Infinity'], [4, 'x === null'], [3, 'x === undefined'], [[1], 'Array.isArray(x) && x.length === 0'],
+    [{ a: 2 }, 'x != null && Object.keys(x).length === 0'], ['a', 'typeof x === "string" && x.length > 9000'],
+    ['a', 'typeof x === "string" && x !== x.trim()'], ['a', 'typeof x === "string" && /[^a-z ]/.test(x)']] as const) {
+    const result = behaviour('f.js', source, source.replace('false', condition), evidence('f.js', { f: [[value]] }), 'S1');
+    assert.ok(result.difference, `${condition}: ${result.reason}`);
+  }
+});
+
+test('compare errors by type and message, normal returns, mutation on throw, and every changed function', () => {
+  const original = 'function f(a){ throw new Error("bad"); } function g(a){ return a; }';
+  const data = evidence('a.js', { f: [[{ x: 0 }]], g: [[1]] });
+  for (const next of ['throw new TypeError("bad")', 'throw new Error("other")', 'return "bad"', 'a.x++; throw new Error("bad")']) {
+    assert.match(behaviour('a.js', original, original.replace('throw new Error("bad")', next), data, 'S1').difference!, /before .*after/);
+  }
+  const result = behaviour('a.js', original, original.replace('throw ', ' throw ').replace('return a;', 'return a + 1;'), data, 'S1');
+  assert.match(result.difference!, /\(g\)/);
+});
+
+test('unobserved, stateful, dependent and timed-out functions fail closed; only syntax-only S3723 is exempt', () => {
+  const data = evidence('f.js', { f: [[1]] });
+  for (const original of ['class A { f(a){return a;} }', 'function f(a){return read(a);}', 'function absent(a){return a;}',
+    'function f(a){return this.a;}', 'async function f(a){return a;}']) {
+    assert.match(behaviour('f.js', original, original.replace('return ', 'return !'), data, 'S3723').reason!, /not proven/);
+  }
+  const source = 'function f(a){return a;}';
+  assert.match(behaviour('f.js', source, source.replace('return a;', 'while(true){}'), data, 'S1', 300).reason!, /not proven/);
+  assert.equal(behaviour('a.js', 'const a = [1];', 'const a = [1,];', data, 'S3723').reason, undefined);
+  assert.match(behaviour('a.js', 'const a = [1];', 'const a = [1,,];', data, 'S3723').reason!, /not proven/);
+});

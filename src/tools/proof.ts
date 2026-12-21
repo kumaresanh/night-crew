@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { behaviour } from './behaviour.js';
 import { capabilityDiff } from './capabilities.js';
 import { git } from './git.js';
 import { slowdown, TestIntegrityError } from './integrity.js';
@@ -107,6 +108,9 @@ export function reviewPatch(review: Review): Outcome {
     };
     const proven = !uncovered.before.length && !uncovered.after.length;
     check('Coverage', proven ? undefined : `not proven by tests: ${JSON.stringify(uncovered)}`, uncovered, true);
+    const identity = behaviour(file, original, patched, before, scan.original.rule);
+    check('Behaviour identity', identity.reason, identity, !identity.difference,
+      identity.exempt ? 'syntax-only trailing comma' : `${identity.compared} inputs compared`);
     check('Integrity', scope() ?? (diff() === result.diff ? undefined : 'Patch changed during verification'));
     if (!result.reason) {
       result.status = 'accepted';

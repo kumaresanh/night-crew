@@ -20,7 +20,7 @@ const writers = new Set(['Object.assign', 'Object.defineProperty', 'Object.defin
 type Finding = { kind: 'capability' | 'framework' | 'assertion'; key: string; label: string; line: number; touched: boolean };
 
 // Bind just this file. Never resolve packages, load the target's tsconfig or read a lib from disk.
-function bind(source: ts.SourceFile) {
+export function bind(source: ts.SourceFile) {
   const options: ts.CompilerOptions = { noLib: true, noResolve: true, allowJs: true, types: [], target: ts.ScriptTarget.Latest };
   return ts.createProgram([source.fileName], options, {
     getSourceFile: () => source, getDefaultLibFileName: () => '', getCurrentDirectory: () => '',
