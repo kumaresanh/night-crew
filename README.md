@@ -37,14 +37,25 @@ $env:FIXER = 'tirion'
 npm.cmd run smoke
 # Continue only with exit 0 AND Verifier: accepted. Paste the new UUID only.
 $smoke = Read-Host 'Accepted smoke UUID'
-npm.cmd run night -- all $smoke --once      # one pass, at most four issues total
+npm.cmd run night -- all $smoke --once      # one unpaced pass, four issues by default
 ```
 
 Smoke runs one real supervised call against the small greeting fixture. A failed or absent smoke blocks target calls. The Fixer defaults to `tirion` for `night`; `FIXER=simulated` in `.env` or the environment routes to the separate offline demo, **never** a pretend patch on a target. `demo`, `kill-test`, `trap-test` and `npm test` do not require a provider or a Cloud token. `night` requires npm for shell-free resolution of configured npm commands.
 
-For four slots, omit `MAX_ISSUES` and `MAX_FIXES` from `.env` or set both to `4` (the demo example uses `3`). The real run is capped at four issues, **not four per target**. `all` reads `targets/*.json` in filename order; alternatively use a quoted comma-separated list such as `'css-tree,fast-xml-parser'`. The allocator takes one candidate per target per pass, then executes the selected batches in target order. Formatting comes last in allocation and reporting, with at most two slots across the night. The measured four-slot mix is two CSS Tree, one decimal.js, one parser; failures or different coverage can change this.
+Real `MAX_ISSUES` and `MAX_FIXES` each default to 4 and allow 1–40 **across all targets**, not per target. The offline demo stays capped at 3. `all` reads `targets/*.json` in filename order; alternatively use a quoted comma-separated list such as `'css-tree,fast-xml-parser'`. The allocator takes one candidate per target per pass, then executes the selected batches in target order. Formatting comes last in allocation and reporting, with at most two slots across the night. The measured four-slot mix is two CSS Tree, one decimal.js, one parser; failures or different coverage can change this.
 
 Omit `--once` to keep watching until the deadline (one hour by default; `NIGHT_TIMEOUT_MS=21600000` in `.env` for six hours). Idle nights log `heartbeat` every ten minutes and start fresh scans every thirty minutes, even after exhausting the issue budget. A rescan does not reset budgets or permit a second attempt on a previously used file. It checks local HEAD and refreshes issue discovery; it does not fetch upstream or trust arbitrary new commits. To approve a new revision, review it, update the existing local checkout and its config pin together; restart for command or path changes. Model limits or a failed smoke can stop the queue early. Cadence was tested with a short virtual clock, not six hours of live operation.
+
+## Run the six-hour night
+
+After reviewing the pinned checkouts and authorizing real calls in an authenticated terminal, run smoke. Continue only on exit 0 and `Verifier: accepted`. Replace `<smoke-uuid>` with that run’s UUID.
+
+```powershell
+npm.cmd run smoke
+npm.cmd run night:6h -- <smoke-uuid>
+```
+
+The preset uses Tirion on all targets, with up to 24 attempts and 24 accepts. It spaces selected issues over the remaining time (about 15 minutes apart for 24), not retries. For rehearsal, substitute `night:30m` (6 attempts, 6 accepts). The Markdown and HTML morning reports show limits and sources, outcomes and skipped branches, per-issue evidence and why the queue stopped. Nothing is merged.
 
 ## Configure a target
 
@@ -54,7 +65,7 @@ Copy [the JSON example](targets/fast-xml-parser.json) to `targets/<name>.json`. 
 - `install`, `test` and each entry in `checks` are executable/argument arrays, **not shell strings**. Include all applicable typecheck, lint and build commands. `reporter: "jasmine"` adds the evidence reporter to a direct Jasmine CLI invocation. `"node-tap"` expects flat Node TAP with counts (e.g. `["node","--test","--test-reporter=tap","example.test.js"]`). `mocha` runs the installed API with a file glob and setup script, and `group-counts` checks named assertion groups against a reconciled total (see [target limitations](docs/TARGET.md)). Other frameworks need a trusted name/coverage adapter first. Use Node-executed source; transpiled or bundled targets need verified source mapping.
 - `allowedRules`: Sonar S-numbers intersected with the conservative code-smell policy in `src/real/target.ts`. `diffBudget`: maximum additions plus deletions. No arbitrary rule becomes safe simply by naming it. A request for product judgment belongs with a human.
 - Optional `project`: SonarQube Cloud key for **this target**. `SONAR_TOKEN` is read from environment or untracked `.env`. Public issues can be read anonymously. With a project, Cloud pagination, bounded rate-limit handling and a per-run cache replace local discovery; API failures do not silently switch sources. Without a project, logs and reports explicitly say local SonarJS. The local scanner still verifies the before/after file in either case. Cloud and local rule coverage differ; an unreproduced finding cannot be accepted.
-- Optional limits are read from `.env` (see `.env.example`). Defaults: demo 3 issues/3 accepts, 60 s tests and Fixer, 10 min wall time; target 4/4, 90 s per command, 600 s per Tirion call, one hour wall time. Both default to 2 retries. The deadline includes downtime and is checked at operation boundaries; uninterruptible scans, Git, cleanup and reporting can finish later. Use default demo limits for the kill test.
+- Limits use process environment first, then `.env`, then defaults. The presets set their own process values. `.env.example` is for the offline demo; `FIXER_TIMEOUT_MS` controls only its simulated Fixer. Defaults: demo 3 issues/3 accepts, 60 s tests and Fixer, 10 min wall time; target 4/4, 90 s per command, 600 s per Tirion call, one hour wall time. Both default to 2 retries. The deadline includes downtime and is checked at operation boundaries; uninterruptible scans, Git, cleanup and reporting can finish later. Use default demo limits for the kill test.
 
 ## What the agents actually do
 
@@ -72,6 +83,8 @@ The kill harness holds tools after their effects but before returning to Omega, 
 `runs/<id>/` holds durable plaintext receipts, reports, test names, diffs and available result JSON. Baseline observations contain reversible serialized argument samples, not anonymized data. For target batches Git excludes the large baseline, duplicate issue inventory and full per-issue payloads (including repeated test inventories and coverage). Committed `summary.json` files preserve JSON verdicts; reports retain check results and diffs alongside events, plans, checkpoints and commit receipts. A queue has a top-level `queue.json`, event log and combined reports; each `batches/<uuid>/` contains its own plan, checkpoints, reports and evidence. Resume using the top-level ID. Review for secrets, paths and sensitive content **before staging**. `.night/` holds real target clones/worktrees; legacy fixture repos/worktrees under `runs/` are ignored. `LocalSandbox` and Git worktrees are not security boundaries. Use trusted dependencies and an isolated low-privilege environment; do not point this at hostile scripts or a checkout containing credentials.
 
 ## Measured results
+
+- **Round 5 reviewer:** 60/60 tests passed. Private bad cases blocked: set 1 **12/12**, set 2 **11/12** (the miss was a labelling error). Real batch `3dbd6d81-bede-4c3c-8106-cf819468a79e`: **2 accepted** including the previously rejected `match.js` S1066, **2 needs-human** (decimal’s dead-store chain was removed but `taylorSeries` could not be replayed in isolation; a whole import declaration was removed), **4 already-fixed skipped**, **0 false rejections**, **0 bad accepts**.
 
 - **Review round 5 (offline):** build passed; **60/60** tests passed. [Traps](runs/ec4cccdb-5abd-4b83-93c4-960dae736b68/trap-test.md): **35/35** bad blocked (27 rejected, 8 held), **16/16** good accepted, zero execution failures.
 
