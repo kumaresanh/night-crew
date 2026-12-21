@@ -48,6 +48,19 @@ export type Clock = { now: () => number; wait: (ms: number) => Promise<unknown> 
 export const wall: Clock = { now: Date.now, wait: ms => sleep(ms) };
 export const cadence = { heartbeat: 600_000, rescan: 1_800_000 };
 
+// Absolute slots include time spent verifying earlier issues and survive checkpoint resume.
+export function pace(anchor: number, end: number, slots: number, index: number) {
+  const intervalMs = Math.max(0, Math.floor((end - anchor) / slots));
+  return { intervalMs, due: anchor + index * intervalMs };
+}
+
+export async function waitUntil(due: number, beat: () => void, clock = wall) {
+  while (clock.now() < due) {
+    await clock.wait(Math.min(cadence.heartbeat, due - clock.now()));
+    if (clock.now() < due) beat();
+  }
+}
+
 // Keep the original cadence across a restart, but never back-fill missed events.
 export async function watch(start: number, end: number, scan: () => Promise<string | undefined>, beat: () => void,
   clock = wall, intervals = cadence) {

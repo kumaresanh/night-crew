@@ -11,7 +11,7 @@ import { allocate, watch } from './schedule.js';
 import { loadTarget, type Target } from './target.js';
 
 export type Batch = { name: string; id: string; revision: string; completed?: Summary[]; stop?: string };
-type Round = { batches: Batch[]; allocated?: boolean; finished?: boolean };
+type Round = { batches: Batch[]; pacing?: { anchor: number; slots: number }; allocated?: boolean; finished?: boolean };
 export type Queue = Run & { targets: { name: string; target: Target }[]; rounds: Round[]; once: boolean };
 export const batchDir = (dir: string, batch: Batch) => join(dir, 'batches', batch.id);
 
@@ -73,6 +73,9 @@ async function scan(dir: string, queue: Queue, round: Round) {
   const accepted = history.filter(item => item.status === 'accepted').length;
   allocate(entries, history, accepted >= queue.limits.maxFixes ? 0 : queue.limits.maxIssues);
   for (const entry of entries) record(entry.path, 'plan.json', entry.plan);
+  // Rejections spend issue slots but not fix slots. Keep every allocated attempt before the deadline.
+  const slots = entries.reduce((n, e) => n + e.plan.decisions.filter(d => d.chosen).length, 0);
+  if (!queue.once && slots > 0) round.pacing = { anchor: Date.now(), slots };
   round.allocated = true;
   record(dir, 'queue.json', queue);
 }
@@ -91,6 +94,10 @@ async function sweep(dir: string, queue: Queue) {
     if (stop) return stop;
     const path = batchDir(dir, batch);
     const start = existsSync(join(path, 'checkpoint.json')) ? undefined : child(queue, batch);
+    if (start && round.pacing) {
+      const offset = round.batches.reduce((n, b) => n + (b.completed?.length ?? 0), 0);
+      start.pacing = { ...round.pacing, offset };
+    }
     if (await night(path, start) !== 'succeeded') throw new Error(`Incomplete batch: ${batch.id}`);
     const result = load<{ completed: Summary[]; stop?: string }>(path, 'summary.json');
     batch.completed = result.completed;

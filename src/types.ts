@@ -3,7 +3,7 @@ import type { Target } from './real/target.js';
 import type { Limits } from './config.js';
 import type { TestSummary } from './tools/tests.js';
 
-export type Run = { id: string; started: string; limits: Limits; target?: Target; smoke?: string };
+export type Run = { id: string; started: string; limits: Limits; target?: Target; smoke?: string; pacing?: { anchor: number; slots: number; offset: number } };
 export type Summary = { id: string; branch: string; status: Outcome['status']; reason: string };
 export type Phase = 'plan' | 'baseline' | 'worktree' | 'fix' | 'verify' | 'report';
 export type Packet = {

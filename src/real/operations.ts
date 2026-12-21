@@ -11,6 +11,7 @@ import { qualityGate, type Issue } from './cloud.js';
 import { command, targetTests } from './commands.js';
 import { LocalSonarJsSource } from './local.js';
 import { baselineEvidence, deadline, install, load, record, remaining, type Plan } from './prepare.js';
+import { pace, waitUntil } from './schedule.js';
 import { setting } from './target.js';
 import { tirion, type Attempt } from './tirion.js';
 import { assertOwned, checkout, digest, publishLocal, scope, scratch } from './worktree.js';
@@ -86,6 +87,14 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue): Promise<
   const target = run.target!;
   const key = `edit-${issue.id}`;
   if (p.failure) throw new Error(p.failure);
+  if (p.phase === 'worktree' && run.pacing) {
+    const { anchor, slots, offset } = run.pacing;
+    const index = offset + p.completed.length;
+    const { due, intervalMs } = pace(anchor, deadline(run), slots, index);
+    const queueDir = join(dir, '..', '..');
+    log(queueDir, 'pacing', { issue: issue.id, index, slots, intervalMs, due, waitMs: Math.max(0, due - Date.now()) });
+    await waitUntil(due, () => log(queueDir, 'heartbeat', { waitingFor: issue.id, due }));
+  }
   remaining(run);
   if (p.phase === 'baseline') {
     if (!baselineEvidence(dir).ok) return { issue, status: 'needs-human', reason: 'Baseline failed' };
