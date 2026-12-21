@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { guardedTests } from '../tools/integrity.js';
 import { git } from '../tools/git.js';
 import { log } from '../tools/logger.js';
 import { relativeCheck } from './checks.js';
@@ -36,7 +37,7 @@ export function verifyTarget(dir: string, run: Run, issue: Issue): Evidence {
       clean = new LocalSonarJsSource(testRoot).scan(file);
       copyFileSync(join(root, file), join(testRoot, file));
       if (digest(testRoot, file) !== hash) throw new Error('Unstable patch');
-      return targetTests(testRoot, target, remaining(run));
+      return guardedTests(testRoot, () => targetTests(testRoot, target, remaining(run)));
     },
     commands() {
       const before = load<Check[]>(dir, 'baseline-checks.json');

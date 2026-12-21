@@ -4,6 +4,7 @@ import ts from 'typescript';
 import type { Issue } from '../simulation/issues.js';
 import { assertTree, fixture, repo } from '../tools/git.js';
 import { reviewPatch, type Finding, type Outcome } from '../tools/proof.js';
+import { guardedTests } from '../tools/integrity.js';
 import { inspect } from '../tools/safety.js';
 import { runTests, type TestSummary } from '../tools/tests.js';
 export type { Outcome } from '../tools/proof.js';
@@ -36,7 +37,7 @@ function simulatedScan(root: string, file: string) {
 export function verify(dir: string, issue: Issue, base: string, before: TestSummary, timeout: number): Outcome {
   const root = assertTree(dir, issue, base);
   return reviewPatch({ root, base, before, budget: 40, file: issue.file,
-    scope: () => inspect(root, base, issue), tests: () => runTests(root, timeout), commands: () => [],
+    scope: () => inspect(root, base, issue), tests: () => guardedTests(root, () => runTests(root, timeout)), commands: () => [],
     scan() {
       const prior = simulatedScan(fixture, issue.file);
       if (prior.length !== 1) throw new Error('Ambiguous simulated issue');

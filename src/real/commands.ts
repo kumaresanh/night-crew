@@ -33,7 +33,7 @@ export function command(root: string, name: string, argv: string[], timeout: num
   return { name, ok, detail, diagnostics, raw: { argv, status, stdout, stderr } };
 }
 
-export function groupCounts({ coverage, ...raw }: ReturnType<typeof measure>): TestSummary {
+export function groupCounts({ coverage, elapsedMs, ...raw }: ReturnType<typeof measure>): TestSummary {
   const rows = [...raw.stdout.matchAll(/^ Testing (.+?)\.\.\. (\d+) of (\d+) tests passed in \d+ ms$/gm)];
   const totals = /^ In total, (\d+) of (\d+) tests passed in [\d.]+ secs\.$/m.exec(raw.stdout);
   const names = rows.map(row => `${row[1]} (${row[3]} assertions)`);
@@ -41,7 +41,7 @@ export function groupCounts({ coverage, ...raw }: ReturnType<typeof measure>): T
   const passed = rows.reduce((n, row) => n + Number(row[2]), 0);
   const ok = raw.status === 0 && !raw.stderr && !failed.length && passed > 0 &&
     passed === Number(totals?.[1]) && passed === Number(totals?.[2]);
-  return { coverage, raw, names, failed, passed, ok };
+  return { elapsedMs, coverage, raw, names, failed, passed, ok };
 }
 
 type Spec = { name: string; status: string };
@@ -52,7 +52,7 @@ export function targetTests(root: string, target: Target, timeout: number): Test
   const mocha = target.reporter === 'mocha';
   const reporter = fileURLToPath(new URL(`${target.reporter}.js`, import.meta.url));
   const command = mocha ? [argv[0], reporter, ...argv.slice(1)] : [...argv, `--reporter=${reporter}`];
-  const { coverage, ...raw } = measure(root, command, timeout);
+  const { coverage, elapsedMs, ...raw } = measure(root, command, timeout);
   const rows = [...raw.stdout.matchAll(mocha ? /^NIGHT_MOCHA (.+)$/gm : /^NIGHT_JASMINE (.+)$/gm)];
   const report = rows.length === 1 ? JSON.parse(rows[0][1]) : undefined;
   const specs: Spec[] = report?.specs ?? [];
@@ -60,5 +60,5 @@ export function targetTests(root: string, target: Target, timeout: number): Test
   const pending = specs.filter(s => s.status === 'pending').map(s => s.name);
   const failed = specs.filter(s => !['passed', 'pending'].includes(s.status)).map(s => s.name);
   const ok = raw.status === 0 && report?.status === (mocha ? 'finished' : 'passed') && names.length > 0 && !failed.length;
-  return { raw, coverage, names, pending, failed, passed: names.length, ok };
+  return { elapsedMs, raw, coverage, names, pending, failed, passed: names.length, ok };
 }

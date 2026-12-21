@@ -74,10 +74,11 @@ export function childEnv() {
 export function measure(cwd: string, argv: string[], timeout: number) {
   const dir = mkdtempSync(join(tmpdir(), 'night-coverage-'));
   try {
+    const start = Date.now();
     const run = spawnSync(argv[0], argv.slice(1), { cwd, timeout, windowsHide: true, encoding: 'utf8',
       maxBuffer: 16 * 1024 * 1024, env: { ...childEnv(), NODE_V8_COVERAGE: dir } });
     if (run.error) throw run.error;
-    return { stdout: run.stdout, stderr: run.stderr, status: run.status, coverage: collect(cwd, dir) };
+    return { stdout: run.stdout, stderr: run.stderr, status: run.status, elapsedMs: Date.now() - start, coverage: collect(cwd, dir) };
   } finally {
     rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
   }

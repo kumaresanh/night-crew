@@ -7,6 +7,8 @@ export type TestSummary = {
   pending?: string[];
   ok: boolean;
   coverage?: Coverage;
+  elapsedMs?: number;
+  baselineMs?: number[];
   raw?: { stdout: string; stderr: string; status: number | null };
 };
 
@@ -16,7 +18,7 @@ export function runTests(cwd: string, timeout: number): TestSummary {
     '--test', '--test-isolation=none', '--test-reporter=tap', 'sample.test.ts'], timeout));
 }
 
-export function tapSummary({ coverage, ...run }: ReturnType<typeof measure>): TestSummary {
+export function tapSummary({ coverage, elapsedMs, ...run }: ReturnType<typeof measure>): TestSummary {
   const tap = run.stdout;
   const names = Array.from(tap.matchAll(/^(?:not )?ok \d+ - (.+)$/gm), match => match[1]);
   const failed = Array.from(tap.matchAll(/^not ok \d+ - (.+)$/gm), match => match[1]);
@@ -24,5 +26,5 @@ export function tapSummary({ coverage, ...run }: ReturnType<typeof measure>): Te
   const passed = count('pass');
   const ok = run.status === 0 && !run.stderr && names.length > 0 && passed === names.length &&
     passed === count('tests') && !failed.length && ['fail', 'skipped', 'cancelled', 'todo'].every(k => count(k) === 0);
-  return { coverage, raw: run, names, passed: Number.isFinite(passed) ? passed : 0, failed, ok };
+  return { elapsedMs, coverage, raw: run, names, passed: Number.isFinite(passed) ? passed : 0, failed, ok };
 }

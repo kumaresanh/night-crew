@@ -53,9 +53,8 @@ export async function prepareTarget(dir: string, run: Run) {
       new LocalSonarJsSource(root, target.sourceDirs);
     const issues = await scanner.issues();
     record(dir, 'issues.json', issues);
-    const start = Date.now();
     const before = targetTests(root, target, remaining(run));
-    record(dir, 'baseline.json', { ...before, elapsedMs: Date.now() - start });
+    record(dir, 'baseline.json', before);
     if (git(root, 'status', '--porcelain')) throw new Error('Tests changed baseline');
     result.decisions = plan(issues, target, before.coverage ?? {}, run.limits.maxIssues);
     const checks = Object.entries(target.checks).map(([name, argv]) => command(root, name, argv, remaining(run)));

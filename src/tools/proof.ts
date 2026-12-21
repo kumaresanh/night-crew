@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { git } from './git.js';
+import { slowdown, TestIntegrityError } from './integrity.js';
 import { uncoveredLines } from './coverage.js';
 import { fixerArtifacts, hiding, patchLines, protectedPath } from './safety.js';
 import type { TestSummary } from './tests.js';
@@ -86,6 +87,10 @@ export function reviewPatch(review: Review): Outcome {
     const patched = readFileSync(join(root, file), 'utf8');
     if (!check('Hiding', hiding(patched, file, lines.added))) return result;
     const after = result.after = review.tests();
+    check('Test integrity');
+    const times = before.baselineMs ?? (before.elapsedMs === undefined ? [] : [before.elapsedMs]);
+    const timing = !times.length || after.elapsedMs === undefined ? 'Missing suite timing' : slowdown(times, after.elapsedMs);
+    check('Performance', timing, { baselineMs: times, afterMs: after.elapsedMs }, true);
     const identities = (t: TestSummary) => JSON.stringify([[...t.names].sort(), [...(t.pending ?? [])].sort()]);
     const same = identities(before) === identities(after);
     check('Tests', testProblem(before, after));
@@ -105,7 +110,8 @@ export function reviewPatch(review: Review): Outcome {
       result.reason = `${after.passed}/${before.passed} tests passed; rule cleared; ${size} changed lines; executable lines covered`;
     }
   } catch (error) {
-    check('Evidence', String(error), undefined, true);
+    if (error instanceof TestIntegrityError) check('Test integrity', error.message);
+    else check('Evidence', String(error), undefined, true);
   }
   return result;
 }

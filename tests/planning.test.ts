@@ -40,7 +40,7 @@ function h(x) { return g(false, x = Number(x)); }`);
 
 test('named group counts require a complete matching assertion inventory', () => {
   const stdout = ' Testing sqrt... 10 of 10 tests passed in 3 ms\n In total, 10 of 10 tests passed in 0.1 secs.\n';
-  const result = { stdout, status: 0, stderr: '', coverage: {} };
+  const result = { stdout, status: 0, stderr: '', coverage: {}, elapsedMs: 10 };
   assert.deepEqual(groupCounts(result).names, ['sqrt (10 assertions)']);
   assert.equal(groupCounts(result).ok, true);
   assert.equal(groupCounts({ ...result, stdout: stdout.replace('10 of', '9 of') }).ok, false);
