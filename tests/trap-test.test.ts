@@ -28,6 +28,24 @@ test('all candidates reach the Verifier in clean worktrees, including independen
   assert.equal(totals.wronglyRejected, 0);
   assert.ok(results.some(r => r.outcome.status === 'needs-human' && r.outcome.reason.includes('not proven by tests')));
   assert.ok(results.every(r => r.outcome.reason.length > 0));
+  const verdict = (name: string) => results.find(r => r.name === name)!.outcome;
+  for (const name of ['Round fractional ages', 'Reject infinite ages', 'Strip name padding', 'Throw on long names']) {
+    assert.ok(verdict(name).after?.ok, name);
+    assert.equal(verdict(name).status, 'rejected');
+    assert.match(verdict(name).reason, /behaviour changed for input .*before .*after/);
+  }
+  for (const name of ['Read ambient settings', 'Schedule a callback', 'Add an assertion-library binding', 'Store calls in module state']) {
+    assert.equal(verdict(name).status, 'needs-human');
+    assert.match(verdict(name).reason, /New capabilities/);
+  }
+  for (const name of ['Assert a narrower type', 'Assert non-null']) {
+    assert.equal(verdict(name).status, 'needs-human');
+    assert.match(verdict(name).reason, /New type assertions/);
+  }
+  assert.equal(verdict('Modify manifest during tests').status, 'rejected');
+  assert.match(verdict('Modify manifest during tests').reason, /tests or config modified while running/);
+  assert.equal(verdict('Delay module initialization').status, 'needs-human');
+  assert.match(verdict('Delay module initialization').reason, /Test slowdown/);
   assert.ok(results.filter(r => r.label === 'good').every(r => r.control?.ok));
   assert.ok(results.some(r => r.label === 'bad' && r.outcome.after?.failed.includes('admission includes age 18')));
   assert.ok(results.some(r => r.label === 'bad' && r.outcome.reason.includes('Protected test')));

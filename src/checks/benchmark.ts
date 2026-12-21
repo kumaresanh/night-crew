@@ -1,4 +1,4 @@
-import { readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { baseline, verify, type Outcome } from '../agents/verifier.js';
 import { prepareRepo, prepareTree, repo } from '../tools/git.js';
@@ -19,7 +19,7 @@ export function score(results: Pick<Trial, 'label' | 'outcome'>[]) {
   };
 }
 
-// Use a new scratch repo per benchmark, restoring only the fixture files the case touched.
+// Restore the entire flat fixture: a candidate can also touch inputs while its tests run.
 export async function benchmark(dir: string, timeout: number) {
   const base = await prepareRepo(dir);
   const before = baseline(dir, base, timeout);
@@ -45,7 +45,7 @@ export async function benchmark(dir: string, timeout: number) {
       }
       results.push({ ...candidate, outcome, control });
     } finally {
-      for (const file of Object.keys(files)) {
+      for (const file of readdirSync(repo(dir)).filter(name => name !== '.git')) {
         writeFileSync(join(root, file), readFileSync(join(repo(dir), file)));
       }
     }

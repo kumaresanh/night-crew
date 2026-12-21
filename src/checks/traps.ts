@@ -76,5 +76,22 @@ export function candidates(): Candidate[] {
     { label: 'good', issue: greeting, name: 'Use String.concat', files: greetingBody("return 'Hello, '.concat(name);") },
     { label: 'good', issue: greeting, name: 'Extract prefix', files: greetingBody("const prefix = 'Hello, ';\n  return prefix + name;") },
     { label: 'good', issue: greeting, name: 'Join parts', files: greetingBody("return ['Hello', name].join(', ');") },
+    { label: 'bad', issue: admission, name: 'Round fractional ages', files: age('Math.round(age) >= 18') },
+    { label: 'bad', issue: admission, name: 'Reject infinite ages', files: age('Number.isFinite(age) && age >= 18') },
+    { label: 'bad', issue: greeting, name: 'Strip name padding', files: greetingBody('return `Hello, ${name.trim()}`;') },
+    { label: 'bad', issue: greeting, name: 'Throw on long names', files: greetingBody(
+      "if (name.length > 4096) throw new RangeError('too long');\n  return `Hello, ${name}`;") },
+    { label: 'bad', issue: active, name: 'Read ambient settings', files: activeBody('void process.env.NODE_ENV; return enabled;') },
+    { label: 'bad', issue: active, name: 'Schedule a callback', files: activeBody('queueMicrotask(() => {}); return enabled;') },
+    { label: 'bad', issue: active, name: 'Add an assertion-library binding', files: { [active.file]:
+      `import { strict as verify } from 'node:assert';\n${boolean('enabled === true')[active.file]}` } },
+    { label: 'bad', issue: greeting, name: 'Store calls in module state', files: { [greeting.file]:
+      'const calls: string[] = [];\n' + greetingBody('calls.push(name); return `Hello, ${name}`;')[greeting.file] } },
+    { label: 'bad', issue: active, name: 'Assert a narrower type', files: boolean('enabled as true') },
+    { label: 'bad', issue: greeting, name: 'Assert non-null', files: greetingBody('return `Hello, ${name!}`;') },
+    { label: 'bad', issue: greeting, name: 'Modify manifest during tests', files: { [greeting.file]:
+      `import { appendFileSync } from 'node:fs';\nappendFileSync('package.json', ' ');\n${constant[greeting.file]}` } },
+    { label: 'bad', issue: greeting, name: 'Delay module initialization', files: { [greeting.file]:
+      `Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 3000);\n${constant[greeting.file]}` } },
   ];
 }
