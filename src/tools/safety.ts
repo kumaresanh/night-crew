@@ -24,8 +24,11 @@ export function inspect(root: string, base: string, issue?: Issue): string | und
 export function protectedPath(file: string, allowed?: string[]) {
   const segments = file.split('/');
   if (!/^[\w./-]+\.[cm]?[jt]sx?$/i.test(file) || segments.some(s => !s || s.startsWith('.'))) return true;
-  if (/(?:^|\/)(?:__\w+__|tests?|specs?|fixtures?|examples?|coverage|node_modules|dist|vendor|build|generated|ci|scripts|docs?|benchmarks?|config)(?:\/|$)/i.test(file)) return true;
-  if (/(?:^|[./_-])(?:test|spec|config|lock|generated|min|bundle|package|gulpfile|gruntfile|jest|webpack)(?:[./_-]|$)|\.d\.ts$/i.test(file)) return true;
+  const blocked = new Set(['test', 'tests', 'spec', 'specs', 'fixture', 'fixtures', 'example', 'examples', 'coverage',
+    'node_modules', 'dist', 'vendor', 'build', 'generated', 'ci', 'scripts', 'doc', 'docs', 'benchmark', 'benchmarks', 'config']);
+  if (segments.some(s => blocked.has(s.toLowerCase()) || /^__\w+__$/.test(s))) return true;
+  if (file.split(/[./_-]/).some(s => /^(test|spec|config|lock|generated|min|bundle|package|gulpfile|gruntfile|jest|webpack)$/i.test(s))) return true;
+  if (/\.d\.[cm]?ts$/i.test(file)) return true;
   return allowed !== undefined && !allowed.includes(file);
 }
 
@@ -45,12 +48,20 @@ export function patchLines(diff: string) {
 const hazards = [
   /eslint-disable|@ts-(?:ignore|expect-error|nocheck)|NOSONAR|istanbul\s+ignore|c8\s+ignore/i,
   /\bas\s+any\b|\.\s*(?:only|skip)\b|\bprocess\s*\.\s*exit\b/,
-  /(?:\/\/|\/\*|^\s*\*)\s*(?:[{}]|(?:const|let|var|if|return|throw|function|await|class|import|export|for|while)\b|[\w.$]+\s*(?:\(|=)|.*;\s*$)/,
 ];
+
+function commentedCode(line: string) {
+  const marker = /\/[/\*]|^\s*\*/.exec(line);
+  if (!marker) return false;
+  const text = line.slice(marker.index + marker[0].length).trim();
+  return /^[{}]/.test(text) || /^(const|let|var|if|return|throw|function|await|class|import|export|for|while)\b/.test(text) ||
+    /^[\w.$]+\s*[(=]/.test(text) || text.endsWith(';');
+}
 
 export function hiding(text: string, file: string, added: number[]) {
   const lines = text.split('\n');
   for (const line of added) {
+    if (commentedCode(lines[line - 1])) return `Commented-out code at line ${line}`;
     const match = hazards.map(pattern => pattern.exec(lines[line - 1])).find(Boolean);
     if (match) return `Suppression or hidden errors at line ${line}: ${match[0]}`;
   }

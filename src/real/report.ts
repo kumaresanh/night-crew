@@ -14,22 +14,23 @@ const count = (t?: TestSummary) => t ? `${t.passed} passed / ${t.failed.length} 
 
 function card(item: Evidence, before?: TestSummary) {
   const checks = item.checks?.map(check => `${check.ok ? 'PASS' : 'FAIL'} ${check.name}: ${check.detail}`) ?? [];
-  const attempts = item.attempts?.map(a => `Tirion: ${a.reason}; ${a.requests ?? '?'} requests; ${a.durationMs ?? a.elapsedMs} ms${a.durationMs === undefined ? ' wall' : ''}; ${a.costUSD === undefined ? 'cost unavailable' : `$${a.costUSD}`}`);
+  const attempts = item.attempts?.map(a => `Tirion: ${a.reason}; ${a.requests ?? '?'} requests; ${a.durationMs ?? a.elapsedMs} ms${a.durationMs === undefined ? ' wall' : ''}; ${a.costUSD === undefined ? 'cost unavailable' : '$' + a.costUSD}`);
   const { issue, after } = item;
   const changed = item.checks?.find(c => c.name === 'Diff budget')?.raw;
   return [issue.message, item.reason, `Tests: ${count(before)} → ${count(after)}`,
     `Changed lines: ${changed ? JSON.stringify(changed) : 'not checked'} (removed: baseline; added: post-fix)`,
-    ...checks, ...(attempts ?? ['Tirion: not run']), `Branch: ${item.branch ?? 'none'} ${item.commit ?? ''}`,
+    ...checks, ...(attempts ?? ['Tirion: not run']), `Branch: ${item.branch ?? 'none'} ${item.commit ?? ''}`.trimEnd(),
     `Gate: ${item.gate?.status ?? 'gate not checked'} · no merge approval`, '', item.diff || 'No diff recorded'].join('\n');
 }
 
 function page(title: string, summary: string, cards: { title: string; text: string }[]) {
+  const articles = cards.map(c => `<article><h2>${escape(c.title)}</h2><pre>${escape(c.text)}</pre></article>`);
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>${escape(title)}</title><style>body{background:#f4f6fa;color:#142737;font:16px/1.5 system-ui;max-width:68rem;margin:auto;padding:3vw}
 header,article{padding:1.3rem 2rem;border-radius:12px;margin:1rem 0;background:white}header{background:#143649;color:white}
 h1,h2{margin:0;font-size:1.2rem;overflow-wrap:anywhere}h1{font-size:1.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}
 header pre{font:inherit}article{border-left:5px solid #387b83}</style><header><h1>${escape(title)}</h1><pre>${escape(summary)}</pre></header>
-${cards.map(c => `<article><h2>${escape(c.title)}</h2><pre>${escape(c.text)}</pre></article>`).join('\n')}</html>\n`;
+${articles.join('\n')}</html>\n`;
 }
 
 export function morning(dir: string, run: Run, p: Packet, plan: Plan) {

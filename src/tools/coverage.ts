@@ -34,7 +34,7 @@ function collect(root: string, dir: string) {
       if (!script.url.startsWith('file:')) continue;
       const path = fileURLToPath(script.url);
       const file = relative(root, path).replaceAll('\\', '/');
-      if (/^(?:\.\.|[A-Za-z]:)|(?:^|\/)node_modules\//.test(file) || !/\.[cm]?[jt]sx?$/.test(file)) continue;
+      if (/^(?:\.\.|[A-Za-z]:)/.test(file) || file.split('/').includes('node_modules') || !/\.[cm]?[jt]sx?$/.test(file)) continue;
       const set = files.get(file) ?? new Set<number>();
       const text = readFileSync(path, 'utf8');
       for (const line of coveredLines(text, script.functions.flatMap(fn => fn.ranges))) set.add(line);

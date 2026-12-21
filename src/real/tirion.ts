@@ -22,7 +22,9 @@ export function prompt(issue: Pick<Issue, 'rule' | 'message' | 'file' | 'line'>)
 }
 
 export function classify(exit: number, diagnostics: string) {
-  if (/usage[-_ ]?limit|quota|insufficient[_ ]credits|primary credentials|authentication (?:failed|required|error|settings)|missing credentials|sign in to|unauthori[sz]ed|invalid[_ ]api[_ ]key|not (?:logged|signed) in|rate_limit_exceeded|\b401\b/i.test(diagnostics)) {
+  const limit = /usage[-_ ]?limit|quota|insufficient[_ ]credits|rate_limit_exceeded/i;
+  const auth = /primary credentials|authentication (?:failed|required|error|settings)|missing credentials|sign in to|unauthori[sz]ed|invalid[_ ]api[_ ]key|not (?:logged|signed) in|\b401\b/i;
+  if (limit.test(diagnostics) || auth.test(diagnostics)) {
     return 'model limit reached';
   }
   if (exit === 0) return 'done';

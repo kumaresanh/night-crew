@@ -25,7 +25,7 @@ function simulatedScan(root: string, file: string) {
     if (ts.isConditionalExpression(node) && node.whenTrue.kind === ts.SyntaxKind.TrueKeyword &&
         node.whenFalse.kind === ts.SyntaxKind.FalseKeyword) add('boolean-conditional');
     if (ts.isReturnStatement(node) && node.expression && ts.isParenthesizedExpression(node.expression)) add('return-parentheses');
-    if (ts.isVariableDeclarationList(node) && (node.flags & ts.NodeFlags.Let)) add('mutable-binding');
+    if (ts.isVariableDeclarationList(node) && node.getFirstToken(source)?.kind === ts.SyntaxKind.LetKeyword) add('mutable-binding');
     if (ts.isDebuggerStatement(node)) add('debugger');
     ts.forEachChild(node, visit);
   }

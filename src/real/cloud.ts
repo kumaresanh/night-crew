@@ -14,6 +14,13 @@ function object(value: unknown): value is Fields {
   return !!value && typeof value === 'object' && !Array.isArray(value);
 }
 
+async function retryRateLimit(response: Response, attempt: number) {
+  const after = response.headers.get('retry-after') ?? '1';
+  const ms = /^\d+$/.test(after) ? Number(after) * 1000 : Date.parse(after) - Date.now();
+  if (attempt || !Number.isFinite(ms) || ms > 5000) throw new Error('SonarQube Cloud rate limited (HTTP 429)');
+  await delay(Math.max(0, ms));
+}
+
 async function request(path: string, params: Record<string, string>, token?: string): Promise<Fields> {
   const url = new URL(path, 'https://sonarcloud.io/api/');
   url.search = new URLSearchParams(params).toString();
@@ -28,10 +35,7 @@ async function request(path: string, params: Record<string, string>, token?: str
       throw new Error('SonarQube Cloud request failed or timed out');
     }
     if (response.status === 429) {
-      const after = response.headers.get('retry-after') ?? '1';
-      const ms = /^\d+$/.test(after) ? Number(after) * 1000 : Date.parse(after) - Date.now();
-      if (attempt || !Number.isFinite(ms) || ms > 5000) throw new Error('SonarQube Cloud rate limited (HTTP 429)');
-      await delay(Math.max(0, ms));
+      await retryRateLimit(response, attempt);
       continue;
     }
     if (!response.ok) throw new Error(`SonarQube Cloud HTTP ${response.status}`);
@@ -60,13 +64,22 @@ function issue(value: unknown, project: string): Issue {
     (value.textRange !== undefined && (!object(value.textRange) || value.textRange.startLine !== line)) ||
     /[:\\\x00-\x1f]/.test(file) || file.split('/').some(part => !part || part === '.' || part === '..')) {
     result.unsafe = 'Ambiguous issue or file location';
-  } else if (value.flows !== undefined) {
-    if (!Array.isArray(value.flows) || value.flows.some(flow => !object(flow) || !Array.isArray(flow.locations) ||
-      flow.locations.some(location => !object(location) || location.component !== value.component))) {
-      result.unsafe = 'Multi-file or ambiguous issue flow';
-    }
+  } else if (value.flows !== undefined && (!Array.isArray(value.flows) || value.flows.some(flow =>
+    !object(flow) || !Array.isArray(flow.locations) ||
+    flow.locations.some(location => !object(location) || location.component !== value.component)))) {
+    result.unsafe = 'Multi-file or ambiguous issue flow';
   }
   return result;
+}
+
+function readPage(data: Fields, page: number, total?: number) {
+  const count = object(data.paging) ? data.paging.total : data.total;
+  if (!Array.isArray(data.issues) || typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0 ||
+      (total !== undefined && total !== count) || (object(data.paging) && data.paging.pageIndex !== undefined && data.paging.pageIndex !== page)) {
+    throw new Error('Invalid or changing SonarQube Cloud pagination');
+  }
+  if (count > 10_000) throw new Error('Too many issues for SonarQube Cloud search (10,000 limit)');
+  return { count, entries: data.issues };
 }
 
 export class SonarQubeCloudSource implements IssueSource {
@@ -90,21 +103,16 @@ export class SonarQubeCloudSource implements IssueSource {
       const data = await request('issues/search', {
         componentKeys: this.project, resolved: 'false', ps: '500', p: String(page),
       }, this.#token);
-      const count = object(data.paging) ? data.paging.total : data.total;
-      if (!Array.isArray(data.issues) || typeof count !== 'number' || !Number.isSafeInteger(count) || count < 0 ||
-        (total !== undefined && total !== count) || (object(data.paging) && data.paging.pageIndex !== undefined && data.paging.pageIndex !== page)) {
-        throw new Error('Invalid or changing SonarQube Cloud pagination');
-      }
+      const { count, entries } = readPage(data, page, total);
       total = count;
-      if (total > 10_000) throw new Error('Too many issues for SonarQube Cloud search (10,000 limit)');
-      for (const item of data.issues) {
+      for (const item of entries) {
         const parsed = issue(item, this.project);
         if (seen.has(parsed.id)) throw new Error('Duplicate SonarQube Cloud issue across pages');
         seen.add(parsed.id);
         issues.push(parsed);
       }
       if (issues.length === total) break;
-      if (!data.issues.length || issues.length > total) throw new Error('Inconsistent SonarQube Cloud issue count');
+      if (!entries.length || issues.length > total) throw new Error('Inconsistent SonarQube Cloud issue count');
     }
     mkdirSync(this.dir, { recursive: true });
     save(path, JSON.stringify({ project: this.project, issues }, null, 2) + '\n');

@@ -17,7 +17,8 @@ export function command(root: string, name: string, argv: string[], timeout: num
     maxBuffer: 8 * 1024 * 1024 });
   const { status, stdout, stderr } = run;
   const ok = status === 0 && !run.error;
-  const detail = ok ? 'pass' : `${name}: ${run.error?.message ?? `exit ${status}`}; see raw output`;
+  const reason = run.error?.message ?? `exit ${status}`;
+  const detail = ok ? 'pass' : `${name}: ${reason}; see raw output`;
   return { name, ok, detail, raw: { argv, status, stdout, stderr } };
 }
 

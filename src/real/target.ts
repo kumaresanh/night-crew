@@ -48,8 +48,9 @@ export function plan(issues: Issue[], target: Target, coverage: Coverage, limit:
   const files = new Set<string>();
   const score = (issue: Issue) => 10 * safety.indexOf(issue.rule) + severity.indexOf(issue.severity);
   return [...issues].sort((a, b) => score(a) - score(b) || a.id.localeCompare(b.id)).map(issue => {
-    const reason = skip(issue, target, coverage) ?? (files.has(issue.file) ? 'One issue per file' :
-      files.size >= limit ? 'Night issue cap' : undefined);
+    let reason = skip(issue, target, coverage);
+    if (!reason && files.has(issue.file)) reason = 'One issue per file';
+    if (!reason && files.size >= limit) reason = 'Night issue cap';
     if (!reason) files.add(issue.file);
     return { issue, chosen: !reason, reason: reason ?? `Covered, allowed ${issue.rule}; safety/value rank ${score(issue)}` };
   });

@@ -39,15 +39,27 @@ function coverageProblem(review: Review, after: TestSummary, lines: ReturnType<t
   return { before: missing(review.before, lines.removed), after: missing(after, lines.added) };
 }
 
+function testProblem(before: TestSummary, after: TestSummary) {
+  if (!after.ok || after.passed < before.passed) {
+    return `Post-fix tests failed or incomplete: ${after.failed.join(', ') || 'missing clean result'}`;
+  }
+}
+
+function patchSize(lines: ReturnType<typeof patchLines>, budget: number) {
+  const size = lines.added.length + lines.removed.length;
+  const problem = size && size <= budget ? undefined : `Changed ${size} lines; expected 1–${budget}`;
+  return { size, problem };
+}
+
 export function reviewPatch(review: Review): Outcome {
   const { root, base, file, before } = review;
   const checks: Check[] = [];
   const result: Outcome = { status: 'rejected', reason: '', checks };
   function check(name: string, problem?: string, raw?: unknown, human = false) {
     checks.push({ name, ok: !problem, detail: problem ?? 'pass', raw });
-    if (problem && !result.reason) {
+    if (problem && (!result.reason || (result.status === 'needs-human' && !human))) {
       result.reason = problem;
-      if (human) result.status = 'needs-human';
+      result.status = human ? 'needs-human' : 'rejected';
     }
     return !problem;
   }
@@ -58,14 +70,13 @@ export function reviewPatch(review: Review): Outcome {
     const scope = () => protectedPath(file, review.allowed) ? `Protected file: ${file}` : review.scope();
     if (!check('Scope', scope())) return result;
     const lines = patchLines(result.diff);
-    const size = lines.added.length + lines.removed.length;
-    if (!check('Diff budget', size && size <= review.budget ? undefined : `Changed ${size} lines; expected 1–${review.budget}`, lines)) return result;
+    const { size, problem } = patchSize(lines, review.budget);
+    if (!check('Diff budget', problem, lines)) return result;
     if (!check('Hiding', hiding(readFileSync(join(root, file), 'utf8'), file, lines.added))) return result;
     const after = result.after = review.tests();
     const identities = (t: TestSummary) => JSON.stringify([[...t.names].sort(), [...(t.pending ?? [])].sort()]);
     const same = identities(before) === identities(after);
-    check('Tests', after.ok && after.passed >= before.passed ? undefined :
-      `Post-fix tests failed or incomplete: ${after.failed.join(', ') || 'missing clean result'}`);
+    check('Tests', testProblem(before, after));
     check('Test identities', same ? undefined : 'Test identities changed');
     for (const item of review.commands()) check(item.name, item.ok ? undefined : item.detail, item.raw);
     const scan = review.scan();
