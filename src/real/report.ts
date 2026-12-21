@@ -1,3 +1,4 @@
+import { describeLimits } from '../config.js';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { save } from '../tools/logger.js';
@@ -64,6 +65,7 @@ export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
   const prior = plan.decisions.filter(d => d.prior);
   const title = `Night Crew · real target · ${plan.source}`;
   const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
+    describeLimits(run.limits),
     `Model limit: ${stopped?.includes('model limit') ? 'reached' : 'not reported'} · ${stopped ?? 'Queue complete'}`,
     `${plan.decisions.length} findings · ${plan.decisions.filter(d => d.chosen).length} selected · ${count(before)}`,
     ...checks.map(c => `Baseline ${c.name}: ${c.ok ? 'PASS' : c.detail}`),
@@ -113,6 +115,7 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
     }
   }
   const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
+    describeLimits(queue.limits),
     `Model limit: ${stop.includes('model limit') ? 'reached' : 'not reported'} · ${stop} · no merge approval`,
     `${queue.id} · ${queue.started} → ${new Date().toISOString()}`, ...notes].join('\n');
   for (const [key, row] of prior) cards.push({ title: `${key} · ${row.issue.file}`, text: row.reason, style: formatting(row.issue.rule) });

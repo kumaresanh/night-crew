@@ -112,6 +112,7 @@ async function sweep(dir: string, queue: Queue) {
 
 export async function runQueue(dir: string, queue: Queue) {
   record(dir, 'target.json', queue.targets);
+  log(dir, 'night-limits', { limits: queue.limits });
   record(dir, 'queue.json', queue);
   const stop = await watch(Date.parse(queue.started), deadline(queue), () => sweep(dir, queue),
     () => log(dir, 'heartbeat', { rounds: queue.rounds.length, attempted: spent(queue).length }));

@@ -97,6 +97,7 @@ export async function night(dir: string, start?: Run, pauseAfter?: string) {
   if (start) {
     mkdirSync(join(dir, 'evidence'), { recursive: true });
     if (start.target) record(dir, 'target.json', start.target);
+    log(dir, 'night-limits', { limits: start.limits });
     persist(dir, start);
   }
   const { run, checkpoint } = restore(dir);
