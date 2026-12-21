@@ -5,7 +5,17 @@ import { join } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { qualityGate, SonarQubeCloudSource } from '../src/real/cloud.js';
 
-// Synthetic API examples, not responses recorded from a live project.
+test('replay filtered public SonarQube Cloud responses without a live token', async t => {
+  const { project: key, search, gate } = JSON.parse(readFileSync('tests/cloud-public.json', 'utf8'));
+  t.mock.method(globalThis, 'fetch', async (url: URL) => Response.json(url.pathname.endsWith('/search') ? search : gate));
+  const findings = await new SonarQubeCloudSource(key, temp(t)).issues();
+  assert.equal(findings.length, search.paging.total);
+  assert.equal(findings[0].file, 'src/file.ts');
+  assert.equal(findings[0].rule, 'S7503');
+  assert.equal((await qualityGate(key, token, { branch: 'main' })).status, gate.projectStatus.status);
+});
+
+// The remaining API examples are synthetic.
 const project = 'org:demo';
 const token = 'synthetic-test-credential';
 const smell = {
