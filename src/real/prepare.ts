@@ -59,6 +59,7 @@ export async function prepareTarget(dir: string, run: Run) {
     if (git(root, 'status', '--porcelain')) throw new Error('Tests changed baseline');
     result.decisions = plan(issues, target, before.coverage ?? {}, run.limits.maxIssues);
     const checks = Object.entries(target.checks).map(([name, argv]) => command(root, name, argv, remaining(run)));
+    for (const check of checks) if (!check.ok) check.detail = `pre-existing failure: ${check.detail}`;
     record(dir, 'baseline-checks.json', checks);
     result.stop = smokeStop(run.smoke);
     if (!before.ok) result.stop = 'NEEDS-HUMAN: failing or incomplete baseline';

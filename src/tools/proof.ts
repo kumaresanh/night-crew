@@ -5,7 +5,8 @@ import { fixerArtifacts, hiding, patchLines, protectedPath } from './safety.js';
 import type { TestSummary } from './tests.js';
 
 export type Finding = { rule: string; line: number; message: string };
-export type Check = { name: string; ok: boolean; detail: string; raw?: unknown };
+export type Check = { name: string; ok: boolean; detail: string; raw?: unknown; human?: boolean;
+  diagnostics?: Record<string, string[] | null> };
 export type Outcome = {
   status: 'accepted' | 'rejected' | 'failed' | 'needs-human';
   reason: string;
@@ -55,8 +56,8 @@ export function reviewPatch(review: Review): Outcome {
   const { root, base, file, before } = review;
   const checks: Check[] = [];
   const result: Outcome = { status: 'rejected', reason: '', checks };
-  function check(name: string, problem?: string, raw?: unknown, human = false) {
-    checks.push({ name, ok: !problem, detail: problem ?? 'pass', raw });
+  function check(name: string, problem?: string, raw?: unknown, human = false, detail = 'pass') {
+    checks.push({ name, ok: !problem, detail: problem ?? detail, raw });
     if (problem && (!result.reason || (result.status === 'needs-human' && !human))) {
       result.reason = problem;
       result.status = human ? 'needs-human' : 'rejected';
@@ -82,7 +83,7 @@ export function reviewPatch(review: Review): Outcome {
     const same = identities(before) === identities(after);
     check('Tests', testProblem(before, after));
     check('Test identities', same ? undefined : 'Test identities changed');
-    for (const item of review.commands()) check(item.name, item.ok ? undefined : item.detail, item.raw);
+    for (const item of review.commands()) check(item.name, item.ok ? undefined : item.detail, item.raw, item.human, item.detail);
     const scan = review.scan();
     check('Rule rescan', scanProblem(scan, lines), scan);
     const uncovered = coverageProblem(review, after, lines);

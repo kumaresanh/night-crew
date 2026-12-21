@@ -2,7 +2,8 @@ import { copyFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { git } from '../tools/git.js';
 import { log } from '../tools/logger.js';
-import { reviewPatch, type Outcome } from '../tools/proof.js';
+import { relativeCheck } from './checks.js';
+import { reviewPatch, type Check, type Outcome } from '../tools/proof.js';
 import type { Packet, Run, Summary } from '../types.js';
 import { remember } from '../workflow/memory.js';
 import { qualityGate, type Issue } from './cloud.js';
@@ -37,7 +38,11 @@ export function verifyTarget(dir: string, run: Run, issue: Issue): Evidence {
       if (digest(testRoot, file) !== hash) throw new Error('Unstable patch');
       return targetTests(testRoot, target, remaining(run));
     },
-    commands: () => Object.entries(target.checks).map(([key, argv]) => command(testRoot, key, argv, remaining(run))),
+    commands() {
+      const before = load<Check[]>(dir, 'baseline-checks.json');
+      return Object.entries(target.checks).map(([key, argv]) => relativeCheck(before.find(c => c.name === key),
+        command(testRoot, key, argv, remaining(run)), file));
+    },
     scan() {
       if (digest(testRoot, file) !== hash || digest(root, file) !== hash) throw new Error('Source changed during checks');
       return { before: clean, after: new LocalSonarJsSource(testRoot).scan(file), original: issue };

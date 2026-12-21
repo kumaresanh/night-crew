@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { compilerOutput, lintOutput } from './checks.js';
 import { childEnv, measure } from '../tools/coverage.js';
 import type { Check } from '../tools/proof.js';
 import { tapSummary, type TestSummary } from '../tools/tests.js';
@@ -19,7 +20,17 @@ export function command(root: string, name: string, argv: string[], timeout: num
   const ok = status === 0 && !run.error;
   const reason = run.error?.message ?? `exit ${status}`;
   const detail = ok ? 'pass' : `${name}: ${reason}; see raw output`;
-  return { name, ok, detail, raw: { argv, status, stdout, stderr } };
+  if (argv.includes('--format') && argv.includes('json')) {
+    try {
+      const { evidence, files } = lintOutput(root, stdout);
+      const diagnostics = status === 1 && !stderr.trim() ? files : undefined;
+      return { name, ok, detail, diagnostics, raw: { argv, status, evidence, stderr } };
+    } catch (error) {
+      return { name, ok: false, human: true, detail: `${name}: invalid JSON diagnostics`, raw: { argv, status, stderr, error: String(error) } };
+    }
+  }
+  const diagnostics = !ok && !run.error && status !== null ? compilerOutput(root, `${stdout}\n${stderr}`) : undefined;
+  return { name, ok, detail, diagnostics, raw: { argv, status, stdout, stderr } };
 }
 
 type Spec = { name: string; status: string };
