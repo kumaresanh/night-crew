@@ -16,6 +16,37 @@ function evidence(file: string, calls: Record<string, unknown[][]>): TestSummary
   return { passed: 1, names: ['example'], failed: [], ok: true, observations };
 }
 
+test('structural proof inlines only single-use adjacent returns, even with module dependencies', () => {
+  const init = `Object.assign(createCustomError('SyntaxError', message), { source, offset,
+    formattedMessage() { return sourceFragment(source); } })`;
+  const wrap = (body: string) => `import { createCustomError } from './error.js';
+    export function SyntaxError(message, source, offset) { ${body} }`;
+  const compare = (body: string, value = init) => behaviour('error.js', wrap(body), wrap(`return ${value};`), evidence('', {}), 'S1488');
+  assert.match(compare(`const error = ${init};\n\n return error;`).proof!, /structural: inline const return/);
+  for (const body of [`const error = ${init}; use(error); return error;`, `const error = ${init}; offset++; return error;`,
+    `const error = ${init}; return error || error;`, `const error = ${init}; return error; function capture(){ return error; }`]) {
+    assert.equal(compare(body).proof, undefined);
+  }
+  assert.equal(compare('const error = () => 1; return error;', '() => 1').proof, undefined);
+});
+
+test('structural rules guard boolean types, NaN, evaluation order and optional chain boundaries', () => {
+  const proof = (a: string, b: string, type = 'boolean') => {
+    const wrap = (body: string) => `function f(a: ${type}, b: ${type}) { ${body} }`;
+    return behaviour('input.ts', wrap(a), wrap(b), evidence('', {}), 'S1').proof;
+  };
+  assert.match(proof('return (a);', 'return a;')!, /parentheses/);
+  assert.match(proof('return a ? true : false;', 'return a;')!, /boolean ternary/);
+  assert.match(proof('return a ? false : true;', 'return !a;')!, /boolean ternary/);
+  for (const type of ['any', 'number', 'boolean | undefined']) assert.equal(proof('return a ? true : false;', 'return a;', type), undefined);
+  assert.match(proof('if (a) { if (b) return 1; }', 'if (a && b) return 1;')!, /merge nested if/);
+  assert.match(proof('return a > b;', 'return b < a;', 'number')!, /swap comparison/);
+  assert.match(proof('return !(a > b);', 'return a <= b;', 'string')!, /negated comparison/);
+  assert.equal(proof('return !(a > b);', 'return a <= b;', 'number'), undefined);
+  assert.equal(proof('return a() > b();', 'return b() < a();', '() => number'), undefined);
+  assert.equal(proof('return (a?.x).y;', 'return a?.x.y;', 'any'), undefined);
+});
+
 test('fixture baseline records actual inputs and adjacent fractions reveal a test-passing regression', async t => {
   const { dir, base } = await sample(t);
   const before = await baseline(dir, base, 10000);

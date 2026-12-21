@@ -45,7 +45,7 @@ function isolate(node: ts.FunctionLikeDeclaration, checker: ts.TypeChecker) {
   return ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.None } }).outputText;
 }
 
-// Only a trailing-comma edit may bypass missing replay. Preserve elisions (e.g. [1,,]) and every other token.
+// The separate trailing-comma exemption preserves elisions (e.g. [1,,]) and every other token.
 function syntax(file: string, text: string, omitBodies: boolean) {
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
   function tree(n: ts.Node): unknown {
