@@ -1,0 +1,14 @@
+{"timestamp":"2026-12-21T23:27:10.139Z","simulation":false,"kind":"night-limits","limits":{"sources":{"MAX_ISSUES":"process.env","MAX_FIXES":"process.env","MAX_RETRIES":"default","FIXER_TIMEOUT_MS":"default","TEST_TIMEOUT_MS":"default","NIGHT_TIMEOUT_MS":"process.env"},"maxIssues":6,"maxFixes":6,"maxRetries":2,"fixerTimeout":60000,"testTimeout":90000,"nightTimeout":1800000}}
+{"timestamp":"2026-12-21T23:27:10.263Z","simulation":false,"kind":"rescan","name":"css-tree","head":"f8980154f79110833bf56c391cd45fe5f9205752","revision":"f8980154f79110833bf56c391cd45fe5f9205752","batch":"92afe2b8-6471-4da5-a0c2-cf9fd547379d"}
+{"timestamp":"2026-12-21T23:27:29.382Z","simulation":false,"kind":"rescan","name":"decimal","head":"b7de465205579ae728b9dd73b20b5670ff8adc72","revision":"b7de465205579ae728b9dd73b20b5670ff8adc72","batch":"412ecd30-a016-4807-83cd-22988498da0d"}
+{"timestamp":"2026-12-21T23:27:40.432Z","simulation":false,"kind":"rescan","name":"fast-xml-parser","head":"d92f44ff1046c42f6d67889737365e75ba664cf4","revision":"d92f44ff1046c42f6d67889737365e75ba664cf4","batch":"1d403d73-110c-4c69-a071-c510d1c756d1"}
+{"timestamp":"2026-12-21T23:28:29.165Z","simulation":false,"kind":"pacing","issue":"local-62618a5ecf41f4a1","index":0,"slots":6,"intervalMs":286862,"due":1797895708940,"waitMs":0}
+{"timestamp":"2026-12-21T23:29:07.088Z","simulation":false,"kind":"pacing","issue":"local-642aa7d4ccb5f0a7","index":1,"slots":6,"intervalMs":286862,"due":1797895995802,"waitMs":248714}
+{"timestamp":"2026-12-21T23:33:15.795Z","simulation":false,"kind":"heartbeat","waitingFor":"local-642aa7d4ccb5f0a7","due":1797895995802}
+{"timestamp":"2026-12-21T23:33:50.758Z","simulation":false,"kind":"pacing","issue":"local-7fe374fd170bc1bf","index":2,"slots":6,"intervalMs":286862,"due":1797896282664,"waitMs":251906}
+{"timestamp":"2026-12-21T23:38:37.104Z","simulation":false,"kind":"pacing","issue":"local-49ecce682e1a1a8f","index":3,"slots":6,"intervalMs":286862,"due":1797896569526,"waitMs":252422}
+{"timestamp":"2026-12-21T23:43:33.416Z","simulation":false,"kind":"pacing","issue":"local-48e81075f3541c79","index":4,"slots":6,"intervalMs":286862,"due":1797896856388,"waitMs":242972}
+{"timestamp":"2026-12-21T23:48:21.561Z","simulation":false,"kind":"pacing","issue":"local-3d18fc60b376b6e7","index":5,"slots":6,"intervalMs":286862,"due":1797897143250,"waitMs":241689}
+{"timestamp":"2026-12-21T23:52:23.245Z","simulation":false,"kind":"heartbeat","waitingFor":"local-3d18fc60b376b6e7","due":1797897143250}
+{"timestamp":"2026-12-21T23:53:28.582Z","simulation":false,"kind":"heartbeat","rounds":1,"attempted":6}
+{"timestamp":"2026-12-21T23:57:10.268Z","simulation":false,"kind":"queue-finished","stop":"Night time limit reached"}

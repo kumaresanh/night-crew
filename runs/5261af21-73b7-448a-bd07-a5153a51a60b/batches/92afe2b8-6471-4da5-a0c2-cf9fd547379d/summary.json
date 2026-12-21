@@ -1,0 +1,22 @@
+{
+  "completed": [
+    {
+      "id": "local-62618a5ecf41f4a1",
+      "branch": "night-crew/local-62618a5ecf41f4a1",
+      "status": "accepted",
+      "reason": "16725/16725 tests passed; rule cleared; 7 changed lines; executable lines covered"
+    },
+    {
+      "id": "local-642aa7d4ccb5f0a7",
+      "branch": "night-crew/local-642aa7d4ccb5f0a7",
+      "status": "accepted",
+      "reason": "16725/16725 tests passed; rule cleared; 7 changed lines; executable lines covered"
+    },
+    {
+      "id": "local-7fe374fd170bc1bf",
+      "branch": "",
+      "status": "needs-human",
+      "reason": "not proven by tests: {\"before\":[8],\"after\":[7]}"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "syntax",
+    "ok": true,
+    "detail": "pass",
+    "raw": {
+      "argv": [
+        "node",
+        "--check",
+        "decimal.js"
+      ],
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  }
+]

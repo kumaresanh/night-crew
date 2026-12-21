@@ -1,0 +1,1569 @@
+{
+  "run": {
+    "id": "c1b1489d-2a0e-4f37-8d59-9ea52627d116",
+    "started": "2026-12-21T23:21:18.587Z",
+    "limits": {
+      "sources": {
+        "MAX_ISSUES": "default",
+        "MAX_FIXES": "default",
+        "MAX_RETRIES": "default",
+        "FIXER_TIMEOUT_MS": "default",
+        "TEST_TIMEOUT_MS": "default",
+        "NIGHT_TIMEOUT_MS": "default"
+      },
+      "maxIssues": 3,
+      "maxFixes": 3,
+      "maxRetries": 2,
+      "fixerTimeout": 60000,
+      "testTimeout": 60000,
+      "nightTimeout": 600000
+    }
+  },
+  "checkpoint": {
+    "id": "workflow_checkpoint_5c538cbc-ede5-4c8b-8a7f-fa1c55e425e6",
+    "phase": "finished",
+    "superstep": 18,
+    "createdAt": "2026-12-21T23:23:12.081Z",
+    "completedNodeIds": [
+      "input",
+      "setup",
+      "plan1",
+      "baseline1",
+      "worktree1",
+      "fix1",
+      "verify1",
+      "plan2",
+      "baseline2",
+      "worktree2",
+      "fix2",
+      "verify2",
+      "plan3",
+      "baseline3",
+      "worktree3",
+      "fix3",
+      "verify3",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "setup",
+      "plan1",
+      "baseline1",
+      "worktree1",
+      "fix1",
+      "verify1",
+      "plan2",
+      "baseline2",
+      "worktree2",
+      "fix2",
+      "verify2",
+      "plan3",
+      "baseline3",
+      "worktree3",
+      "fix3",
+      "verify3",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-setup",
+      "setup-plan1",
+      "plan1-baseline1",
+      "baseline1-worktree1",
+      "worktree1-fix1",
+      "fix1-verify1",
+      "verify1-plan2",
+      "plan2-baseline2",
+      "baseline2-worktree2",
+      "worktree2-fix2",
+      "fix2-verify2",
+      "verify2-plan3",
+      "plan3-baseline3",
+      "baseline3-worktree3",
+      "worktree3-fix3",
+      "fix3-verify3",
+      "verify3-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "runId": "c1b1489d-2a0e-4f37-8d59-9ea52627d116"
+      },
+      "nodes": {
+        "input": {
+          "runId": "c1b1489d-2a0e-4f37-8d59-9ea52627d116"
+        },
+        "setup": {
+          "id": "tool_call_c5283980-21d1-49da-94f1-3b2cf6886ced",
+          "name": "setup",
+          "ok": true,
+          "content": {
+            "base": "4dd9bb00fc08aef9f55b79c943af8327344698c9",
+            "phase": "plan",
+            "completed": []
+          },
+          "metadata": {
+            "durationMs": 225
+          }
+        },
+        "plan1": {
+          "id": "run_500fa6b8-7231-4449-b9af-d0ca8cdcaa38",
+          "agentId": "Planner",
+          "sessionId": "session_2576c410-f2a5-4a7a-a03a-3ef4b1b33c57",
+          "traceId": "trace_6c72c4d5-869c-4e29-b4ee-a9ce1ab04ab8",
+          "content": "NC-001: baseline",
+          "toolResults": [
+            {
+              "id": "dce5a327-7506-4e6a-8054-69577207f254",
+              "name": "run_Planner",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+              },
+              "metadata": {
+                "durationMs": 1
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+            }
+          }
+        },
+        "baseline1": {
+          "id": "run_2e55b4ef-698a-4b47-a09c-85ee793d6acf",
+          "agentId": "Verifier",
+          "sessionId": "session_06bc5c58-7d08-4a4d-912d-3f4529cd335e",
+          "traceId": "trace_d69166a0-4276-438c-bab4-4d39185cc75a",
+          "content": "NC-001: worktree",
+          "toolResults": [
+            {
+              "id": "9008204d-43be-4479-b704-df0da74ba421",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+              },
+              "metadata": {
+                "durationMs": 950
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Fixer",
+            "reason": "NC-001 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+            }
+          }
+        },
+        "worktree1": {
+          "id": "run_5895f818-13bb-486f-a132-6bbf2dabee8e",
+          "agentId": "Fixer",
+          "sessionId": "session_db303e49-6680-4168-a574-c465b9427721",
+          "traceId": "trace_4e796235-791d-47f4-976e-86df135979dc",
+          "content": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"fix\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}",
+          "toolResults": [
+            {
+              "id": "eeb35914-c333-4cbf-8314-62abadc5677e",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"fix\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+              },
+              "metadata": {
+                "durationMs": 398
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0
+        },
+        "fix1": {
+          "id": "run_73ee8dc8-861f-4077-8cd3-052700573ece",
+          "agentId": "Fixer",
+          "sessionId": "session_97b9f2de-dd0b-4154-bbe7-78be6471aacf",
+          "traceId": "trace_5ab510b6-bbd6-48b6-acc9-b5f262dbfe14",
+          "content": "NC-001: verify",
+          "toolResults": [
+            {
+              "id": "9b95a7b7-f6fe-4842-8395-f77f79fd6242",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_67744705-1ae6-4bde-a90a-7a9c8e8c9e6a\",\"action\":\"simulated edit already present\"}"
+              },
+              "metadata": {
+                "durationMs": 443
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_67744705-1ae6-4bde-a90a-7a9c8e8c9e6a\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify1": {
+          "id": "run_95f8889e-baf2-4e2b-aeba-23321a2dcd22",
+          "agentId": "Verifier",
+          "sessionId": "session_02eed57a-e6aa-4fa2-89ba-7c86aefb2563",
+          "traceId": "trace_da5118e2-d6ce-4a92-9107-393f9198a5dd",
+          "content": "NC-001: plan",
+          "toolResults": [
+            {
+              "id": "634a12f1-af2c-4c66-a6e3-5bfc58fe5367",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"plan\"}"
+              },
+              "metadata": {
+                "durationMs": 1847
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Planner",
+            "reason": "NC-001 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"plan\"}"
+            }
+          }
+        },
+        "plan2": {
+          "id": "run_0cedddf5-312d-415b-85d3-8957e7abbd7b",
+          "agentId": "Planner",
+          "sessionId": "session_dbab269b-134c-47da-91e4-21c962b9638d",
+          "traceId": "trace_701820b9-1d5a-4181-b986-44f9883a988c",
+          "content": "NC-002: baseline",
+          "toolResults": [
+            {
+              "id": "6ac48790-3dbd-4603-b4e1-067666fa63a9",
+              "name": "run_Planner",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+              },
+              "metadata": {
+                "durationMs": 0
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+            }
+          }
+        },
+        "baseline2": {
+          "id": "run_a1407ba2-c90e-4ff8-b9f3-587379c188df",
+          "agentId": "Verifier",
+          "sessionId": "session_e0451b82-6c2d-48d1-866f-e73fe00b373a",
+          "traceId": "trace_6aa76604-a713-477a-adde-42652ed07df6",
+          "content": "NC-002: worktree",
+          "toolResults": [
+            {
+              "id": "215469b5-607a-43e4-b1fd-f088638a1ecd",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+              },
+              "metadata": {
+                "durationMs": 874
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Fixer",
+            "reason": "NC-002 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+            }
+          }
+        },
+        "worktree2": {
+          "id": "run_fd9873d0-c2c6-4735-96b5-d47fdbf71e84",
+          "agentId": "Fixer",
+          "sessionId": "session_fcd2bf51-b790-4465-8410-6a2b8b047214",
+          "traceId": "trace_c38d6af1-cfd0-4b83-a3ac-89f5a40f59f2",
+          "content": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"fix\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}",
+          "toolResults": [
+            {
+              "id": "39c97cbe-975b-4632-b44f-7eccc5bef99e",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"fix\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+              },
+              "metadata": {
+                "durationMs": 392
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0
+        },
+        "fix2": {
+          "id": "run_15393525-62cd-4eb5-a978-8e423151e787",
+          "agentId": "Fixer",
+          "sessionId": "session_48ae2e01-e83d-4fcd-b113-98c87dae0cb8",
+          "traceId": "trace_d2c48f72-1b45-428f-a5f8-499f8a916bab",
+          "content": "NC-002: verify",
+          "toolResults": [
+            {
+              "id": "a388171f-a2df-4784-8697-7d13315d98a3",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_c582a18d-53c8-4e8c-b00d-e06f7e6ee224\",\"action\":\"simulated edit already present\"}"
+              },
+              "metadata": {
+                "durationMs": 410
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_c582a18d-53c8-4e8c-b00d-e06f7e6ee224\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify2": {
+          "id": "run_fb47d7dd-0eb3-44d4-9d12-b2405fd9cba7",
+          "agentId": "Verifier",
+          "sessionId": "session_6cd98fb1-a8c5-4d2a-bdfa-ec99467eeda6",
+          "traceId": "trace_b111f2fd-8fb6-4426-8fb8-e364cc6a34ab",
+          "content": "NC-002: plan",
+          "toolResults": [
+            {
+              "id": "c1d2a2dd-0eed-4414-8e98-e38450c8edd1",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+              },
+              "metadata": {
+                "durationMs": 1965
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Planner",
+            "reason": "NC-002 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+            }
+          }
+        },
+        "plan3": {
+          "id": "run_653fec0f-a901-4cb7-95fe-cecd95cdfe5d",
+          "agentId": "Planner",
+          "sessionId": "session_a04769d5-b97f-4e2f-b60c-f37676f8cd3a",
+          "traceId": "trace_b2cf8f5b-a982-4447-b26f-a2ece359556b",
+          "content": "NC-003: baseline",
+          "toolResults": [
+            {
+              "id": "90610199-1624-459a-98d8-4cbf8017c044",
+              "name": "run_Planner",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+              },
+              "metadata": {
+                "durationMs": 0
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+            }
+          }
+        },
+        "baseline3": {
+          "id": "run_7dd2f48e-6005-4b74-8ce3-c82eebaf5fc1",
+          "agentId": "Verifier",
+          "sessionId": "session_8018955d-6325-40b6-86d4-2806543ba0ca",
+          "traceId": "trace_813ee881-4ecb-4f05-9002-bfb154d892f6",
+          "content": "NC-003: worktree",
+          "toolResults": [
+            {
+              "id": "003c43f1-9300-4b9f-8aab-b8ec50792308",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+              },
+              "metadata": {
+                "durationMs": 908
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Fixer",
+            "reason": "NC-003 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+            }
+          }
+        },
+        "worktree3": {
+          "id": "run_d23c4ce8-9115-4afe-9c15-23c5480e59a6",
+          "agentId": "Fixer",
+          "sessionId": "session_abf5fe15-9878-44c0-9b33-894cd40ef730",
+          "traceId": "trace_b6fc6988-ce48-421f-83ae-bc8ea3cecd6f",
+          "content": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"fix\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}",
+          "toolResults": [
+            {
+              "id": "c33563e2-08bb-461c-bdfa-a6a1504860db",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"fix\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+              },
+              "metadata": {
+                "durationMs": 415
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0
+        },
+        "fix3": {
+          "id": "run_cf169c59-de52-483b-b620-f613c75ba9e7",
+          "agentId": "Fixer",
+          "sessionId": "session_69ccab5a-3b46-4c17-84e5-b39a6c1a4e48",
+          "traceId": "trace_a537942d-e20b-4b88-b92d-7ec7f87a9fe2",
+          "content": "NC-003: verify",
+          "toolResults": [
+            {
+              "id": "ab69afba-186b-47d5-85f3-c9acaa9766f9",
+              "name": "run_Fixer",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_60aa43de-6090-4643-a690-a3f306c36b62\",\"action\":\"simulated edit already present\"}"
+              },
+              "metadata": {
+                "durationMs": 434
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_60aa43de-6090-4643-a690-a3f306c36b62\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify3": {
+          "id": "run_f08be02d-285c-4722-84d5-b91f5f47e4f3",
+          "agentId": "Verifier",
+          "sessionId": "session_3c1c667c-ef7f-4685-a8c1-1ed6c9ed4d7f",
+          "traceId": "trace_f599ab25-14ee-4a49-b558-d93cfebb1260",
+          "content": "NC-003: report",
+          "toolResults": [
+            {
+              "id": "104ce9cb-4ac5-41d0-ab3f-8b4e190728d7",
+              "name": "run_Verifier",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+              },
+              "metadata": {
+                "durationMs": 1985
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Reporter",
+            "reason": "NC-003 (report)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+            }
+          }
+        },
+        "report": {
+          "id": "run_672682ea-695f-4986-b7ab-33a846929fb0",
+          "agentId": "Reporter",
+          "sessionId": "session_4f938dbc-5367-457f-a9e4-2e126294cfc0",
+          "traceId": "trace_2ad201d5-02f9-4591-841c-69d893fd6c55",
+          "content": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}",
+          "toolResults": [
+            {
+              "id": "665d514c-78a0-4515-90ea-4dc1c531470b",
+              "name": "run_Reporter",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+              },
+              "metadata": {
+                "durationMs": 14
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0
+        },
+        "final": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T23:21:23.309Z",
+          "endedAt": "2026-12-21T23:21:23.312Z",
+          "input": {
+            "runId": "c1b1489d-2a0e-4f37-8d59-9ea52627d116"
+          },
+          "output": {
+            "runId": "c1b1489d-2a0e-4f37-8d59-9ea52627d116"
+          }
+        },
+        {
+          "nodeId": "setup",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T23:21:28.588Z",
+          "endedAt": "2026-12-21T23:21:28.818Z",
+          "input": {
+            "runId": "c1b1489d-2a0e-4f37-8d59-9ea52627d116"
+          },
+          "output": {
+            "id": "tool_call_c5283980-21d1-49da-94f1-3b2cf6886ced",
+            "name": "setup",
+            "ok": true,
+            "content": {
+              "base": "4dd9bb00fc08aef9f55b79c943af8327344698c9",
+              "phase": "plan",
+              "completed": []
+            },
+            "metadata": {
+              "durationMs": 225
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "plan1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T23:21:33.498Z",
+          "endedAt": "2026-12-21T23:21:33.654Z",
+          "input": {
+            "base": "4dd9bb00fc08aef9f55b79c943af8327344698c9",
+            "phase": "plan",
+            "completed": []
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "baseline1",
+              "update": {
+                "id": "run_500fa6b8-7231-4449-b9af-d0ca8cdcaa38",
+                "agentId": "Planner",
+                "sessionId": "session_2576c410-f2a5-4a7a-a03a-3ef4b1b33c57",
+                "traceId": "trace_6c72c4d5-869c-4e29-b4ee-a9ce1ab04ab8",
+                "content": "NC-001: baseline",
+                "toolResults": [
+                  {
+                    "id": "dce5a327-7506-4e6a-8054-69577207f254",
+                    "name": "run_Planner",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 1
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-001 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+                  }
+                }
+              },
+              "payload": {
+                "baseline1": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-001 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_500fa6b8-7231-4449-b9af-d0ca8cdcaa38",
+          "runtimeTraceId": "trace_6c72c4d5-869c-4e29-b4ee-a9ce1ab04ab8"
+        },
+        {
+          "nodeId": "baseline1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-21T23:21:39.018Z",
+          "endedAt": "2026-12-21T23:21:40.147Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "worktree1",
+              "update": {
+                "id": "run_2e55b4ef-698a-4b47-a09c-85ee793d6acf",
+                "agentId": "Verifier",
+                "sessionId": "session_06bc5c58-7d08-4a4d-912d-3f4529cd335e",
+                "traceId": "trace_d69166a0-4276-438c-bab4-4d39185cc75a",
+                "content": "NC-001: worktree",
+                "toolResults": [
+                  {
+                    "id": "9008204d-43be-4479-b704-df0da74ba421",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                    },
+                    "metadata": {
+                      "durationMs": 950
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-001 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                  }
+                }
+              },
+              "payload": {
+                "worktree1": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-001 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_2e55b4ef-698a-4b47-a09c-85ee793d6acf",
+          "runtimeTraceId": "trace_d69166a0-4276-438c-bab4-4d39185cc75a"
+        },
+        {
+          "nodeId": "worktree1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-21T23:21:45.168Z",
+          "endedAt": "2026-12-21T23:21:45.731Z",
+          "input": {
+            "toAgentId": "Fixer",
+            "reason": "NC-001 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+            }
+          },
+          "output": {
+            "id": "run_5895f818-13bb-486f-a132-6bbf2dabee8e",
+            "agentId": "Fixer",
+            "sessionId": "session_db303e49-6680-4168-a574-c465b9427721",
+            "traceId": "trace_4e796235-791d-47f4-976e-86df135979dc",
+            "content": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"fix\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}",
+            "toolResults": [
+              {
+                "id": "eeb35914-c333-4cbf-8314-62abadc5677e",
+                "name": "run_Fixer",
+                "ok": true,
+                "content": {
+                  "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"fix\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                },
+                "metadata": {
+                  "durationMs": 398
+                }
+              }
+            ],
+            "learningItems": 1,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_5895f818-13bb-486f-a132-6bbf2dabee8e",
+          "runtimeTraceId": "trace_4e796235-791d-47f4-976e-86df135979dc"
+        },
+        {
+          "nodeId": "fix1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-21T23:21:50.674Z",
+          "endedAt": "2026-12-21T23:21:51.281Z",
+          "input": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"fix\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}",
+          "output": {
+            "omegaCommand": {
+              "goto": "verify1",
+              "update": {
+                "id": "run_73ee8dc8-861f-4077-8cd3-052700573ece",
+                "agentId": "Fixer",
+                "sessionId": "session_97b9f2de-dd0b-4154-bbe7-78be6471aacf",
+                "traceId": "trace_5ab510b6-bbd6-48b6-acc9-b5f262dbfe14",
+                "content": "NC-001: verify",
+                "toolResults": [
+                  {
+                    "id": "9b95a7b7-f6fe-4842-8395-f77f79fd6242",
+                    "name": "run_Fixer",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_67744705-1ae6-4bde-a90a-7a9c8e8c9e6a\",\"action\":\"simulated edit already present\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 443
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-001 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_67744705-1ae6-4bde-a90a-7a9c8e8c9e6a\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              },
+              "payload": {
+                "verify1": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-001 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_67744705-1ae6-4bde-a90a-7a9c8e8c9e6a\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_73ee8dc8-861f-4077-8cd3-052700573ece",
+          "runtimeTraceId": "trace_5ab510b6-bbd6-48b6-acc9-b5f262dbfe14"
+        },
+        {
+          "nodeId": "verify1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-21T23:21:57.647Z",
+          "endedAt": "2026-12-21T23:21:59.660Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_67744705-1ae6-4bde-a90a-7a9c8e8c9e6a\",\"action\":\"simulated edit already present\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "plan2",
+              "update": {
+                "id": "run_95f8889e-baf2-4e2b-aeba-23321a2dcd22",
+                "agentId": "Verifier",
+                "sessionId": "session_02eed57a-e6aa-4fa2-89ba-7c86aefb2563",
+                "traceId": "trace_da5118e2-d6ce-4a92-9107-393f9198a5dd",
+                "content": "NC-001: plan",
+                "toolResults": [
+                  {
+                    "id": "634a12f1-af2c-4c66-a6e3-5bfc58fe5367",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"plan\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 1847
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Planner",
+                  "reason": "NC-001 (plan)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"plan\"}"
+                  }
+                }
+              },
+              "payload": {
+                "plan2": {
+                  "toAgentId": "Planner",
+                  "reason": "NC-001 (plan)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"plan\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_95f8889e-baf2-4e2b-aeba-23321a2dcd22",
+          "runtimeTraceId": "trace_da5118e2-d6ce-4a92-9107-393f9198a5dd"
+        },
+        {
+          "nodeId": "plan2",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-21T23:22:04.204Z",
+          "endedAt": "2026-12-21T23:22:04.354Z",
+          "input": {
+            "toAgentId": "Planner",
+            "reason": "NC-001 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"plan\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "baseline2",
+              "update": {
+                "id": "run_0cedddf5-312d-415b-85d3-8957e7abbd7b",
+                "agentId": "Planner",
+                "sessionId": "session_dbab269b-134c-47da-91e4-21c962b9638d",
+                "traceId": "trace_701820b9-1d5a-4181-b986-44f9883a988c",
+                "content": "NC-002: baseline",
+                "toolResults": [
+                  {
+                    "id": "6ac48790-3dbd-4603-b4e1-067666fa63a9",
+                    "name": "run_Planner",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 0
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-002 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+                  }
+                }
+              },
+              "payload": {
+                "baseline2": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-002 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_0cedddf5-312d-415b-85d3-8957e7abbd7b",
+          "runtimeTraceId": "trace_701820b9-1d5a-4181-b986-44f9883a988c"
+        },
+        {
+          "nodeId": "baseline2",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-21T23:22:09.916Z",
+          "endedAt": "2026-12-21T23:22:10.951Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "worktree2",
+              "update": {
+                "id": "run_a1407ba2-c90e-4ff8-b9f3-587379c188df",
+                "agentId": "Verifier",
+                "sessionId": "session_e0451b82-6c2d-48d1-866f-e73fe00b373a",
+                "traceId": "trace_6aa76604-a713-477a-adde-42652ed07df6",
+                "content": "NC-002: worktree",
+                "toolResults": [
+                  {
+                    "id": "215469b5-607a-43e4-b1fd-f088638a1ecd",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                    },
+                    "metadata": {
+                      "durationMs": 874
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-002 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                  }
+                }
+              },
+              "payload": {
+                "worktree2": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-002 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_a1407ba2-c90e-4ff8-b9f3-587379c188df",
+          "runtimeTraceId": "trace_6aa76604-a713-477a-adde-42652ed07df6"
+        },
+        {
+          "nodeId": "worktree2",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-21T23:22:16.061Z",
+          "endedAt": "2026-12-21T23:22:16.628Z",
+          "input": {
+            "toAgentId": "Fixer",
+            "reason": "NC-002 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+            }
+          },
+          "output": {
+            "id": "run_fd9873d0-c2c6-4735-96b5-d47fdbf71e84",
+            "agentId": "Fixer",
+            "sessionId": "session_fcd2bf51-b790-4465-8410-6a2b8b047214",
+            "traceId": "trace_c38d6af1-cfd0-4b83-a3ac-89f5a40f59f2",
+            "content": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"fix\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}",
+            "toolResults": [
+              {
+                "id": "39c97cbe-975b-4632-b44f-7eccc5bef99e",
+                "name": "run_Fixer",
+                "ok": true,
+                "content": {
+                  "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"fix\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                },
+                "metadata": {
+                  "durationMs": 392
+                }
+              }
+            ],
+            "learningItems": 1,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_fd9873d0-c2c6-4735-96b5-d47fdbf71e84",
+          "runtimeTraceId": "trace_c38d6af1-cfd0-4b83-a3ac-89f5a40f59f2"
+        },
+        {
+          "nodeId": "fix2",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 10,
+          "startedAt": "2026-12-21T23:22:21.766Z",
+          "endedAt": "2026-12-21T23:22:22.328Z",
+          "input": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"fix\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}",
+          "output": {
+            "omegaCommand": {
+              "goto": "verify2",
+              "update": {
+                "id": "run_15393525-62cd-4eb5-a978-8e423151e787",
+                "agentId": "Fixer",
+                "sessionId": "session_48ae2e01-e83d-4fcd-b113-98c87dae0cb8",
+                "traceId": "trace_d2c48f72-1b45-428f-a5f8-499f8a916bab",
+                "content": "NC-002: verify",
+                "toolResults": [
+                  {
+                    "id": "a388171f-a2df-4784-8697-7d13315d98a3",
+                    "name": "run_Fixer",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_c582a18d-53c8-4e8c-b00d-e06f7e6ee224\",\"action\":\"simulated edit already present\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 410
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-002 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_c582a18d-53c8-4e8c-b00d-e06f7e6ee224\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              },
+              "payload": {
+                "verify2": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-002 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_c582a18d-53c8-4e8c-b00d-e06f7e6ee224\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_15393525-62cd-4eb5-a978-8e423151e787",
+          "runtimeTraceId": "trace_d2c48f72-1b45-428f-a5f8-499f8a916bab"
+        },
+        {
+          "nodeId": "verify2",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 11,
+          "startedAt": "2026-12-21T23:22:28.928Z",
+          "endedAt": "2026-12-21T23:22:31.074Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_c582a18d-53c8-4e8c-b00d-e06f7e6ee224\",\"action\":\"simulated edit already present\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "plan3",
+              "update": {
+                "id": "run_fb47d7dd-0eb3-44d4-9d12-b2405fd9cba7",
+                "agentId": "Verifier",
+                "sessionId": "session_6cd98fb1-a8c5-4d2a-bdfa-ec99467eeda6",
+                "traceId": "trace_b111f2fd-8fb6-4426-8fb8-e364cc6a34ab",
+                "content": "NC-002: plan",
+                "toolResults": [
+                  {
+                    "id": "c1d2a2dd-0eed-4414-8e98-e38450c8edd1",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 1965
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Planner",
+                  "reason": "NC-002 (plan)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+                  }
+                }
+              },
+              "payload": {
+                "plan3": {
+                  "toAgentId": "Planner",
+                  "reason": "NC-002 (plan)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_fb47d7dd-0eb3-44d4-9d12-b2405fd9cba7",
+          "runtimeTraceId": "trace_b111f2fd-8fb6-4426-8fb8-e364cc6a34ab"
+        },
+        {
+          "nodeId": "plan3",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 12,
+          "startedAt": "2026-12-21T23:22:35.678Z",
+          "endedAt": "2026-12-21T23:22:35.838Z",
+          "input": {
+            "toAgentId": "Planner",
+            "reason": "NC-002 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "baseline3",
+              "update": {
+                "id": "run_653fec0f-a901-4cb7-95fe-cecd95cdfe5d",
+                "agentId": "Planner",
+                "sessionId": "session_a04769d5-b97f-4e2f-b60c-f37676f8cd3a",
+                "traceId": "trace_b2cf8f5b-a982-4447-b26f-a2ece359556b",
+                "content": "NC-003: baseline",
+                "toolResults": [
+                  {
+                    "id": "90610199-1624-459a-98d8-4cbf8017c044",
+                    "name": "run_Planner",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 0
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-003 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+                  }
+                }
+              },
+              "payload": {
+                "baseline3": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-003 (baseline)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_653fec0f-a901-4cb7-95fe-cecd95cdfe5d",
+          "runtimeTraceId": "trace_b2cf8f5b-a982-4447-b26f-a2ece359556b"
+        },
+        {
+          "nodeId": "baseline3",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 13,
+          "startedAt": "2026-12-21T23:22:41.267Z",
+          "endedAt": "2026-12-21T23:22:42.334Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "worktree3",
+              "update": {
+                "id": "run_7dd2f48e-6005-4b74-8ce3-c82eebaf5fc1",
+                "agentId": "Verifier",
+                "sessionId": "session_8018955d-6325-40b6-86d4-2806543ba0ca",
+                "traceId": "trace_813ee881-4ecb-4f05-9002-bfb154d892f6",
+                "content": "NC-003: worktree",
+                "toolResults": [
+                  {
+                    "id": "003c43f1-9300-4b9f-8aab-b8ec50792308",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                    },
+                    "metadata": {
+                      "durationMs": 908
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-003 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                  }
+                }
+              },
+              "payload": {
+                "worktree3": {
+                  "toAgentId": "Fixer",
+                  "reason": "NC-003 (worktree)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_7dd2f48e-6005-4b74-8ce3-c82eebaf5fc1",
+          "runtimeTraceId": "trace_813ee881-4ecb-4f05-9002-bfb154d892f6"
+        },
+        {
+          "nodeId": "worktree3",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 14,
+          "startedAt": "2026-12-21T23:22:47.456Z",
+          "endedAt": "2026-12-21T23:22:48.034Z",
+          "input": {
+            "toAgentId": "Fixer",
+            "reason": "NC-003 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+            }
+          },
+          "output": {
+            "id": "run_d23c4ce8-9115-4afe-9c15-23c5480e59a6",
+            "agentId": "Fixer",
+            "sessionId": "session_abf5fe15-9878-44c0-9b33-894cd40ef730",
+            "traceId": "trace_b6fc6988-ce48-421f-83ae-bc8ea3cecd6f",
+            "content": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"fix\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}",
+            "toolResults": [
+              {
+                "id": "c33563e2-08bb-461c-bdfa-a6a1504860db",
+                "name": "run_Fixer",
+                "ok": true,
+                "content": {
+                  "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"fix\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+                },
+                "metadata": {
+                  "durationMs": 415
+                }
+              }
+            ],
+            "learningItems": 1,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_d23c4ce8-9115-4afe-9c15-23c5480e59a6",
+          "runtimeTraceId": "trace_b6fc6988-ce48-421f-83ae-bc8ea3cecd6f"
+        },
+        {
+          "nodeId": "fix3",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 15,
+          "startedAt": "2026-12-21T23:22:53.068Z",
+          "endedAt": "2026-12-21T23:22:53.661Z",
+          "input": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"fix\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}",
+          "output": {
+            "omegaCommand": {
+              "goto": "verify3",
+              "update": {
+                "id": "run_cf169c59-de52-483b-b620-f613c75ba9e7",
+                "agentId": "Fixer",
+                "sessionId": "session_69ccab5a-3b46-4c17-84e5-b39a6c1a4e48",
+                "traceId": "trace_a537942d-e20b-4b88-b92d-7ec7f87a9fe2",
+                "content": "NC-003: verify",
+                "toolResults": [
+                  {
+                    "id": "ab69afba-186b-47d5-85f3-c9acaa9766f9",
+                    "name": "run_Fixer",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_60aa43de-6090-4643-a690-a3f306c36b62\",\"action\":\"simulated edit already present\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 434
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-003 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_60aa43de-6090-4643-a690-a3f306c36b62\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              },
+              "payload": {
+                "verify3": {
+                  "toAgentId": "Verifier",
+                  "reason": "NC-003 (verify)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_60aa43de-6090-4643-a690-a3f306c36b62\",\"action\":\"simulated edit already present\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_cf169c59-de52-483b-b620-f613c75ba9e7",
+          "runtimeTraceId": "trace_a537942d-e20b-4b88-b92d-7ec7f87a9fe2"
+        },
+        {
+          "nodeId": "verify3",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 16,
+          "startedAt": "2026-12-21T23:23:00.428Z",
+          "endedAt": "2026-12-21T23:23:02.579Z",
+          "input": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_60aa43de-6090-4643-a690-a3f306c36b62\",\"action\":\"simulated edit already present\"}"
+            }
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "report",
+              "update": {
+                "id": "run_f08be02d-285c-4722-84d5-b91f5f47e4f3",
+                "agentId": "Verifier",
+                "sessionId": "session_3c1c667c-ef7f-4685-a8c1-1ed6c9ed4d7f",
+                "traceId": "trace_f599ab25-14ee-4a49-b558-d93cfebb1260",
+                "content": "NC-003: report",
+                "toolResults": [
+                  {
+                    "id": "104ce9cb-4ac5-41d0-ab3f-8b4e190728d7",
+                    "name": "run_Verifier",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+                    },
+                    "metadata": {
+                      "durationMs": 1985
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Reporter",
+                  "reason": "NC-003 (report)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+                  }
+                }
+              },
+              "payload": {
+                "report": {
+                  "toAgentId": "Reporter",
+                  "reason": "NC-003 (report)",
+                  "payload": {
+                    "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_f08be02d-285c-4722-84d5-b91f5f47e4f3",
+          "runtimeTraceId": "trace_f599ab25-14ee-4a49-b558-d93cfebb1260"
+        },
+        {
+          "nodeId": "report",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 17,
+          "startedAt": "2026-12-21T23:23:07.304Z",
+          "endedAt": "2026-12-21T23:23:07.481Z",
+          "input": {
+            "toAgentId": "Reporter",
+            "reason": "NC-003 (report)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+            }
+          },
+          "output": {
+            "id": "run_672682ea-695f-4986-b7ab-33a846929fb0",
+            "agentId": "Reporter",
+            "sessionId": "session_4f938dbc-5367-457f-a9e4-2e126294cfc0",
+            "traceId": "trace_2ad201d5-02f9-4591-841c-69d893fd6c55",
+            "content": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}",
+            "toolResults": [
+              {
+                "id": "665d514c-78a0-4515-90ea-4dc1c531470b",
+                "name": "run_Reporter",
+                "ok": true,
+                "content": {
+                  "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+                },
+                "metadata": {
+                  "durationMs": 14
+                }
+              }
+            ],
+            "learningItems": 1,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_672682ea-695f-4986-b7ab-33a846929fb0",
+          "runtimeTraceId": "trace_2ad201d5-02f9-4591-841c-69d893fd6c55"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 18,
+          "startedAt": "2026-12-21T23:23:12.068Z",
+          "endedAt": "2026-12-21T23:23:12.073Z",
+          "input": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}",
+          "output": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+        }
+      ],
+      "commandPayloads": {
+        "plan1": {
+          "baseline1": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"baseline\",\"completed\":[],\"issue\":\"NC-001\"}"
+            }
+          }
+        },
+        "baseline1": {
+          "worktree1": {
+            "toAgentId": "Fixer",
+            "reason": "NC-001 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"worktree\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+            }
+          }
+        },
+        "fix1": {
+          "verify1": {
+            "toAgentId": "Verifier",
+            "reason": "NC-001 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"phase\":\"verify\",\"completed\":[],\"issue\":\"NC-001\",\"before\":{\"elapsedMs\":162,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 1.1279\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.1176\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0618\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.1013\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.114\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 69.413\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[162,429],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_67744705-1ae6-4bde-a90a-7a9c8e8c9e6a\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify1": {
+          "plan2": {
+            "toAgentId": "Planner",
+            "reason": "NC-001 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"plan\"}"
+            }
+          }
+        },
+        "plan2": {
+          "baseline2": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"baseline\",\"issue\":\"NC-002\"}"
+            }
+          }
+        },
+        "baseline2": {
+          "worktree2": {
+            "toAgentId": "Fixer",
+            "reason": "NC-002 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"worktree\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+            }
+          }
+        },
+        "fix2": {
+          "verify2": {
+            "toAgentId": "Verifier",
+            "reason": "NC-002 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"verify\",\"issue\":\"NC-002\",\"before\":{\"elapsedMs\":138,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7764\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0818\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0478\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0708\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0812\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 47.0718\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[138,411],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_c582a18d-53c8-4e8c-b00d-e06f7e6ee224\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify2": {
+          "plan3": {
+            "toAgentId": "Planner",
+            "reason": "NC-002 (plan)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"plan\"}"
+            }
+          }
+        },
+        "plan3": {
+          "baseline3": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (baseline)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"baseline\",\"issue\":\"NC-003\"}"
+            }
+          }
+        },
+        "baseline3": {
+          "worktree3": {
+            "toAgentId": "Fixer",
+            "reason": "NC-003 (worktree)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"worktree\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}}}"
+            }
+          }
+        },
+        "fix3": {
+          "verify3": {
+            "toAgentId": "Verifier",
+            "reason": "NC-003 (verify)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"}],\"phase\":\"verify\",\"issue\":\"NC-003\",\"before\":{\"elapsedMs\":151,\"coverage\":{\"sample.test.ts\":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18],\"active.ts\":[1,2,3],\"admission.ts\":[1,2,3],\"greeting.ts\":[1,2,3,4]},\"raw\":{\"stdout\":\"TAP version 13\\n# Subtest: active preserves both boolean values\\nok 1 - active preserves both boolean values\\n  ---\\n  duration_ms: 0.7823\\n  type: 'test'\\n  ...\\n# Subtest: admission includes age 18\\nok 2 - admission includes age 18\\n  ---\\n  duration_ms: 0.0938\\n  type: 'test'\\n  ...\\n# Subtest: admission rejects minors\\nok 3 - admission rejects minors\\n  ---\\n  duration_ms: 0.0485\\n  type: 'test'\\n  ...\\n# Subtest: admission includes adults\\nok 4 - admission includes adults\\n  ---\\n  duration_ms: 0.0725\\n  type: 'test'\\n  ...\\n# Subtest: greeting includes the name\\nok 5 - greeting includes the name\\n  ---\\n  duration_ms: 0.0803\\n  type: 'test'\\n  ...\\n1..5\\n# tests 5\\n# suites 0\\n# pass 5\\n# fail 0\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 49.7012\\n\",\"stderr\":\"\",\"status\":0},\"names\":[\"active preserves both boolean values\",\"admission includes age 18\",\"admission rejects minors\",\"admission includes adults\",\"greeting includes the name\"],\"passed\":5,\"failed\":[],\"ok\":true,\"baselineMs\":[151,417],\"observations\":{\"[\\\"active.ts\\\",\\\"isActive\\\"]\":[\"/w9BAVQkAAE=\",\"/w9BAUYkAAE=\"],\"[\\\"admission.ts\\\",\\\"admitted\\\"]\":[\"/w9BAUkkJAAB\",\"/w9BAUkiJAAB\",\"/w9BAUkmJAAB\",\"/w9BAUk8JAAB\",\"/w9BAUlkJAAB\",\"/w9BAUmgASQAAQ==\",\"/w9BAUnIASQAAQ==\"],\"[\\\"greeting.ts\\\",\\\"greet\\\"]\":[\"/w9BASIDQWRhJAAB\",\"/w9BASIAJAAB\",\"/w9BASIFR3JhY2UkAAE=\",\"/w9BAWMCTmckAAE=\"]}},\"session\":\"subagent_session_60aa43de-6090-4643-a690-a3f306c36b62\",\"action\":\"simulated edit already present\"}"
+            }
+          }
+        },
+        "verify3": {
+          "report": {
+            "toAgentId": "Reporter",
+            "reason": "NC-003 (report)",
+            "payload": {
+              "packet": "{\"base\":\"4dd9bb00fc08aef9f55b79c943af8327344698c9\",\"completed\":[{\"id\":\"NC-001\",\"branch\":\"night-crew/NC-001\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"},{\"id\":\"NC-002\",\"branch\":\"night-crew/NC-002\",\"status\":\"rejected\",\"reason\":\"Post-fix tests failed or incomplete: admission includes age 18\"},{\"id\":\"NC-003\",\"branch\":\"night-crew/NC-003\",\"status\":\"accepted\",\"reason\":\"5/5 tests passed; rule cleared; 2 changed lines; executable lines covered\"}],\"phase\":\"report\"}"
+            }
+          }
+        }
+      }
+    },
+    "graphFingerprint": "3aadc7ef1fb654f087c28c176cd4c3dff3aa1e9c036520ccb103a40a19201a65"
+  }
+}

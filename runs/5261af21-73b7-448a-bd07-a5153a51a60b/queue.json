@@ -1,0 +1,232 @@
+{
+  "id": "5261af21-73b7-448a-bd07-a5153a51a60b",
+  "started": "2026-12-21T23:27:10.117Z",
+  "limits": {
+    "sources": {
+      "MAX_ISSUES": "process.env",
+      "MAX_FIXES": "process.env",
+      "MAX_RETRIES": "default",
+      "FIXER_TIMEOUT_MS": "default",
+      "TEST_TIMEOUT_MS": "default",
+      "NIGHT_TIMEOUT_MS": "process.env"
+    },
+    "maxIssues": 6,
+    "maxFixes": 6,
+    "maxRetries": 2,
+    "fixerTimeout": 60000,
+    "testTimeout": 90000,
+    "nightTimeout": 1800000
+  },
+  "targets": [
+    {
+      "name": "css-tree",
+      "target": {
+        "path": "D:\\my-night-shift\\.night\\targets\\css-tree",
+        "revision": "f8980154f79110833bf56c391cd45fe5f9205752",
+        "sourceDirs": [
+          "lib"
+        ],
+        "install": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "test": [
+          "node",
+          "lib/__tests/*.js",
+          "lib/__tests/helpers/setup.js"
+        ],
+        "reporter": "mocha",
+        "checks": {
+          "lint": [
+            "npm",
+            "run",
+            "lint"
+          ],
+          "build": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "allowedRules": [
+          "S1488",
+          "S1066",
+          "S1854",
+          "S1871",
+          "S4624",
+          "S1121"
+        ],
+        "diffBudget": 40
+      }
+    },
+    {
+      "name": "decimal",
+      "target": {
+        "path": "D:\\my-night-shift\\.night\\targets\\decimal.js",
+        "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+        "sourceDirs": [
+          "decimal.js"
+        ],
+        "install": [
+          "npm",
+          "install",
+          "--ignore-scripts",
+          "--package-lock=false",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "test": [
+          "node",
+          "test/test.js"
+        ],
+        "reporter": "group-counts",
+        "checks": {
+          "syntax": [
+            "node",
+            "--check",
+            "decimal.js"
+          ]
+        },
+        "allowedRules": [
+          "S1264",
+          "S1940",
+          "S1854",
+          "S1121"
+        ],
+        "diffBudget": 40
+      }
+    },
+    {
+      "name": "fast-xml-parser",
+      "target": {
+        "path": "D:\\my-night-shift\\.night\\targets\\fast-xml-parser",
+        "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+        "sourceDirs": [
+          "src"
+        ],
+        "install": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "test": [
+          "node",
+          "node_modules/jasmine/bin/jasmine.js",
+          "spec/*spec.js"
+        ],
+        "reporter": "jasmine",
+        "checks": {
+          "typecheck": [
+            "npm",
+            "run",
+            "test-types"
+          ],
+          "lint": [
+            "node",
+            "node_modules/eslint/bin/eslint.js",
+            "src",
+            "--parser-options",
+            "{\"ecmaVersion\":2022}",
+            "--format",
+            "json"
+          ],
+          "build": [
+            "npm",
+            "run",
+            "bundle"
+          ]
+        },
+        "allowedRules": [
+          "S1128",
+          "S1066",
+          "S1854",
+          "S3626",
+          "S1481",
+          "S1126",
+          "S1488",
+          "S1871",
+          "S6353",
+          "S6035",
+          "S3723"
+        ],
+        "diffBudget": 40
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "batches": [
+        {
+          "name": "css-tree",
+          "revision": "f8980154f79110833bf56c391cd45fe5f9205752",
+          "id": "92afe2b8-6471-4da5-a0c2-cf9fd547379d",
+          "completed": [
+            {
+              "id": "local-62618a5ecf41f4a1",
+              "branch": "night-crew/local-62618a5ecf41f4a1",
+              "status": "accepted",
+              "reason": "16725/16725 tests passed; rule cleared; 7 changed lines; executable lines covered"
+            },
+            {
+              "id": "local-642aa7d4ccb5f0a7",
+              "branch": "night-crew/local-642aa7d4ccb5f0a7",
+              "status": "accepted",
+              "reason": "16725/16725 tests passed; rule cleared; 7 changed lines; executable lines covered"
+            },
+            {
+              "id": "local-7fe374fd170bc1bf",
+              "branch": "",
+              "status": "needs-human",
+              "reason": "not proven by tests: {\"before\":[8],\"after\":[7]}"
+            }
+          ]
+        },
+        {
+          "name": "decimal",
+          "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+          "id": "412ecd30-a016-4807-83cd-22988498da0d",
+          "completed": [
+            {
+              "id": "local-49ecce682e1a1a8f",
+              "branch": "",
+              "status": "needs-human",
+              "reason": "behaviour identity not proven: <anonymous>, taylorSeries"
+            }
+          ]
+        },
+        {
+          "name": "fast-xml-parser",
+          "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+          "id": "1d403d73-110c-4c69-a071-c510d1c756d1",
+          "completed": [
+            {
+              "id": "local-48e81075f3541c79",
+              "branch": "",
+              "status": "needs-human",
+              "reason": "behaviour identity not proven: module scope"
+            },
+            {
+              "id": "local-3d18fc60b376b6e7",
+              "branch": "night-crew/local-3d18fc60b376b6e7",
+              "status": "accepted",
+              "reason": "341/341 tests passed; rule cleared; 8 changed lines; executable lines covered"
+            }
+          ]
+        }
+      ],
+      "pacing": {
+        "anchor": 1797895708940,
+        "slots": 6
+      },
+      "allocated": true,
+      "finished": true
+    }
+  ],
+  "smoke": "de203d25-ecd1-41b8-8a22-d06e73960875",
+  "once": false
+}

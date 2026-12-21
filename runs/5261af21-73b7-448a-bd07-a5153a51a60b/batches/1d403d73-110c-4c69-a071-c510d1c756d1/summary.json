@@ -1,0 +1,16 @@
+{
+  "completed": [
+    {
+      "id": "local-48e81075f3541c79",
+      "branch": "",
+      "status": "needs-human",
+      "reason": "behaviour identity not proven: module scope"
+    },
+    {
+      "id": "local-3d18fc60b376b6e7",
+      "branch": "night-crew/local-3d18fc60b376b6e7",
+      "status": "accepted",
+      "reason": "341/341 tests passed; rule cleared; 8 changed lines; executable lines covered"
+    }
+  ]
+}
