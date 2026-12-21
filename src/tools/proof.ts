@@ -92,7 +92,7 @@ export function reviewPatch(review: Review): Outcome {
     check('Integrity', scope() ?? (diff() === result.diff ? undefined : 'Patch changed during verification'));
     if (!result.reason) {
       result.status = 'accepted';
-      result.reason = `${after.passed}/${before.names.length} tests passed; rule cleared; ${size} changed lines covered`;
+      result.reason = `${after.passed}/${before.passed} tests passed; rule cleared; ${size} changed lines covered`;
     }
   } catch (error) {
     check('Evidence', String(error), undefined, true);

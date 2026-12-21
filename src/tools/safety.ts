@@ -48,7 +48,7 @@ export function protectedPath(file: string, allowed?: string[]) {
   if (!/^[\w./-]+\.[cm]?[jt]sx?$/i.test(file) || segments.some(s => !s || s.startsWith('.'))) return true;
   const blocked = new Set(['test', 'tests', 'spec', 'specs', 'fixture', 'fixtures', 'example', 'examples', 'coverage',
     'node_modules', 'dist', 'vendor', 'build', 'generated', 'ci', 'scripts', 'doc', 'docs', 'benchmark', 'benchmarks', 'config']);
-  if (segments.some(s => blocked.has(s.toLowerCase()) || /^__\w+__$/.test(s))) return true;
+  if (segments.some(s => blocked.has(s.toLowerCase()) || /^__\w+$/.test(s))) return true;
   if (file.split(/[./_-]/).some(s => /^(test|spec|config|lock|generated|min|bundle|package|gulpfile|gruntfile|jest|webpack)$/i.test(s))) return true;
   if (/\.d\.[cm]?ts$/i.test(file)) return true;
   return allowed !== undefined && !allowed.includes(file);

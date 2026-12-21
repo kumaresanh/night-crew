@@ -1,0 +1,161 @@
+{
+  "name": "fast-xml-parser",
+  "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+  "started": "2026-12-21T17:59:12.846Z",
+  "source": "Local SonarJS (no Cloud project configured)",
+  "elapsedMs": 10240,
+  "passed": 341,
+  "groups": 341,
+  "pending": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "typecheck",
+      "detail": "pass"
+    },
+    {
+      "name": "lint",
+      "detail": "pre-existing failure: lint: exit 1; see raw output"
+    },
+    {
+      "name": "build",
+      "detail": "pass"
+    }
+  ],
+  "rules": {
+    "S1128": 2,
+    "S1066": 2,
+    "S1854": 2,
+    "S3723": 15
+  },
+  "nonFormatting": 6,
+  "distinctFiles": 3,
+  "eligible": [
+    {
+      "id": "local-0e9dc7a6b6f8f541",
+      "rule": "S1128",
+      "file": "src/xmlparser/OptionsBuilder.js",
+      "line": 2
+    },
+    {
+      "id": "local-48e81075f3541c79",
+      "rule": "S1128",
+      "file": "src/xmlparser/OptionsBuilder.js",
+      "line": 2
+    },
+    {
+      "id": "local-3d18fc60b376b6e7",
+      "rule": "S1066",
+      "file": "src/validator.js",
+      "line": 293
+    },
+    {
+      "id": "local-9fb6f3cfa6b52f3a",
+      "rule": "S1066",
+      "file": "src/xmlparser/OrderedObjParser.js",
+      "line": 459
+    },
+    {
+      "id": "local-40fd66dc221a9472",
+      "rule": "S1854",
+      "file": "src/xmlparser/OrderedObjParser.js",
+      "line": 336
+    },
+    {
+      "id": "local-41b3c044c4921da3",
+      "rule": "S1854",
+      "file": "src/xmlparser/OrderedObjParser.js",
+      "line": 511
+    },
+    {
+      "id": "local-1a242a35391361db",
+      "rule": "S3723",
+      "file": "src/xmlparser/DocTypeReader.js",
+      "line": 148
+    },
+    {
+      "id": "local-3c16407ce44a10d4",
+      "rule": "S3723",
+      "file": "src/xmlparser/DocTypeReader.js",
+      "line": 279
+    },
+    {
+      "id": "local-57746a23d77a089c",
+      "rule": "S3723",
+      "file": "src/xmlparser/OptionsBuilder.js",
+      "line": 29
+    },
+    {
+      "id": "local-5a764d3fc3b1a65f",
+      "rule": "S3723",
+      "file": "src/xmlparser/OptionsBuilder.js",
+      "line": 75
+    },
+    {
+      "id": "local-5bd08e85077098e5",
+      "rule": "S3723",
+      "file": "src/validator.js",
+      "line": 510
+    },
+    {
+      "id": "local-5ce01f07ea22d39a",
+      "rule": "S3723",
+      "file": "src/util.js",
+      "line": 58
+    },
+    {
+      "id": "local-6a792e0d588b64ef",
+      "rule": "S3723",
+      "file": "src/validator.js",
+      "line": 7
+    },
+    {
+      "id": "local-6e844b0203c908d3",
+      "rule": "S3723",
+      "file": "src/xmlparser/OrderedObjParser.js",
+      "line": 819
+    },
+    {
+      "id": "local-7bb1c82b7c246ba8",
+      "rule": "S3723",
+      "file": "src/fxp.js",
+      "line": 13
+    },
+    {
+      "id": "local-a16128ee191e7053",
+      "rule": "S3723",
+      "file": "src/fxp.js",
+      "line": 8
+    },
+    {
+      "id": "local-b5af3e16b8735ec5",
+      "rule": "S3723",
+      "file": "src/xmlparser/OptionsBuilder.js",
+      "line": 57
+    },
+    {
+      "id": "local-bc3d317f88e25174",
+      "rule": "S3723",
+      "file": "src/xmlparser/OptionsBuilder.js",
+      "line": 135
+    },
+    {
+      "id": "local-c52e45eacff830d6",
+      "rule": "S3723",
+      "file": "src/xmlparser/node2json.js",
+      "line": 59
+    },
+    {
+      "id": "local-cf798a5745cba422",
+      "rule": "S3723",
+      "file": "src/validator.js",
+      "line": 308
+    },
+    {
+      "id": "local-e4ca9190de5ab3f9",
+      "rule": "S3723",
+      "file": "src/xmlparser/OptionsBuilder.js",
+      "line": 81
+    }
+  ]
+}

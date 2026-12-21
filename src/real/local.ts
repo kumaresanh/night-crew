@@ -1,3 +1,4 @@
+import ts from 'typescript';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -24,6 +25,26 @@ export function diagnostics(plugin: Plugin, file: string, messages: Diagnostic[]
   });
 }
 
+// Extracting an assignment across a short circuit or a property lookup can change evaluation order.
+// Only consider the first argument of a direct return call, with a simple identifier on each side.
+function directAssignments(file: string, text: string) {
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest);
+  const locations = new Set<string>();
+  function visit(node: ts.Node) {
+    const call = ts.isReturnStatement(node) && node.expression;
+    if (call && ts.isCallExpression(call) && ts.isIdentifier(call.expression) && !call.questionDotToken) {
+      const first = call.arguments[0];
+      if (first && ts.isBinaryExpression(first) && first.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(first.left)) {
+        const pos = source.getLineAndCharacterOfPosition(first.operatorToken.getStart(source));
+        locations.add(`${pos.line + 1}:${pos.character + 1}`);
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(source);
+  return locations;
+}
+
 // Linter.verify uses our own flat config; no target plugins, ignore files or inline directives.
 export class LocalSonarJsSource implements IssueSource {
   private readonly plugin: Plugin = tools('eslint-plugin-sonarjs');
@@ -41,7 +62,14 @@ export class LocalSonarJsSource implements IssueSource {
         'sonarjs/prefer-immediate-return': 'warn', 'sonarjs/no-collapsible-if': 'warn',
         'sonarjs/enforce-trailing-comma': ['warn', 'always-multiline'] } };
     const messages = this.linter.verify(text, [config], { filename: file, allowInlineConfig: false });
-    return diagnostics(this.plugin, file, messages);
+    const findings = diagnostics(this.plugin, file, messages);
+    let direct: Set<string> | undefined;
+    findings.forEach((issue, index) => {
+      if (issue.rule !== 'S1121') return;
+      direct ??= directAssignments(file, text);
+      if (!direct.has(`${issue.line}:${messages[index].column}`)) issue.unsafe = 'Assignment order needs review';
+    });
+    return findings;
   }
 
   async issues() {

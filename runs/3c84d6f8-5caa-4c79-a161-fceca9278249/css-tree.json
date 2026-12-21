@@ -1,0 +1,104 @@
+{
+  "name": "css-tree",
+  "revision": "f8980154f79110833bf56c391cd45fe5f9205752",
+  "started": "2026-12-21T17:58:47.032Z",
+  "source": "Local SonarJS (no Cloud project configured)",
+  "elapsedMs": 2015,
+  "passed": 16725,
+  "groups": 16725,
+  "pending": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "lint",
+      "detail": "pass"
+    },
+    {
+      "name": "build",
+      "detail": "pass"
+    }
+  ],
+  "rules": {
+    "S1488": 1,
+    "S1066": 8,
+    "S1854": 1,
+    "S1871": 1,
+    "S4624": 1
+  },
+  "nonFormatting": 12,
+  "distinctFiles": 11,
+  "eligible": [
+    {
+      "id": "local-2ead47d79c2b79e9",
+      "rule": "S1488",
+      "file": "lib/parser/SyntaxError.js",
+      "line": 53
+    },
+    {
+      "id": "local-13f044e7a6a931a6",
+      "rule": "S1066",
+      "file": "lib/utils/names.js",
+      "line": 20
+    },
+    {
+      "id": "local-30f4b683c3a9703e",
+      "rule": "S1066",
+      "file": "lib/lexer/match.js",
+      "line": 222
+    },
+    {
+      "id": "local-5001b543686e2663",
+      "rule": "S1066",
+      "file": "lib/tokenizer/TokenStream.js",
+      "line": 172
+    },
+    {
+      "id": "local-62618a5ecf41f4a1",
+      "rule": "S1066",
+      "file": "lib/walker/create.js",
+      "line": 179
+    },
+    {
+      "id": "local-642aa7d4ccb5f0a7",
+      "rule": "S1066",
+      "file": "lib/lexer/Lexer.js",
+      "line": 293
+    },
+    {
+      "id": "local-7fe374fd170bc1bf",
+      "rule": "S1066",
+      "file": "lib/syntax/node/Raw.js",
+      "line": 4
+    },
+    {
+      "id": "local-dbb8386a525819f9",
+      "rule": "S1066",
+      "file": "lib/tokenizer/TokenStream.js",
+      "line": 150
+    },
+    {
+      "id": "local-e7ee0419802b74c0",
+      "rule": "S1066",
+      "file": "lib/lexer/generic.js",
+      "line": 550
+    },
+    {
+      "id": "local-77bc1216932e823d",
+      "rule": "S1854",
+      "file": "lib/syntax/node/Nth.js",
+      "line": 13
+    },
+    {
+      "id": "local-7d9d0650dbff0599",
+      "rule": "S1871",
+      "file": "lib/tokenizer/index.js",
+      "line": 363
+    },
+    {
+      "id": "local-b3a7524747f30aaf",
+      "rule": "S4624",
+      "file": "lib/parser/create.js",
+      "line": 223
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import type { Issue } from './cloud.js';
 import type { Coverage } from '../tools/coverage.js';
 
 export type Target = {
-  path: string; revision: string; install: string[]; test: string[]; reporter: 'jasmine' | 'node-tap';
+  path: string; revision: string; install: string[]; test: string[]; reporter: 'jasmine' | 'node-tap' | 'mocha' | 'group-counts';
   checks: Record<string, string[]>; allowedRules: string[]; allowedFiles?: string[];
   project?: string; diffBudget: number; sourceDirs?: string[];
 };
@@ -22,7 +22,7 @@ export function loadTarget(name: string): Target {
   if (!/^[\w-]+$/.test(name)) throw new Error('Expected a target name');
   const target: Target = JSON.parse(readFileSync(resolve('targets', `${name}.json`), 'utf8'));
   if (!target.path || !/^[a-f0-9]{40}$/.test(target.revision) || !command(target.install) ||
-      !command(target.test) || !['jasmine', 'node-tap'].includes(target.reporter) || !target.checks ||
+      !command(target.test) || !['jasmine', 'node-tap', 'mocha', 'group-counts'].includes(target.reporter) || !target.checks ||
       !Object.values(target.checks).every(command) || !command(target.allowedRules) ||
       (target.allowedFiles && !command(target.allowedFiles)) || !Number.isSafeInteger(target.diffBudget) || target.diffBudget < 1) {
     throw new Error('Invalid target configuration');
@@ -31,27 +31,36 @@ export function loadTarget(name: string): Target {
 }
 
 // Explicit, conservative subset: redundant wrappers, duplicate syntax and dead declarations.
-const safety = ['S1110', 'S1125', 'S1488', 'S3626', 'S1126', 'S1940', 'S4165', 'S1128', 'S1066', 'S1854', 'S1481', 'S3723'];
+export const safety = ['S1125', 'S1488', 'S3626', 'S1126', 'S1940', 'S4165', 'S1128', 'S1066', 'S1854', 'S1481',
+  'S1264', 'S1871', 'S2737', 'S4624', 'S6353', 'S6397', 'S6035', 'S6326', 'S1121', 'S1110', 'S3723'];
+export const formatting = (rule: string) => rule === 'S3723' || rule === 'S1110';
 const severity = ['MAJOR', 'MINOR', 'INFO'];
 
 function skip(issue: Issue, target: Target, coverage: Coverage) {
   if (issue.unsafe) return issue.unsafe;
+  if (issue.rule === 'S1121' && issue.source !== 'local') return 'Unverified assignment order';
   if (!/^[\w-]{1,90}$/.test(issue.id)) return 'Unsafe issue key';
   if (!safety.includes(issue.rule) || !target.allowedRules.includes(issue.rule)) return 'Not an allowed low-risk smell';
   if (!severity.includes(issue.severity)) return 'Severity requires human review';
-  if (target.sourceDirs && !target.sourceDirs.some(dir => issue.file.startsWith(`${dir}/`))) return 'Outside source directories';
+  if (target.sourceDirs && !target.sourceDirs.some(dir => issue.file === dir || issue.file.startsWith(`${dir}/`))) return 'Outside source directories';
   if (protectedPath(issue.file, target.allowedFiles)) return 'Protected or out-of-scope file';
   if (!coverage[issue.file]?.includes(issue.line)) return 'Issue line not exercised by tests';
 }
 
 export function plan(issues: Issue[], target: Target, coverage: Coverage, limit: number) {
   const files = new Set<string>();
+  let style = 0;
   const score = (issue: Issue) => 10 * safety.indexOf(issue.rule) + severity.indexOf(issue.severity);
   return [...issues].sort((a, b) => score(a) - score(b) || a.id.localeCompare(b.id)).map(issue => {
-    let reason = skip(issue, target, coverage);
+    const excluded = skip(issue, target, coverage);
+    let reason = excluded;
     if (!reason && files.has(issue.file)) reason = 'One issue per file';
     if (!reason && files.size >= limit) reason = 'Night issue cap';
-    if (!reason) files.add(issue.file);
-    return { issue, chosen: !reason, reason: reason ?? `Covered, allowed ${issue.rule}; safety/value rank ${score(issue)}` };
+    if (!reason && formatting(issue.rule) && style >= 2) reason = 'Formatting cap';
+    if (!reason) {
+      files.add(issue.file);
+      if (formatting(issue.rule)) style++;
+    }
+    return { issue, eligible: !excluded, chosen: !reason, reason: reason ?? `Covered, allowed ${issue.rule}; safety/value rank ${score(issue)}` };
   });
 }

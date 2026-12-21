@@ -1,0 +1,11 @@
+{
+  "path": ".night/targets/decimal.js",
+  "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+  "sourceDirs": ["decimal.js"],
+  "install": ["npm", "install", "--ignore-scripts", "--package-lock=false", "--no-audit", "--no-fund"],
+  "test": ["node", "test/test.js"],
+  "reporter": "group-counts",
+  "checks": { "syntax": ["node", "--check", "decimal.js"] },
+  "allowedRules": ["S1264", "S1940", "S1854", "S1121"],
+  "diffBudget": 40
+}

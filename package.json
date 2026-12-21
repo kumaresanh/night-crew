@@ -8,6 +8,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test --test-concurrency=2 --test-reporter=spec dist/tests/*.test.js",
+    "qualify": "npm run build && node dist/src/checks/qualify.js",
     "night": "npm run build && node dist/src/index.js night",
     "smoke": "npm run build && node dist/src/checks/smoke.js",
     "demo": "npm run build && node dist/src/index.js demo",

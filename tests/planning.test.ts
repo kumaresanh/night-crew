@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join, resolve } from 'node:path';
+import test from 'node:test';
+import { groupCounts } from '../src/real/commands.js';
+import { LocalSonarJsSource } from '../src/real/local.js';
+import { plan, safety, loadTarget } from '../src/real/target.js';
+import { testDir } from './sample.js';
+
+test('every allowed rule exists as a SonarJS suggestion; all target settings are reviewed', () => {
+  const plugin = createRequire(resolve('tools/sonar/package.json'))('eslint-plugin-sonarjs');
+  const rules = Object.values<{ meta: { type: string; docs: { url: string } } }>(plugin.rules);
+  const suggestions = rules.filter(r => r.meta.type === 'suggestion').map(r => r.meta.docs.url.match(/S\d+/)?.[0]);
+  for (const rule of safety) assert.ok(suggestions.includes(rule), rule);
+  for (const target of ['decimal', 'css-tree', 'fast-xml-parser']) {
+    for (const rule of loadTarget(target).allowedRules) assert.ok(safety.includes(rule));
+  }
+});
+
+test('formatting comes last and cannot consume more than two slots', () => {
+  const target = loadTarget('fast-xml-parser');
+  const issues = ['S3723', 'S3723', 'S3723', 'S1066', 'S1854'].map((rule, i) => ({
+    id: `id${i}`, file: `src/a${i}.js`, rule, message: 'test', severity: 'MINOR', source: 'local' as const, line: 1,
+  }));
+  const coverage = Object.fromEntries(issues.map(i => [i.file, [1]]));
+  const decisions = plan(issues, target, coverage, 8);
+  assert.deepEqual(decisions.filter(d => d.chosen).map(d => d.issue.rule), ['S1066', 'S1854', 'S3723', 'S3723']);
+  assert.equal(decisions.at(-1)?.reason, 'Formatting cap');
+});
+
+test('assignment extraction is limited to the first argument in a direct return call', t => {
+  const root = testDir(t);
+  writeFileSync(join(root, 'a.js'), `function f(x) { return g(x = Number(x), x); }
+function h(x) { return g(false, x = Number(x)); }`);
+  const assignments = new LocalSonarJsSource(root).scan('a.js').filter(i => i.rule === 'S1121');
+  assert.equal(assignments.length, 2);
+  assert.ok(!assignments[0].unsafe && assignments[1].unsafe);
+});
+
+test('named group counts require a complete matching assertion inventory', () => {
+  const stdout = ' Testing sqrt... 10 of 10 tests passed in 3 ms\n In total, 10 of 10 tests passed in 0.1 secs.\n';
+  const result = { stdout, status: 0, stderr: '', coverage: {} };
+  assert.deepEqual(groupCounts(result).names, ['sqrt (10 assertions)']);
+  assert.equal(groupCounts(result).ok, true);
+  assert.equal(groupCounts({ ...result, stdout: stdout.replace('10 of', '9 of') }).ok, false);
+  assert.equal(groupCounts({ ...result, stdout: stdout.split('\n')[1] }).ok, false);
+});

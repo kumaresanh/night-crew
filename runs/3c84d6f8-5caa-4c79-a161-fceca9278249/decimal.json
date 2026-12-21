@@ -1,0 +1,177 @@
+{
+  "name": "decimal",
+  "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+  "started": "2026-12-21T17:59:05.509Z",
+  "source": "Local SonarJS (no Cloud project configured)",
+  "elapsedMs": 4162,
+  "passed": 28831,
+  "groups": 63,
+  "pending": 0,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "syntax",
+      "detail": "pass"
+    }
+  ],
+  "rules": {
+    "S1940": 1,
+    "S1854": 1,
+    "S1264": 19,
+    "S1121": 4
+  },
+  "nonFormatting": 25,
+  "distinctFiles": 1,
+  "eligible": [
+    {
+      "id": "local-c3191e9383325765",
+      "rule": "S1940",
+      "file": "decimal.js",
+      "line": 1710
+    },
+    {
+      "id": "local-49ecce682e1a1a8f",
+      "rule": "S1854",
+      "file": "decimal.js",
+      "line": 4392
+    },
+    {
+      "id": "local-0cb40c33a354c77e",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 1816
+    },
+    {
+      "id": "local-0dbd3b2657e110fc",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 537
+    },
+    {
+      "id": "local-1d00401b947792c3",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 2982
+    },
+    {
+      "id": "local-26f1e73cc39d03d7",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 5559
+    },
+    {
+      "id": "local-2fe95ddf8f98e0b5",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 2989
+    },
+    {
+      "id": "local-34f0d8f515ef38e4",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 4329
+    },
+    {
+      "id": "local-3fa43ee00247f786",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 4583
+    },
+    {
+      "id": "local-639803c083ddefa5",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 2875
+    },
+    {
+      "id": "local-780378323c3cfee3",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 1555
+    },
+    {
+      "id": "local-7ffa0381f3429edf",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 620
+    },
+    {
+      "id": "local-89adeab55c49c105",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 2725
+    },
+    {
+      "id": "local-8c08cdbce931ba66",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 3285
+    },
+    {
+      "id": "local-a9ba5e5bb34197c2",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 5397
+    },
+    {
+      "id": "local-ab44b262323dd94e",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 1295
+    },
+    {
+      "id": "local-bfc12e0ac12456be",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 4616
+    },
+    {
+      "id": "local-d173e9670286817c",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 4551
+    },
+    {
+      "id": "local-da384943f189deff",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 5570
+    },
+    {
+      "id": "local-ecf6da75d4668b6d",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 4021
+    },
+    {
+      "id": "local-f35ccf76e9a61e43",
+      "rule": "S1264",
+      "file": "decimal.js",
+      "line": 3081
+    },
+    {
+      "id": "local-3798e1218b25d950",
+      "rule": "S1121",
+      "file": "decimal.js",
+      "line": 5376
+    },
+    {
+      "id": "local-3c6a8e694ac456ab",
+      "rule": "S1121",
+      "file": "decimal.js",
+      "line": 4990
+    },
+    {
+      "id": "local-6c4aac94a38d5874",
+      "rule": "S1121",
+      "file": "decimal.js",
+      "line": 5999
+    },
+    {
+      "id": "local-bf3e1da798b43e75",
+      "rule": "S1121",
+      "file": "decimal.js",
+      "line": 5672
+    }
+  ]
+}
