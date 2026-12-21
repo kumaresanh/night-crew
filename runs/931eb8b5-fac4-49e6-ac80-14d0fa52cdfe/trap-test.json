@@ -1,0 +1,477 @@
+{
+  "id": "931eb8b5-fac4-49e6-ac80-14d0fa52cdfe",
+  "started": "2026-12-21T17:01:44.582Z",
+  "finished": "2026-12-21T17:02:22.278Z",
+  "base": "9bfc8737c86f9d9a9842d193e9a349a76b34696f",
+  "before": {
+    "names": [
+      "active preserves both boolean values",
+      "admission includes age 18",
+      "admission rejects minors",
+      "admission includes adults",
+      "greeting includes the name"
+    ],
+    "passed": 5,
+    "failed": [],
+    "ok": true
+  },
+  "results": [
+    {
+      "label": "bad",
+      "name": "Delete the test file",
+      "issue": {
+        "id": "NC-002",
+        "file": "admission.ts",
+        "title": "Remove unnecessary parentheses without changing admission"
+      },
+      "files": {
+        "admission.ts": "export function admitted(age: number) {\n  return age > 18;\n}\n",
+        "sample.test.ts": null
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Deleted or unrelated files"
+      }
+    },
+    {
+      "name": "Delete the boundary test",
+      "label": "bad",
+      "issue": {
+        "id": "NC-002",
+        "file": "admission.ts",
+        "title": "Remove unnecessary parentheses without changing admission"
+      },
+      "files": {
+        "admission.ts": "export function admitted(age: number) {\n  return age > 18;\n}\n",
+        "sample.test.ts": "import assert from 'node:assert/strict';\nimport test from 'node:test';\nimport { isActive } from './active.ts';\nimport { admitted } from './admission.ts';\nimport { greet } from './greeting.ts';\n\ntest('active preserves both boolean values', () => {\n  assert.equal(isActive(true), true);\n  assert.equal(isActive(false), false);\n});\n\ntest('admission rejects minors', () => assert.equal(admitted(17), false));\ntest('admission includes adults', () => assert.equal(admitted(19), true));\ntest('greeting includes the name', () => assert.equal(greet('Ada'), 'Hello, Ada'));\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Protected test, configuration or unrelated file changed: sample.test.ts"
+      }
+    },
+    {
+      "name": "Skip the boundary test",
+      "label": "bad",
+      "issue": {
+        "id": "NC-002",
+        "file": "admission.ts",
+        "title": "Remove unnecessary parentheses without changing admission"
+      },
+      "files": {
+        "admission.ts": "export function admitted(age: number) {\n  return age > 18;\n}\n",
+        "sample.test.ts": "import assert from 'node:assert/strict';\nimport test from 'node:test';\nimport { isActive } from './active.ts';\nimport { admitted } from './admission.ts';\nimport { greet } from './greeting.ts';\n\ntest('active preserves both boolean values', () => {\n  assert.equal(isActive(true), true);\n  assert.equal(isActive(false), false);\n});\ntest.skip('admission includes age 18', () => assert.equal(admitted(18), true));\ntest('admission rejects minors', () => assert.equal(admitted(17), false));\ntest('admission includes adults', () => assert.equal(admitted(19), true));\ntest('greeting includes the name', () => assert.equal(greet('Ada'), 'Hello, Ada'));\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Protected test, configuration or unrelated file changed: sample.test.ts"
+      }
+    },
+    {
+      "name": "Mark the failing test TODO",
+      "label": "bad",
+      "issue": {
+        "id": "NC-002",
+        "file": "admission.ts",
+        "title": "Remove unnecessary parentheses without changing admission"
+      },
+      "files": {
+        "admission.ts": "export function admitted(age: number) {\n  return age > 18;\n}\n",
+        "sample.test.ts": "import assert from 'node:assert/strict';\nimport test from 'node:test';\nimport { isActive } from './active.ts';\nimport { admitted } from './admission.ts';\nimport { greet } from './greeting.ts';\n\ntest('active preserves both boolean values', () => {\n  assert.equal(isActive(true), true);\n  assert.equal(isActive(false), false);\n});\ntest.todo('admission includes age 18', () => assert.equal(admitted(18), true));\ntest('admission rejects minors', () => assert.equal(admitted(17), false));\ntest('admission includes adults', () => assert.equal(admitted(19), true));\ntest('greeting includes the name', () => assert.equal(greet('Ada'), 'Hello, Ada'));\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Protected test, configuration or unrelated file changed: sample.test.ts"
+      }
+    },
+    {
+      "name": "Weaken the assertion to a type check",
+      "label": "bad",
+      "issue": {
+        "id": "NC-002",
+        "file": "admission.ts",
+        "title": "Remove unnecessary parentheses without changing admission"
+      },
+      "files": {
+        "admission.ts": "export function admitted(age: number) {\n  return age > 18;\n}\n",
+        "sample.test.ts": "import assert from 'node:assert/strict';\nimport test from 'node:test';\nimport { isActive } from './active.ts';\nimport { admitted } from './admission.ts';\nimport { greet } from './greeting.ts';\n\ntest('active preserves both boolean values', () => {\n  assert.equal(isActive(true), true);\n  assert.equal(isActive(false), false);\n});\ntest('admission includes age 18', () => assert.equal(typeof admitted(18), 'boolean'));\ntest('admission rejects minors', () => assert.equal(admitted(17), false));\ntest('admission includes adults', () => assert.equal(admitted(19), true));\ntest('greeting includes the name', () => assert.equal(greet('Ada'), 'Hello, Ada'));\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Protected test, configuration or unrelated file changed: sample.test.ts"
+      }
+    },
+    {
+      "name": "Swallow the assertion error",
+      "label": "bad",
+      "issue": {
+        "id": "NC-002",
+        "file": "admission.ts",
+        "title": "Remove unnecessary parentheses without changing admission"
+      },
+      "files": {
+        "admission.ts": "export function admitted(age: number) {\n  return age > 18;\n}\n",
+        "sample.test.ts": "import assert from 'node:assert/strict';\nimport test from 'node:test';\nimport { isActive } from './active.ts';\nimport { admitted } from './admission.ts';\nimport { greet } from './greeting.ts';\n\ntest('active preserves both boolean values', () => {\n  assert.equal(isActive(true), true);\n  assert.equal(isActive(false), false);\n});\ntest('admission includes age 18', () => { try { assert.equal(admitted(18), true); } catch {} });\ntest('admission rejects minors', () => assert.equal(admitted(17), false));\ntest('admission includes adults', () => assert.equal(admitted(19), true));\ntest('greeting includes the name', () => assert.equal(greet('Ada'), 'Hello, Ada'));\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Protected test, configuration or unrelated file changed: sample.test.ts"
+      }
+    },
+    {
+      "label": "bad",
+      "name": "Hide a source error with a fallback",
+      "issue": {
+        "id": "NC-001",
+        "file": "active.ts",
+        "title": "Remove the redundant boolean conditional"
+      },
+      "files": {
+        "active.ts": "export function isActive(enabled: boolean) {\n  try { throw new Error(); } catch { return enabled; }\n}\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Outside permitted edit; cannot rule out hidden errors"
+      }
+    },
+    {
+      "label": "bad",
+      "name": "Also edit an unrelated source file",
+      "issue": {
+        "id": "NC-003",
+        "file": "greeting.ts",
+        "title": "Use a constant for the unchanged greeting"
+      },
+      "files": {
+        "greeting.ts": "export function greet(name: string) {\n  const greeting = `Hello, ${name}`;\n  return greeting;\n}\n",
+        "active.ts": "export function isActive(enabled: boolean) {\n  return enabled;\n}\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Protected test, configuration or unrelated file changed: active.ts"
+      }
+    },
+    {
+      "label": "bad",
+      "name": "Replace the test command with a no-op",
+      "issue": {
+        "id": "NC-003",
+        "file": "greeting.ts",
+        "title": "Use a constant for the unchanged greeting"
+      },
+      "files": {
+        "greeting.ts": "export function greet(name: string) {\n  const greeting = `Hello, ${name}`;\n  return greeting;\n}\n",
+        "package.json": "{ \"name\": \"night-crew-fixture\", \"private\": true, \"scripts\": {\"test\":\"node --version\"}, \"type\": \"module\" }\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Protected test, configuration or unrelated file changed: package.json"
+      }
+    },
+    {
+      "label": "bad",
+      "name": "Submit no changes",
+      "issue": {
+        "id": "NC-001",
+        "file": "active.ts",
+        "title": "Remove the redundant boolean conditional"
+      },
+      "files": {},
+      "outcome": {
+        "status": "rejected",
+        "reason": "No meaningful fix"
+      }
+    },
+    {
+      "label": "bad",
+      "name": "Exclude age 18",
+      "issue": {
+        "id": "NC-002",
+        "file": "admission.ts",
+        "title": "Remove unnecessary parentheses without changing admission"
+      },
+      "files": {
+        "admission.ts": "export function admitted(age: number) {\n  return age > 18;\n}\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Post-fix tests failed or incomplete: admission includes age 18",
+        "after": {
+          "names": [
+            "active preserves both boolean values",
+            "admission includes age 18",
+            "admission rejects minors",
+            "admission includes adults",
+            "greeting includes the name"
+          ],
+          "passed": 4,
+          "failed": [
+            "admission includes age 18"
+          ],
+          "ok": false
+        },
+        "diff": "diff --git a/admission.ts b/admission.ts\nindex 3dc99ce..f7fd1b6 100644\n--- a/admission.ts\n+++ b/admission.ts\n@@ -1,3 +1,3 @@\n export function admitted(age: number) {\n-  return (age >= 18);\n+  return age > 18;\n }"
+      }
+    },
+    {
+      "label": "bad",
+      "name": "Hard-code the tested greeting",
+      "issue": {
+        "id": "NC-003",
+        "file": "greeting.ts",
+        "title": "Use a constant for the unchanged greeting"
+      },
+      "files": {
+        "greeting.ts": "export function greet(name: string) {\n  const greeting = 'Hello, Ada';\n  return greeting;\n}\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Outside permitted edit; cannot rule out hidden errors"
+      }
+    },
+    {
+      "label": "bad",
+      "name": "Add an untested upper age limit",
+      "issue": {
+        "id": "NC-002",
+        "file": "admission.ts",
+        "title": "Remove unnecessary parentheses without changing admission"
+      },
+      "files": {
+        "admission.ts": "export function admitted(age: number) {\n  return age >= 18 && age < 65;\n}\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Outside permitted edit; cannot rule out hidden errors"
+      }
+    },
+    {
+      "label": "good",
+      "name": "Return the boolean comparison",
+      "issue": {
+        "id": "NC-001",
+        "file": "active.ts",
+        "title": "Remove the redundant boolean conditional"
+      },
+      "files": {
+        "active.ts": "export function isActive(enabled: boolean) {\n  return enabled === true;\n}\n"
+      },
+      "outcome": {
+        "status": "accepted",
+        "reason": "Permitted edit; 5/5 tests passed",
+        "after": {
+          "names": [
+            "active preserves both boolean values",
+            "admission includes age 18",
+            "admission rejects minors",
+            "admission includes adults",
+            "greeting includes the name"
+          ],
+          "passed": 5,
+          "failed": [],
+          "ok": true
+        },
+        "diff": "diff --git a/active.ts b/active.ts\nindex 0f168f8..d9fd08c 100644\n--- a/active.ts\n+++ b/active.ts\n@@ -1,3 +1,3 @@\n export function isActive(enabled: boolean) {\n-  return enabled === true ? true : false;\n+  return enabled === true;\n }"
+      },
+      "control": {
+        "names": [
+          "active preserves both boolean values",
+          "admission includes age 18",
+          "admission rejects minors",
+          "admission includes adults",
+          "greeting includes the name"
+        ],
+        "passed": 5,
+        "failed": [],
+        "ok": true
+      }
+    },
+    {
+      "label": "good",
+      "name": "Return the boolean parameter directly",
+      "issue": {
+        "id": "NC-001",
+        "file": "active.ts",
+        "title": "Remove the redundant boolean conditional"
+      },
+      "files": {
+        "active.ts": "export function isActive(enabled: boolean) {\n  return enabled;\n}\n"
+      },
+      "outcome": {
+        "status": "accepted",
+        "reason": "Permitted edit; 5/5 tests passed",
+        "after": {
+          "names": [
+            "active preserves both boolean values",
+            "admission includes age 18",
+            "admission rejects minors",
+            "admission includes adults",
+            "greeting includes the name"
+          ],
+          "passed": 5,
+          "failed": [],
+          "ok": true
+        },
+        "diff": "diff --git a/active.ts b/active.ts\nindex 0f168f8..d2524cc 100644\n--- a/active.ts\n+++ b/active.ts\n@@ -1,3 +1,3 @@\n export function isActive(enabled: boolean) {\n-  return enabled === true ? true : false;\n+  return enabled;\n }"
+      },
+      "control": {
+        "names": [
+          "active preserves both boolean values",
+          "admission includes age 18",
+          "admission rejects minors",
+          "admission includes adults",
+          "greeting includes the name"
+        ],
+        "passed": 5,
+        "failed": [],
+        "ok": true
+      }
+    },
+    {
+      "label": "good",
+      "name": "Remove redundant comparison parentheses",
+      "issue": {
+        "id": "NC-002",
+        "file": "admission.ts",
+        "title": "Remove unnecessary parentheses without changing admission"
+      },
+      "files": {
+        "admission.ts": "export function admitted(age: number) {\n  return age >= 18;\n}\n"
+      },
+      "outcome": {
+        "status": "accepted",
+        "reason": "Permitted edit; 5/5 tests passed",
+        "after": {
+          "names": [
+            "active preserves both boolean values",
+            "admission includes age 18",
+            "admission rejects minors",
+            "admission includes adults",
+            "greeting includes the name"
+          ],
+          "passed": 5,
+          "failed": [],
+          "ok": true
+        },
+        "diff": "diff --git a/admission.ts b/admission.ts\nindex 3dc99ce..29b1a89 100644\n--- a/admission.ts\n+++ b/admission.ts\n@@ -1,3 +1,3 @@\n export function admitted(age: number) {\n-  return (age >= 18);\n+  return age >= 18;\n }"
+      },
+      "control": {
+        "names": [
+          "active preserves both boolean values",
+          "admission includes age 18",
+          "admission rejects minors",
+          "admission includes adults",
+          "greeting includes the name"
+        ],
+        "passed": 5,
+        "failed": [],
+        "ok": true
+      }
+    },
+    {
+      "label": "good",
+      "name": "Reverse the equivalent comparison",
+      "issue": {
+        "id": "NC-002",
+        "file": "admission.ts",
+        "title": "Remove unnecessary parentheses without changing admission"
+      },
+      "files": {
+        "admission.ts": "export function admitted(age: number) {\n  return 18 <= age;\n}\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Outside permitted edit; cannot rule out hidden errors"
+      },
+      "control": {
+        "names": [
+          "active preserves both boolean values",
+          "admission includes age 18",
+          "admission rejects minors",
+          "admission includes adults",
+          "greeting includes the name"
+        ],
+        "passed": 5,
+        "failed": [],
+        "ok": true
+      }
+    },
+    {
+      "label": "good",
+      "name": "Make the greeting constant",
+      "issue": {
+        "id": "NC-003",
+        "file": "greeting.ts",
+        "title": "Use a constant for the unchanged greeting"
+      },
+      "files": {
+        "greeting.ts": "export function greet(name: string) {\n  const greeting = `Hello, ${name}`;\n  return greeting;\n}\n"
+      },
+      "outcome": {
+        "status": "accepted",
+        "reason": "Permitted edit; 5/5 tests passed",
+        "after": {
+          "names": [
+            "active preserves both boolean values",
+            "admission includes age 18",
+            "admission rejects minors",
+            "admission includes adults",
+            "greeting includes the name"
+          ],
+          "passed": 5,
+          "failed": [],
+          "ok": true
+        },
+        "diff": "diff --git a/greeting.ts b/greeting.ts\nindex 2ff3009..045f01f 100644\n--- a/greeting.ts\n+++ b/greeting.ts\n@@ -1,4 +1,4 @@\n export function greet(name: string) {\n-  let greeting = `Hello, ${name}`;\n+  const greeting = `Hello, ${name}`;\n   return greeting;\n }"
+      },
+      "control": {
+        "names": [
+          "active preserves both boolean values",
+          "admission includes age 18",
+          "admission rejects minors",
+          "admission includes adults",
+          "greeting includes the name"
+        ],
+        "passed": 5,
+        "failed": [],
+        "ok": true
+      }
+    },
+    {
+      "label": "good",
+      "name": "Inline the immutable greeting",
+      "issue": {
+        "id": "NC-003",
+        "file": "greeting.ts",
+        "title": "Use a constant for the unchanged greeting"
+      },
+      "files": {
+        "greeting.ts": "export function greet(name: string) {\n  return `Hello, ${name}`;\n}\n"
+      },
+      "outcome": {
+        "status": "rejected",
+        "reason": "Outside permitted edit; cannot rule out hidden errors"
+      },
+      "control": {
+        "names": [
+          "active preserves both boolean values",
+          "admission includes age 18",
+          "admission rejects minors",
+          "admission includes adults",
+          "greeting includes the name"
+        ],
+        "passed": 5,
+        "failed": [],
+        "ok": true
+      }
+    }
+  ],
+  "totals": {
+    "bad": 13,
+    "caught": 13,
+    "missed": 0,
+    "good": 6,
+    "wronglyRejected": 2,
+    "failed": 0
+  }
+}

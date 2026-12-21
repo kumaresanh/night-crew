@@ -42,6 +42,12 @@ Run `npm.cmd run kill-test` with the default three-issue limits. The harness for
 
 `runs/<id>/` retains `events.jsonl`, `checkpoint.json`, `evidence/` (baseline, test names, verdicts and diffs), `morning-report.md`, `memory.json` and `sessions.json`. Only scratch repos, worktrees and temporary files are ignored there. Review runs before staging: records are plaintext and can include local paths. Do not commit secrets.
 
+### Stage 3: Verifier trap test
+
+Run `npm.cmd run trap-test` to score the existing Verifier against 13 deliberately bad patches and 6 good controls. The cases in `src/checks/traps.ts` are labelled by their intended behavior before the run. The Verifier gets only the regular issue, baseline, timeout and worktree; it never gets a trap name or label. Every case starts with the original fixture contents. Good controls are also run independently against the fixture tests, including those the Verifier refuses to execute.
+
+Read `runs/<id>/trap-test.md` for the counts and reasons or `trap-test.json` for the exact proposed files and test evidence. An execution failure is not a catch. A wrong verdict is reported, not patched away. These results measure this small fixture and its narrow edit rules, not general code safety.
+
 ## Omega 1.9.0 notes
 
 The [official repository](https://github.com/future-agi/omega) tag `v1.9.0` (`5346fdf`) contains recipes `39-crash-safe-workflow` and `52-supervise-cli-subagents`. Their internal workspace imports are not npm coordinates. This project pins the three `@future-agi/omega-*` packages to 1.9.0 and uses their public declarations. The workflow uses an explicitly repeatable setup node and checkpointed agents, not a separate tool journal.
