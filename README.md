@@ -1,57 +1,78 @@
 # Night Crew
 
-Stage 1 is a **simulation**: three curated issues, four deterministic Omega agents and a pretend Node.js Fixer. The workflow, Git worktrees, tests, timestamps and verification results are real. No live model, cloud scanner, scheduler, push or merge. Local acceptance is not production approval.
+Night Crew is a local overnight code-smell repair experiment for JavaScript and TypeScript. Omega coordinates a Planner, a supervised Fixer, an independent Verifier and a Reporter. The objective is a small set of reviewable **local** commits with evidence, not automatic merges.
 
-## Run on Windows
+**Status: not yet proven for unattended paid work.** The real parser scan and tests ran. The real Tirion CLI started, but its isolated profile lacked provider credentials. Night Crew stopped before attempting any of the four selected repairs. Upstream lint also fails before edits. No target fixes, cost estimate or green target Cloud gate are claimed.
 
-Use Node.js 22.18+ (tested on 26.15.0), npm and recent Git for Windows. Git needs your own `user.name` and `user.email` available in new repositories: the demo makes one baseline commit in its own repository. Start in this project directory:
+## Windows quick start
+
+Use recent Git, Node 22.18+ (measured on 26.15.0), npm and your already-configured Git identity. New fixture repositories need an identity too. Start at the repository root. The scanner has its own dependencies; do not install them into a target.
 
 ```powershell
 npm.cmd ci
+npm.cmd ci --prefix tools/sonar --ignore-scripts
 npm.cmd run build
 npm.cmd test
-npm.cmd run demo
-```
-
-The demo prints its run ID immediately. To resume, replace the placeholder with that ID:
-
-```powershell
+npm.cmd run demo             # Stage 1: simulated issues and Fixer, real workflow/Git/tests
+npm.cmd run kill-test        # Stage 2: cumulative SIGKILL and restart at all 19 nodes
+npm.cmd run trap-test        # Stage 3: offline labelled patches, expanded for Stage 4
 npm.cmd run resume -- <run-id>
 ```
 
-Run only one process per run ID. Resume in the same folder with the same code and scratch worktrees. A completed run does not run again. A fresh demo creates a new UUID and repository. If a checkpoint, repository or worktree is damaged, review the evidence before starting over. A committed report is not a portable live workspace.
+The demo accepts NC-001 and NC-003 and rejects NC-002 at the age-18 boundary. The trap harness restores the fixture between patches, never gives labels or case names to the Verifier, and independently runs the good controls. The original 19 patches and labels remain. Two existing fixture tests now check a wider range of adults and names, including the original inputs. This catches untested upper limits and hard-coded output without prescribing a replacement expression. The fixture uses **simulated AST diagnostics**, not fabricated Sonar issues.
 
-No secrets are needed. Optional limits go in `.env` only; see `.env.example`. Defaults: 3 issues, 3 accepted fixes, 2 retries for temporary failures, 60 seconds each for the Fixer and tests, 10 minutes per night. Limits are saved when the run starts. The deadline includes time spent stopped. Work stops at operation boundaries, with remaining time applied to child processes; Git has its own 15-second command timeout and final reporting can run past the deadline. Safety rejections are not retried.
+### Stage 4: real target, real CLI
 
-## How it works
+Follow [target selection and checkout](docs/TARGET.md) first. Run the preflight without a smoke ID to inspect test and check results without calling a model. Review the target, scripts, Git hooks, pin and upstream failures. Set up an authenticated Tirion CLI in your own terminal. Do not put provider keys in prompts, config JSON, reports or source control.
 
-- `src/workflow/night.ts` builds an Omega graph. `agent()` defines each role and its one SDK tool. A deterministic `functionModel` reads the actual incoming message and tool result, without calling an AI service. Omega routes `handoff` payloads to declared successors. `events.jsonl` records the routes from Omega's step outputs.
-- Planner chooses an eligible issue. Verifier checks the untouched baseline and runs the five fixture tests. Fixer creates or reuses `night-crew/<issue-id>` and a worktree, then supervises the pretend CLI with a limited environment. The two Fixer operations have separate checkpoints. Changes stay uncommitted in those worktrees for inspection.
-- Verifier compares file names and contents against the trusted fixture, checks Git state and allows only a small set of source rewrites before running the same tests. It checks names, counts, skips and failures. The deliberate age-boundary change in NC-002 should fail the age-18 test. This is **not** a general-purpose detector of unsafe code. Neither worktrees nor `LocalSandbox` provide full security isolation. Never supply untrusted projects or scripts.
-- Verifier hands off to the next Planner or to Reporter. Each failure or rejection carries a reason; the Reporter writes Markdown from recorded outcomes, not from Fixer claims. No SonarQube gate is assumed.
+```powershell
+npm.cmd run night -- fast-xml-parser
+# Only once the preflight is healthy and you authorize paid model calls:
+tirion --help
+tirion help headless
+npm.cmd run smoke
+# Use the UUID printed by a successful supervised smoke, not a demo ID:
+npm.cmd run night -- fast-xml-parser <smoke-id>
+```
+
+Smoke runs one real supervised call against the small greeting fixture. A failed or absent smoke blocks target calls. The Fixer defaults to `tirion` for `night`; `FIXER=simulated` in `.env` or the environment routes to the separate offline demo, **never** a pretend patch on a target. `demo`, `kill-test`, `trap-test` and `npm test` do not require a provider or a Cloud token. `night` requires npm for shell-free resolution of configured npm commands.
+
+## Configure a target
+
+Copy [the JSON example](targets/fast-xml-parser.json) to `targets/<name>.json`. Invoke `npm.cmd run night -- <name> [smoke-id]`.
+
+- `path`: local Git clone, normally `.night/targets/<name>`; `revision`: exact 40-hex commit. The clone's HEAD must match. `sourceDirs` optionally restricts tracked inputs. Generated bundles, tests, configs, package files, dotfiles, CI and vendor paths are ineligible. Optional `allowedFiles` is an additional exact, repository-relative allow-list, not permission for multi-file patches.
+- `install`, `test` and each entry in `checks` are executable/argument arrays, **not shell strings**. Include all applicable typecheck, lint and build commands. `reporter: "jasmine"` adds the evidence reporter to a direct Jasmine CLI invocation. `"node-tap"` expects flat Node TAP with counts (e.g. `["node","--test","--test-reporter=tap","example.test.js"]`). Other frameworks need a trusted name/coverage adapter first. Use Node-executed source; transpiled or bundled targets need verified source mapping.
+- `allowedRules`: Sonar S-numbers intersected with the conservative code-smell policy in `src/real/target.ts`. `diffBudget`: maximum additions plus deletions. No arbitrary rule becomes safe simply by naming it. A request for product judgment belongs with a human.
+- Optional `project`: SonarQube Cloud key for **this target**. `SONAR_TOKEN` is read from environment or untracked `.env`. Public issues can be read anonymously. With a project, Cloud pagination, bounded rate-limit handling and a per-run cache replace local discovery; API failures do not silently switch sources. Without a project, logs and reports explicitly say local SonarJS. The local scanner still verifies the before/after file in either case. Cloud and local rule coverage differ; an unreproduced finding cannot be accepted.
+- Optional limits are read from `.env` (see `.env.example`). Defaults: demo 3 issues/3 accepts, 60 s tests and Fixer, 10 min wall time; target 4/4, 90 s per command, 600 s per Tirion call, one hour wall time. Both default to 2 retries. The deadline includes downtime and is checked at operation boundaries; uninterruptible scans, Git, cleanup and reporting can finish later. Use default demo limits for the kill test.
+
+## What the agents actually do
+
+1. **Omega 1.9.0** `AgentWorkflowRunner` runs a serial graph of SDK `agent()` roles and tools. Deterministic `functionModel` routes actual messages and tool results using declared handoffs, not a second paid model. Setup pins a clean detached baseline, captures diagnostics, V8 test coverage and command outputs. Planner ranks allowed covered findings by safety, severity and stable key; one per file, at most four. `plan.json` records every selection and skip. `events.jsonl` captures actual Omega routes.
+2. **Fixer** receives only one issue, file, location, description and explicit prohibitions. Omega `CommandSubagentRunner`, `SubagentSupervisor` and `LocalSandbox` invoke headless Tirion with workspace access, fail-on-ask, no subagents, medium reasoning and result JSON. Exit 1 fails the issue; 143 records termination; 75 retries only within both budgets and known remaining requests (25 total per issue). Unknown spending or an interrupted in-flight attempt is not replayed blindly. Usage, quota or authentication errors stop subsequent calls for the night. Missing pricing is unknown, not zero.
+3. **Verifier** ignores Fixer claims. It checks ownership, pinned HEAD, index, untracked and ignored files, single-file scope, line budget and added suppression/hiding patterns. A second independent checkout receives only the candidate file. It compares passing and pending test-name multisets, requires no failures and all configured checks, compares SonarJS diagnostics, and requires V8 line hits for deletions before and additions after. Missing coverage means NEEDS-HUMAN, never acceptance. A failing baseline blocks calls. Tests and lint are not proof of semantic equivalence; pattern detection and line coverage are conservative heuristics.
+4. **Reporter** writes `morning-report.md` and standalone, escaped `morning-report.html`. Read the top counts first, then the issue cards and underlying JSON. Local acceptance creates `night-crew/<issue-key>` with one commit using existing Git identity, never replacing an existing branch. The gate adapter queries a branch or PR. No project/token means **gate not checked**; even an OK remote result does not prove a local unpublished commit was analyzed. Night Crew grants no merge approval, pushes nothing and opens no PRs.
 
 ## Recovery and evidence
 
-Every completed Omega step saves its checkpoint by temporary write and rename. Resume uses the saved graph fingerprint, completed nodes and queued handoff, not memory or a new plan. A step interrupted before that save can run again. Setup reuses the original repository, worktrees have ownership markers, the edit checks its existing state, and summaries replace their own files. Tests pause after a completed Fixer and check the next node, invocation history, session IDs and source modification time. That fast test uses an Omega breakpoint, not a process kill.
+Use one process per ID. Keep the checkout, dependencies, source version and scratch directories in place. Each completed Omega step is checkpointed by temporary write and rename. Resume uses the graph fingerprint and queued handoff. A completed run stays completed. Work interrupted before a checkpoint can re-enter the current node; local receipts guard against duplicate paid calls and duplicate branch commits. A crash between Git and its receipt can require manual review. Do not restore a damaged workspace from a committed report.
 
-### Stage 2: process-kill test
+The kill harness holds tools after their effects but before returning to Omega, and boundary steps at dispatch. It kills a child, then audits each resumed prefix, checkpoints, sessions, edit timestamps and final results. This does not simulate every possible crash or a live model interruption. `InMemoryMemoryStore` snapshots form a searchable index, not recovery state; the Windows host cannot use the file store's symlink lock. Only simulated subagent sessions use unencrypted file storage. [Omega upstream](https://github.com/future-agi/omega) recipes 39 and 52 inspired the workflow; dependencies use public pinned declarations.
 
-Run `npm.cmd run kill-test` with the default three-issue limits. The harness forks the real demo CLI and then forks `resume` against that same run after each confirmed `SIGKILL`. An IPC-only test hook holds each agent/tool inside its operation after the effect but before returning to Omega. The two built-in boundary nodes are held at dispatch. No checkpoint is edited or rewound. The test makes 19 kills and 19 restarts; allow several minutes for Omega startup on Windows.
+`runs/<id>/` holds durable plaintext receipts, reports, test names, diffs and available result JSON. Review for secrets, paths and sensitive content **before staging**. `.night/` holds real target clones/worktrees; legacy fixture repos/worktrees under `runs/` are ignored. `LocalSandbox` and Git worktrees are not security boundaries. Use trusted dependencies and an isolated low-privilege environment; do not point this at hostile scripts or a checkout containing credentials.
 
-`runs/<id>/kill-test.md` records the PIDs, UTC times and verified recoveries. The checker compares the full step history against the saved prefix at every kill. It also checks the final report, Git diffs, test counts, Fixer session outputs and file modification times. Each interrupted Fixer must report an already-present edit on retry. Interrupted Verifiers can log a verdict twice before the checkpoint; only one result per issue may appear in the report. This tests one controlled interruption per node, not every possible instruction, OS failure or power loss.
+## Measured results
 
-`runs/<id>/` retains `events.jsonl`, `checkpoint.json`, `evidence/` (baseline, test names, verdicts and diffs), `morning-report.md`, `memory.json` and `sessions.json`. Only scratch repos, worktrees and temporary files are ignored there. Review runs before staging: records are plaintext and can include local paths. Do not commit secrets.
+- Full local suite: **15/15 before, 25/25 after** (TypeScript build plus Node tests). [Stage 1 rerun](runs/408e352e-e8ab-428f-bfdd-33111495af9d/morning-report.md): two accepted, one rejected at age 18.
+- [Original kill test](runs/2d730e93-5457-44d1-88bf-44c3546525ca/kill-test.md) and [Stage 4 rerun](runs/d7ea53e8-88e9-4d4a-a4e5-276b4a2926c6/kill-test.md): 19/19 recovered, no saved node replayed.
+- [Stage 3 traps](runs/931eb8b5-fac4-49e6-ac80-14d0fa52cdfe/trap-test.md): 13/13 bad caught, 4/6 good accepted. [Expanded benchmark](runs/8536f262-b22e-42d3-907a-f778197d180e/trap-test.md): 23/23 bad blocked (including one uncovered change held for a human), 16/16 good accepted, zero false rejections. These are fixture results only.
+- [First smoke](runs/5a19c1f3-94de-41dc-912d-cc3155663dc5/smoke.json): CLI storage denied. [Workspace-local smoke](runs/43bf3dc7-232c-431f-81e4-e0e3e2f40f62/smoke.json): missing provider authentication, zero model steps. The older receipt said generic exit 1; the corrected classifier recognizes the actual result error as a model stop. Neither response provided price or duration. Supervisor wall times: 34.314 s and 17.213 s.
+- [Parser night](runs/3e2a7eda-2e4f-4150-a8e3-1e57fb2476bf/morning-report.md) · [HTML](runs/3e2a7eda-2e4f-4150-a8e3-1e57fb2476bf/morning-report.html): 176 local findings, 22 eligible before caps, four selected, **zero attempted**. Baseline 341 passed, two pending; upstream lint red. The offline integration test verifies local publication on an independent disposable project, not an AI fix.
+- [Recorded public Cloud contracts](tests/cloud-public.json) from [SonarSource's npm scanner project](https://sonarcloud.io/project/overview?id=SonarSource_sonar-scanner-npm) are replayed offline alongside synthetic error/pagination cases. That public gate is unrelated to either repository. Authenticated project, branch and PR requests and hosted CI remain unverified.
 
-### Stage 3: Verifier trap test
+## AI tools used
 
-Run `npm.cmd run trap-test` to score the existing Verifier against 13 deliberately bad patches and 6 good controls. The cases in `src/checks/traps.ts` are labelled by their intended behavior before the run. The Verifier gets only the regular issue, baseline, timeout and worktree; it never gets a trap name or label. Every case starts with the original fixture contents. Good controls are also run independently against the fixture tests, including those the Verifier refuses to execute.
-
-Read `runs/<id>/trap-test.md` for the counts and reasons or `trap-test.json` for the exact proposed files and test evidence. An execution failure is not a catch. A wrong verdict is reported, not patched away. These results measure this small fixture and its narrow edit rules, not general code safety.
-
-## Omega 1.9.0 notes
-
-The [official repository](https://github.com/future-agi/omega) tag `v1.9.0` (`5346fdf`) contains recipes `39-crash-safe-workflow` and `52-supervise-cli-subagents`. Their internal workspace imports are not npm coordinates. This project pins the three `@future-agi/omega-*` packages to 1.9.0 and uses their public declarations. The workflow uses an explicitly repeatable setup node and checkpointed agents, not a separate tool journal.
-
-On this Windows host `FileMemoryStore` could not create its symlink lock. Instead, Night Crew atomically saves Omega `InMemoryMemoryStore` snapshots and restores them with Omega's fingerprint verification. Agent memory is an index, not recovery state. The simulated CLI uses `OMEGA_STORE_ENCRYPTION=off` for its nonsecret session records, avoiding a key under the user's home directory. Do not reuse this setting for real credentials or private tasks.
+Tirion is the primary builder and the configured headless Fixer agent. The owner used Claude to write prompts and review results.
 
 MIT licensed. See `LICENSE`.
