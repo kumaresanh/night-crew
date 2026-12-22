@@ -13,7 +13,7 @@ import { allowedRule, plan, setting, type Target } from './target.js';
 import { classify } from './tirion.js';
 import { checkout } from './worktree.js';
 
-export type Plan = { decisions: ReturnType<typeof plan>; source: string; stop?: string };
+export type Plan = { flaky?: string[]; decisions: ReturnType<typeof plan>; source: string; stop?: string };
 export const load = <T>(dir: string, name: string): T => JSON.parse(readFileSync(join(dir, name), 'utf8'));
 export const record = (dir: string, name: string, data: unknown) => save(join(dir, name), JSON.stringify(data, null, 2) + '\n');
 export const deadline = (run: Run) => Date.parse(run.started) + run.limits.nightTimeout;
@@ -85,6 +85,10 @@ export async function prepareTarget(dir: string, run: Run) {
     const files = issues.filter(i => allowedRule(target, i)).map(i => i.file);
     const before = observedBaseline(files, capture => targetTests(root, target, remaining(run), capture));
     record(dir, 'baseline.json', before);
+    if (before.flaky?.length) {
+      result.flaky = before.flaky;
+      log(dir, 'flaky-baseline', { warning: 'Flaky names excluded from identity comparison', names: before.flaky, hold: before.flakyHold });
+    }
     if (git(root, 'status', '--porcelain')) throw new Error('Tests changed baseline');
     const predictions = predictIssues(dir, root, issues.filter(i => allowedRule(target, i)), before.coverage ?? {});
     const refs = git(target.path, 'for-each-ref', '--format=%(refname:lstrip=2) %(objectname)', 'refs/heads/night-crew/');
@@ -101,6 +105,7 @@ export async function prepareTarget(dir: string, run: Run) {
     record(dir, 'baseline-checks.json', checks);
     result.stop = smokeStop(run.smoke);
     if (!before.ok) result.stop = 'NEEDS-HUMAN: failing or incomplete baseline';
+    if (before.flakyHold) result.stop = 'needs-human: flaky baseline';
     log(dir, 'plan', { source, issues: issues.length, chosen: result.decisions.filter(d => d.chosen).length,
       baseline: before.passed, stop: result.stop, failedChecks: checks.filter(c => !c.ok).map(c => c.name) });
   } catch (error) {

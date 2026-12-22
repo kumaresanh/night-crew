@@ -36,7 +36,7 @@ The report links GitHub and SonarQube Cloud for the branch. The recorded SHA ide
 
 ## Behaviour identity
 
-Keep a pristine V8 baseline. A second baseline with Node load hooks records up to 24 distinct plain argument tuples per supported function in candidate modules, before mutation. Require the same suite inventory. Serialized inputs in receipts are **not redacted**; review before sharing. The recording pass also contributes to the timing median.
+Run two pristine baselines. Differences in passing, pending or failing name multiplicities are logged as flaky and those names alone are excluded from identity comparison. More than 2% of distinct reported names blocks that target for the entire queue, including rescans. A failed or incomplete suite still blocks work at any rate. The first pristine pass supplies V8 coverage. A separate recording pass with Node load hooks records up to 24 distinct plain argument tuples per supported function in candidate modules, before mutation. Require the same suite inventory. Serialized inputs in receipts are **not redacted**; review before sharing. The recording pass also contributes to the timing median.
 
 Before replay, [structural comparison](../src/tools/structural.ts) parses both complete files and compares normalized syntax and tokens, ignoring trivia. A pass records `structural: <rewrite names>` and does not waive any other check. The closed set is:
 

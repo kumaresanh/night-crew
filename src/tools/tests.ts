@@ -15,22 +15,49 @@ export type TestSummary = {
   baselineMs?: number[];
   observations?: Record<string, string[]>;
   numericFields?: Record<string, boolean>;
+  flaky?: string[];
+  flakyHold?: boolean;
   captureError?: string;
   raw?: { stdout: string; stderr: string; status: number | null };
 };
 
-export const identities = (t: TestSummary) => JSON.stringify([t.names.toSorted(compareNames), (t.pending ?? []).toSorted(compareNames)]);
+export function identities(t: TestSummary, excluded: string[] = []) {
+  const stable = (names: string[]) => names.filter(n => !excluded.includes(n)).sort(compareNames);
+  return JSON.stringify([stable(t.names), stable(t.pending ?? [])]);
+}
+
+function inventory(t: TestSummary) {
+  const counts = new Map<string, number[]>();
+  for (const [status, names] of [t.names, t.pending ?? [], t.failed].entries()) {
+    for (const name of names) {
+      const row = counts.get(name) ?? [0, 0, 0];
+      row[status]++;
+      counts.set(name, row);
+    }
+  }
+  return counts;
+}
+
+export function compareBaselines(first: TestSummary, second: TestSummary): TestSummary {
+  const a = inventory(first), b = inventory(second);
+  const names = new Set([...a.keys(), ...b.keys()]);
+  const flaky = [...names].filter(n => a.get(n)?.join() !== b.get(n)?.join()).sort(compareNames);
+  const flakyHold = flaky.length * 50 > names.size;
+  const clean = first.ok ? second.ok ? first : second : first;
+  return { ...clean, flaky, flakyHold, ok: first.ok && second.ok && !flakyHold,
+    baselineMs: [first.elapsedMs, second.elapsedMs].filter((v): v is number => v !== undefined) };
+}
 
 // Preserve the clean run for coverage. Require the recording run to reproduce its test inventory.
 export function observedBaseline(files: string[], run: (capture?: string) => TestSummary) {
-  const clean = run();
+  const clean = compareBaselines(run(), run());
   if (!clean.ok || !files.length) return clean;
   const dir = mkdtempSync(join(tmpdir(), 'night-inputs-'));
   try {
     writeFileSync(join(dir, 'files'), JSON.stringify([...new Set(files)]));
     const observed = run(dir);
-    if (!observed.ok || identities(clean) !== identities(observed)) throw new Error('Instrumented test suite differed');
-    clean.baselineMs = [clean.elapsedMs!, observed.elapsedMs!];
+    if (!observed.ok || identities(clean, clean.flaky) !== identities(observed, clean.flaky)) throw new Error('Instrumented test suite differed');
+    if (observed.elapsedMs !== undefined) clean.baselineMs!.push(observed.elapsedMs);
     const calls: Record<string, string[]> = Object.create(null);
     for (const name of readdirSync(dir).filter(name => name.endsWith('.calls'))) {
       for (const [key, values] of JSON.parse(readFileSync(join(dir, name), 'utf8'))) {

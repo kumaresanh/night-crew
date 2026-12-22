@@ -67,7 +67,14 @@ async function scan(dir: string, queue: Queue, round: Round) {
     catch { head = 'unavailable'; }
     log(dir, 'rescan', { name: batch.name, head, revision: batch.revision, batch: batch.id });
     await prepareTarget(path, run);
-    entries.push({ name: batch.name, path, plan: load<Plan>(path, 'plan.json') });
+    const plan = load<Plan>(path, 'plan.json');
+    const block = `flaky-${batch.name}.json`;
+    if (plan.stop === 'needs-human: flaky baseline') {
+      record(dir, block, { names: plan.flaky });
+      log(dir, 'flaky-baseline', { name: batch.name, warning: plan.stop, names: plan.flaky });
+    }
+    if (existsSync(join(dir, block))) plan.stop = 'needs-human: flaky baseline';
+    entries.push({ name: batch.name, path, plan });
   }
   const history = queue.rounds.flatMap(r => r.batches.flatMap(batch => (batch.completed ?? []).map(s => {
     const { issue } = load<import('./operations.js').Evidence>(batchDir(dir, batch), `evidence/${s.id}.json`);

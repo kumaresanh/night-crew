@@ -108,6 +108,7 @@ export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
     describeLimits(run.limits),
     `Model limit: ${stopped?.includes('model limit') ? 'reached' : 'not reported'} · ${stopped ?? 'Queue complete'}`,
     `${plan.decisions.length} findings · ${plan.decisions.filter(d => d.chosen).length} selected · ${count(before)}`,
+    ...(plan.flaky?.length ? [`Warning: flaky baseline tests: ${plan.flaky.join(', ')}`] : []),
     ...checks.map(c => `Baseline ${c.name}: ${c.ok ? 'PASS' : c.detail}`),
     'Real Tirion only; no simulated fixes. Fork integration only after exact review gate approval. No PR.',
     `${run.id} · ${p.base} · ${run.started} → ${new Date().toISOString()}`].join('\n');
@@ -145,6 +146,7 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
         prior.set(`${batch.name} · ${row.issue.id}`, row);
       }
     }
+    if (plan.flaky?.length) notes.push(`${batch.name} · warning: flaky baseline tests: ${plan.flaky.join(', ')}`);
     notes.push(`${batch.name} · ${sourceLabel(plan)} · ${batch.completed?.length ?? 0} attempted · ${batch.stop ?? plan.stop ?? batch.revision}`);
     links.push(`[${batch.name}: plan](batches/${batch.id}/plan.json)`);
     for (const item of batch.completed ?? []) {

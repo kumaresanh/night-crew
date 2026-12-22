@@ -135,7 +135,7 @@ export function reviewPatch(review: Review): Outcome {
     const times = before.baselineMs ?? (before.elapsedMs === undefined ? [] : [before.elapsedMs]);
     const timing = !times.length || after.elapsedMs === undefined ? 'Missing suite timing' : slowdown(times, after.elapsedMs);
     check('Performance', timing, { baselineMs: times, afterMs: after.elapsedMs }, true);
-    const same = identities(before) === identities(after);
+    const same = identities(before, before.flaky) === identities(after, before.flaky);
     check('Tests', testProblem(before, after));
     check('Test identities', same ? undefined : 'Test identities changed');
     for (const item of review.commands()) check(item.name, item.ok ? undefined : item.detail, item.raw, item.human, item.detail);
