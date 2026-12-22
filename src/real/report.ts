@@ -1,5 +1,5 @@
 import { integration } from './integration.js';
-import { alert, tally, traps } from './sentinels.js';
+import { overview } from './overview.js';
 import { describeLimits } from '../config.js';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -99,12 +99,13 @@ export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
   const before = existsSync(join(dir, 'baseline.json')) ? baselineEvidence(dir) : undefined;
   const checks = existsSync(join(dir, 'baseline-checks.json')) ? load<Check[]>(dir, 'baseline-checks.json') : [];
   const stopped = p.stop ?? items.find(i => i.reason === 'model limit reached')?.reason;
-  const total = (status: string) => items.filter(i => i.status === status).length;
   const prior = plan.decisions.filter(d => d.prior);
   const title = `Night Crew · real target · ${sourceLabel(plan)}`;
-  const summary = [...(alert(dir) ? [alert(dir)] : []), tally(traps(dir)), `Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
+  const summary = [overview(dir, p.completed, [
+    ...prior.filter(row => row.prior?.status === 'needs-human').map(row => row.reason),
+    ...(stopped ? [stopped] : []),
+  ], false, priorCounts(prior.values())), '',
     pickerLine(dir),
-    `Accepted on retry: ${items.filter(i => i.repaired && i.status === 'accepted').length}`,
     describeLimits(run.limits),
     `Model limit: ${stopped?.includes('model limit') ? 'reached' : 'not reported'} · ${stopped ?? 'Queue complete'}`,
     `${plan.decisions.length} findings · ${plan.decisions.filter(d => d.chosen).length} selected · ${count(before)}`,
@@ -134,8 +135,7 @@ function writeReport(dir: string, title: string, summary: string, cards: Card[],
 export function queueReport(dir: string, queue: Queue, stop: string) {
   const batches = queue.rounds.flatMap(round => round.batches);
   const items = batches.flatMap(batch => batch.completed ?? []);
-  const total = (status: string) => items.filter(i => i.status === status).length;
-  const cards = [], notes = [], links = [];
+  const cards = [], notes = [], links = [], warnings: string[] = [];
   const prior = new Map<string, Plan['decisions'][number]>();
   for (const batch of batches) {
     const path = join(dir, 'batches', batch.id);
@@ -146,6 +146,7 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
         prior.set(`${batch.name} · ${row.issue.id}`, row);
       }
     }
+    if (batch.stop ?? plan.stop) warnings.push(`${batch.name}: ${batch.stop ?? plan.stop}`);
     if (plan.flaky?.length) notes.push(`${batch.name} · warning: flaky baseline tests: ${plan.flaky.join(', ')}`);
     notes.push(`${batch.name} · ${sourceLabel(plan)} · ${batch.completed?.length ?? 0} attempted · ${batch.stop ?? plan.stop ?? batch.revision}`);
     links.push(`[${batch.name}: plan](batches/${batch.id}/plan.json)`);
@@ -157,9 +158,9 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
       cards.push({ title, text: card(proof, baselineEvidence(path)), style: formatting(rule), links: reviewLinks(proof, cloud) });
     }
   }
-  const summary = [...(alert(dir) ? [alert(dir)] : []), tally(traps(dir)), `Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
+  for (const row of prior.values()) if (row.prior?.status === 'needs-human') warnings.push(row.reason);
+  const summary = [overview(dir, items, warnings, false, priorCounts(prior.values())), '',
     pickerLine(dir),
-    `Accepted on retry: ${items.filter(i => i.repaired && i.status === 'accepted').length}`,
     describeLimits(queue.limits),
     `Model limit: ${stop.includes('model limit') ? 'reached' : 'not reported'} · ${stop}`,
     `${queue.id} · ${queue.started} → ${new Date().toISOString()}`, ...notes].join('\n');

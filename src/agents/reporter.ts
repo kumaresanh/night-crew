@@ -1,5 +1,6 @@
 import { describeLimits } from '../config.js';
 import { join } from 'node:path';
+import { overview } from '../real/overview.js';
 import { simulatedPage } from '../real/report.js';
 import { save } from '../tools/logger.js';
 import type { Packet, Run } from '../types.js';
@@ -7,6 +8,7 @@ import type { Packet, Run } from '../types.js';
 export function report(dir: string, run: Run, packet: Packet) {
   const lines = [
     '# Night Crew — morning report (simulation)', '',
+    overview(dir, packet.completed, packet.stop ? [packet.stop] : [], true), '',
     `- Run: ${run.id}`, `- Started: ${run.started}`, `- Finished: ${new Date().toISOString()}`,
     `- ${describeLimits(run.limits)}`,
     `- Issues attempted: ${packet.completed.length}`,
