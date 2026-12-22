@@ -14,6 +14,24 @@ The Verifier ignores the Fixer’s claims. A rejection takes precedence over a h
 | Checks and rescan | A green build, lint or typecheck must stay green. Compare pre-existing failures per file when possible; otherwise hold. Reproduce the target by rule and whitespace-normalized message (including symbol and case), at the stated line or a unique match within two lines. Remove that occurrence from the file’s diagnostic multiset. Each post-fix finding must consume one remaining occurrence of its own rule and message at the mapped line or nearby within the same replacement hunk. For numeric metric messages, match the normalized wording at the mapped declaration line (no nearby allowance) and reject any increase. A recurrence at the target edit, new identity or extra copy rejects. Two different unused names on one line are distinct. The fixture uses simulated diagnostics. |
 | Coverage | Require V8 hits on removed code before and added code after. Ignore trivia and delimiter-only lines using parsed tokens. Overlapping zero-count ranges still invalidate a line. A hit is not an assertion, branch proof or source map. |
 
+## Cloud review gate
+
+Cloud discovery never replaces the local checks above. The Planner stores `source` and the original issue `id` in `plan.json`. If it cannot establish the pinned base revision, it discards Cloud locations and scans locally. For S2871, the installed SonarJS `no-alphabetical-sort` rule requires TypeScript parser services. The Verifier builds a fresh type-aware program for each version of the file in addition to the ordinary scan. It records **local SonarJS** as the rule proof only when it reproduces the original and the rescan clears it without new findings. The comparator must preserve UTF-16 code-unit order and leave `undefined` last, not impose locale or numeric ordering.
+
+If the Cloud finding cannot be reproduced locally, the default is **needs-human**, not permission to push. The only alternate proof is read-only and requires every other check to pass. An existing remote review branch must have a locally available commit with the pinned parent and identical diff. The Verifier checks the exact analysis before and after reading both an OK gate and the branch’s open issues. The original key and any finding for the same rule and file must be absent. Incomplete results (including more than one 500-issue page), changed revisions or errors cannot clear the hold. Evidence and reports identify **Cloud gate and branch issue absence** separately from local proof. No other hold or rejection can be overridden.
+
+For a `cloud` target, only an accepted, committed patch reaches the Omega Publisher. It checks `git ls-remote` for the exact review ref. A matching SHA recovers an interrupted push; a different tip or failed publication requires human review. Only an absent ref is pushed, using the verified SHA and an explicit destination. The Fixer is not the publisher. No PR, merge, force push or branch deletion occurs.
+
+The Verifier waits for the latest branch analysis to match the pushed SHA, reads the branch gate and checks the latest analysis again. A changed analysis cannot clear the gate. `evidence/<key>-push.json` records the branch, SHA and polling deadline; `-gate.json` records the result. Restarting does not reset the ten-minute default (`cloud.gateTimeoutMs`) or the night deadline.
+
+| Result | Morning verdict |
+| --- | --- |
+| `OK` for the pushed commit | `accepted · gate passed` |
+| `ERROR` for that commit | `needs-human · gate failed`, with failing metrics and thresholds; branch retained |
+| Timeout, missing analysis, unavailable API or indeterminate status | `accepted · gate pending` — local acceptance only. Recheck on watch heartbeats and rescans until the night ends. |
+
+The report links GitHub and SonarQube Cloud for the branch. The recorded SHA identifies the reviewed version even if someone moves the branch later. No verdict authorizes a merge.
+
 ## Behaviour identity
 
 Keep a pristine V8 baseline. A second baseline with Node load hooks records up to 24 distinct plain argument tuples per supported function in candidate modules, before mutation. Require the same suite inventory. Serialized inputs in receipts are **not redacted**; review before sharing. The recording pass also contributes to the timing median.
