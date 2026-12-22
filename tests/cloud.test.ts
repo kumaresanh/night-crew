@@ -51,6 +51,14 @@ function temp(t: TestContext) {
   return dir;
 }
 
+test('only the JavaScript S2871 problem is eligible for Cloud sort review', async t => {
+  const issues = ['javascript:S2871', 'javascript:S1481', 'typescript:S2871'].map((rule, index) =>
+    ({ ...smell, key: `sort${index}`, type: 'BUG', rule }));
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ total: issues.length, issues }));
+  const findings = await new SonarQubeCloudSource(project, temp(t)).issues();
+  assert.deepEqual(findings.map(i => !!i.unsafe), [false, true, true]);
+});
+
 test('Cloud paginates, uses bearer auth, and resumes from a project-bound snapshot', async t => {
   const dir = temp(t);
   const calls: URL[] = [];

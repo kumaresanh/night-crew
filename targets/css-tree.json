@@ -1,11 +1,18 @@
 {
   "path": ".night/targets/css-tree",
   "revision": "f8980154f79110833bf56c391cd45fe5f9205752",
+  "cloud": {
+    "organization": "kumaresanh",
+    "projectKey": "kumaresanh_csstree",
+    "remote": "https://github.com/kumaresanh/csstree.git",
+    "baseBranch": "master"
+  },
   "sourceDirs": ["lib"],
   "install": ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
   "test": ["node", "lib/__tests/*.js", "lib/__tests/helpers/setup.js"],
   "reporter": "mocha",
   "checks": { "lint": ["npm", "run", "lint"], "build": ["npm", "run", "build"] },
-  "allowedRules": ["S1488", "S1066", "S1854", "S1871", "S4624", "S1121"],
+  "allowedRules": ["S2871"],
+  "localFallbackRules": ["S1488", "S1066", "S1854", "S1871", "S4624", "S1121"],
   "diffBudget": 40
 }

@@ -7,7 +7,7 @@ import type { Run } from '../types.js';
 import { SonarQubeCloudSource, type IssueSource } from './cloud.js';
 import { command, targetTests } from './commands.js';
 import { LocalSonarJsSource } from './local.js';
-import { plan, setting, type Target } from './target.js';
+import { allowedRule, plan, setting, type Target } from './target.js';
 import { classify } from './tirion.js';
 import { checkout } from './worktree.js';
 
@@ -66,7 +66,7 @@ export async function prepareTarget(dir: string, run: Run) {
     log(dir, 'source', { source });
     console.log(source);
     record(dir, 'issues.json', issues);
-    const files = issues.filter(i => target.allowedRules.includes(i.rule)).map(i => i.file);
+    const files = issues.filter(i => allowedRule(target, i)).map(i => i.file);
     const before = observedBaseline(files, capture => targetTests(root, target, remaining(run), capture));
     record(dir, 'baseline.json', before);
     if (git(root, 'status', '--porcelain')) throw new Error('Tests changed baseline');

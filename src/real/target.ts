@@ -20,6 +20,7 @@ export function validateCloud(cloud: Cloud) {
 
 export type Target = {
   cloud?: Cloud;
+  localFallbackRules?: string[];
   path: string; revision: string; install: string[]; test: string[]; reporter: 'jasmine' | 'node-tap' | 'mocha' | 'group-counts';
   checks: Record<string, string[]>; allowedRules: string[]; allowedFiles?: string[];
   project?: string; diffBudget: number; sourceDirs?: string[];
@@ -38,6 +39,7 @@ export function loadTarget(name: string): Target {
   if (!target.path || !/^[a-f0-9]{40}$/.test(target.revision) || !command(target.install) ||
       !command(target.test) || !['jasmine', 'node-tap', 'mocha', 'group-counts'].includes(target.reporter) || !target.checks ||
       !Object.values(target.checks).every(command) || !command(target.allowedRules) ||
+      (target.localFallbackRules !== undefined && !command(target.localFallbackRules)) ||
       (target.allowedFiles && !command(target.allowedFiles)) || !Number.isSafeInteger(target.diffBudget) || target.diffBudget < 1) {
     throw new Error('Invalid target configuration');
   }
@@ -51,11 +53,19 @@ export const safety = ['S1125', 'S1488', 'S3626', 'S1126', 'S1940', 'S4165', 'S1
 export const formatting = (rule: string) => rule === 'S3723' || rule === 'S1110';
 const severity = ['MAJOR', 'MINOR', 'INFO'];
 
+// S2871 is a type-aware problem rule, not a local suggestion. Opt in only for Cloud.
+export function allowedRule(target: Target, issue: Issue) {
+  const fallback = target.cloud && issue.source === 'local';
+  const rules = fallback ? target.localFallbackRules ?? target.allowedRules : target.allowedRules;
+  const sort = target.cloud && issue.source === 'cloud' && issue.rule === 'S2871';
+  return rules.includes(issue.rule) && (sort || safety.includes(issue.rule));
+}
+
 function skip(issue: Issue, target: Target, coverage: Coverage) {
   if (issue.unsafe) return issue.unsafe;
   if (issue.rule === 'S1121' && issue.source !== 'local') return 'Unverified assignment order';
   if (!/^[\w-]{1,90}$/.test(issue.id)) return 'Unsafe issue key';
-  if (!safety.includes(issue.rule) || !target.allowedRules.includes(issue.rule)) return 'Not an allowed low-risk smell';
+  if (!allowedRule(target, issue)) return 'Not an allowed low-risk smell';
   if (!severity.includes(issue.severity)) return 'Severity requires human review';
   if (target.sourceDirs && !target.sourceDirs.some(dir => issue.file === dir || issue.file.startsWith(`${dir}/`))) return 'Outside source directories';
   if (protectedPath(issue.file, target.allowedFiles)) return 'Protected or out-of-scope file';
@@ -66,7 +76,7 @@ export type Prior = { branch: string; commit: string; status: 'already-fixed' | 
 export function plan(issues: Issue[], target: Target, coverage: Coverage, limit: number, lookup?: (issue: Issue) => Prior | undefined) {
   const files = new Set<string>();
   let style = 0;
-  const score = (issue: Issue) => 10 * safety.indexOf(issue.rule) + severity.indexOf(issue.severity);
+  const score = (issue: Issue) => 10 * (issue.rule === 'S2871' ? safety.length : safety.indexOf(issue.rule)) + severity.indexOf(issue.severity);
   return [...issues].sort((a, b) => score(a) - score(b) || a.id.localeCompare(b.id)).map(issue => {
     const excluded = skip(issue, target, coverage);
     const prior = excluded ? undefined : lookup?.(issue);

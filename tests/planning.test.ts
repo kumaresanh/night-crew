@@ -8,13 +8,33 @@ import { LocalSonarJsSource } from '../src/real/local.js';
 import { plan, safety, loadTarget } from '../src/real/target.js';
 import { testDir } from './sample.js';
 
-test('every allowed rule exists as a SonarJS suggestion; all target settings are reviewed', () => {
+test('local rules are SonarJS suggestions; Cloud S2871 is a problem rule', () => {
   const plugin = createRequire(resolve('tools/sonar/package.json'))('eslint-plugin-sonarjs');
   const rules = Object.values<{ meta: { type: string; docs: { url: string } } }>(plugin.rules);
   const suggestions = rules.filter(r => r.meta.type === 'suggestion').map(r => r.meta.docs.url.match(/S\d+/)?.[0]);
   for (const rule of safety) assert.ok(suggestions.includes(rule), rule);
   for (const target of ['decimal', 'css-tree', 'fast-xml-parser']) {
-    for (const rule of loadTarget(target).allowedRules) assert.ok(safety.includes(rule));
+    const config = loadTarget(target);
+    for (const rule of config.localFallbackRules ?? config.allowedRules) assert.ok(safety.includes(rule));
+    if (target === 'css-tree') {
+      assert.deepEqual(config.allowedRules, ['S2871']);
+      assert.ok(rules.some(r => r.meta.type === 'problem' && r.meta.docs.url.includes('S2871')));
+    }
+  }
+});
+
+test('css-tree selects S2871 only from Cloud and retains local fallback rules and scope', () => {
+  const target = loadTarget('css-tree');
+  const chosen = (source: 'local' | 'cloud', rule: string, file = 'lib/a.js') => {
+    const issue = { id: 'key', file, line: 1, message: 'test', rule, severity: 'MAJOR', source };
+    return plan([issue], target, { [file]: [1] }, 1)[0].chosen;
+  };
+  assert.ok(chosen('cloud', 'S2871'));
+  assert.ok(!chosen('cloud', 'S2871', 'lib/__tests/exports.js'));
+  assert.ok(!chosen('local', 'S2871'));
+  for (const rule of ['S1488', 'S1066', 'S1854', 'S1871', 'S4624', 'S1121']) {
+    assert.ok(chosen('local', rule));
+    assert.ok(!chosen('cloud', rule));
   }
 });
 

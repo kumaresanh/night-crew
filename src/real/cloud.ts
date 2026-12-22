@@ -59,7 +59,8 @@ function issue(value: unknown, project: string): Issue {
   const line = typeof value.line === 'number' && Number.isSafeInteger(value.line) && value.line > 0 ? value.line : 0;
   const severity = typeof value.severity === 'string' ? value.severity : '';
   const result: Issue = { id: value.key, rule, file, line, message: value.message, severity, source: 'cloud' };
-  if (value.type !== 'CODE_SMELL') result.unsafe = 'Not a code smell';
+  const sortProblem = value.type === 'BUG' && value.rule === 'javascript:S2871';
+  if (value.type !== 'CODE_SMELL' && !sortProblem) result.unsafe = 'Not a code smell';
   else if (!rule || !line || !severity || (value.project !== undefined && value.project !== project) ||
     (value.textRange !== undefined && (!object(value.textRange) || value.textRange.startLine !== line)) ||
     /[:\\\x00-\x1f]/.test(file) || file.split('/').some(part => !part || part === '.' || part === '..')) {
