@@ -1,3 +1,4 @@
+import { alert, tally, traps } from './sentinels.js';
 import { describeLimits } from '../config.js';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -83,7 +84,7 @@ export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
   const total = (status: string) => items.filter(i => i.status === status).length;
   const prior = plan.decisions.filter(d => d.prior);
   const title = `Night Crew · real target · ${sourceLabel(plan)}`;
-  const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
+  const summary = [...(alert(dir) ? [alert(dir)] : []), tally(traps(dir)), `Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
     `Accepted on retry: ${items.filter(i => i.repaired && i.status === 'accepted').length}`,
     describeLimits(run.limits),
     `Model limit: ${stopped?.includes('model limit') ? 'reached' : 'not reported'} · ${stopped ?? 'Queue complete'}`,
@@ -135,7 +136,7 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
       cards.push({ title, text: card(proof, baselineEvidence(path)), style: formatting(rule), links: reviewLinks(proof, cloud) });
     }
   }
-  const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
+  const summary = [...(alert(dir) ? [alert(dir)] : []), tally(traps(dir)), `Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
     `Accepted on retry: ${items.filter(i => i.repaired && i.status === 'accepted').length}`,
     describeLimits(queue.limits),
     `Model limit: ${stop.includes('model limit') ? 'reached' : 'not reported'} · ${stop} · no merge approval`,

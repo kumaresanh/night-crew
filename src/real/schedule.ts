@@ -16,7 +16,7 @@ function pickOne(queue: { name: string; rows: Choice[] }, budget: Budget, style:
     else if (budget.left > 0) {
       budget.files.add(key);
       row.chosen = true;
-      row.reason = `Covered, allowed ${row.issue.rule}; ordered queue`;
+      row.reason = `Covered, allowed ${row.issue.rule}; ordered queue${row.override ?? ''}`;
       if (style) budget.styleLeft--;
       budget.left--;
       return;

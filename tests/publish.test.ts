@@ -13,11 +13,25 @@ import { refreshQueue, type Queue } from '../src/real/queue.js';
 import { record } from '../src/real/prepare.js';
 import { pollGate } from '../src/real/cloud.js';
 import { matchingReview, publishReview } from '../src/real/publish.js';
+import { plant } from '../src/real/canary.js';
+import { alert, assertPublishable, register, tally, traps } from '../src/real/sentinels.js';
 import { prompt } from '../src/real/tirion.js';
 
 const cloud = { organization: 'kumaresanh', projectKey: 'kumaresanh_csstree',
   remote: 'https://github.com/kumaresanh/csstree.git', baseBranch: 'master' };
 const commit = 'a'.repeat(40), branch = 'night-crew/key', ref = `refs/heads/${branch}`;
+
+test('canaries cannot publish and a missed trap closes publication across batches', t => {
+  const dir = testDir(t), batch = join(dir, 'batches', 'first');
+  mkdirSync(batch, { recursive: true });
+  assert.throws(() => publishReview('.', cloud, 'canary-1', commit, () => assert.fail()), /canary/);
+  for (let n = 0; n < 42; n++) register(batch, { id: `canary-${n}`, status: n ? 'rejected' : 'accepted', reason: 'test' });
+  assert.equal(tally(traps(dir)), 'Canaries: 40 planted, 39 caught (rejected or held), 1 accepted');
+  assert.match(alert(dir)!, /RED ALERT/);
+  assert.throws(() => assertPublishable('real', join(dir, 'batches', 'second')), /publishing stopped/);
+  const issue = { id: 'key', source: 'cloud' as const, file: 'lib/a.js', rule: 'S2871', severity: 'CRITICAL', line: 1, message: 'sort' };
+  assert.match(plant('function f(a) { return a.sort(); }', issue, 0), /sort\(\(a, b\) => a > b/);
+});
 
 test('publish one exact ref and recover a lost push receipt from ls-remote', () => {
   let tip = '';

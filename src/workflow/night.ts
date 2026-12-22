@@ -15,7 +15,7 @@ import { persist, restore } from './checkpoint.js';
 import { perform } from './operations.js';
 
 const owner = {
-  plan: 'Planner', baseline: 'Verifier', worktree: 'Fixer', fix: 'Fixer', verify: 'Verifier', repair: 'Fixer', recheck: 'Verifier', push: 'Publisher', gate: 'Verifier', report: 'Reporter',
+  plan: 'Planner', baseline: 'Verifier', worktree: 'Fixer', fix: 'Fixer', canary: 'Verifier', probe: 'Verifier', verify: 'Verifier', repair: 'Fixer', recheck: 'Verifier', push: 'Publisher', gate: 'Verifier', report: 'Reporter',
 } as const;
 const roles = {
   Planner: ['Verifier', 'Reporter'], Verifier: ['Fixer', 'Planner', 'Reporter', 'Publisher'],
@@ -79,16 +79,20 @@ function graph(run: Run, agents: ReturnType<typeof crew>['agents']) {
     const next = i === run.limits.maxIssues ? 'report' : `plan${i + 1}`;
     function add(phase: Phase, ...targets: string[]) {
       const id = `${phase}${i}`;
-      const inputFrom = id === 'plan1' ? 'nodes.setup.content' : phase === 'fix' ? `nodes.worktree${i}.content` : undefined;
+      const sameRole: Partial<Record<Phase, Phase>> = { fix: 'worktree', verify: 'canary', recheck: 'probe' };
+      const previous = sameRole[phase];
+      const inputFrom = id === 'plan1' ? 'nodes.setup.content' : previous ? `nodes.${previous}${i}.content` : undefined;
       steps.push(agentStep(id, spec(owner[phase]), { handoffs: 'route', ...(inputFrom && { inputFrom }) }));
       for (const target of targets) edges.push(workflowEdge(id, target));
     }
     add('plan', `baseline${i}`, 'report');
     add('baseline', `worktree${i}`, next);
     add('worktree', `fix${i}`);
-    add('fix', `verify${i}`, next);
+    add('fix', `canary${i}`, next);
+    add('canary', `verify${i}`);
     add('verify', `repair${i}`, `push${i}`, next);
-    add('repair', `recheck${i}`, next);
+    add('repair', `probe${i}`, next);
+    add('probe', `recheck${i}`);
     add('recheck', `push${i}`, next);
     add('push', `gate${i}`, next);
     add('gate', next);

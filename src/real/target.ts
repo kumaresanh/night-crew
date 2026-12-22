@@ -81,7 +81,7 @@ export function plan(issues: Issue[], target: Target, coverage: Coverage, limit:
   return [...issues].sort((a, b) => score(a) - score(b) || a.id.localeCompare(b.id)).map(issue => {
     const excluded = skip(issue, target, coverage);
     const prior = excluded ? undefined : lookup?.(issue);
-    if (prior) return { issue, eligible: false, chosen: false, prior,
+    if (prior) return { issue, override: undefined, eligible: false, chosen: false, prior,
       reason: `${prior.status}: ${prior.branch} ${prior.commit}${prior.status === 'needs-human' ? ' does not confirm a change to this file' : ''}` };
     let reason = excluded;
     if (!reason && files.has(issue.file)) reason = 'One issue per file';
@@ -92,6 +92,6 @@ export function plan(issues: Issue[], target: Target, coverage: Coverage, limit:
       if (formatting(issue.rule)) style++;
     }
     const override = severity.includes(issue.severity) ? '' : '; severity override: explicitly allowed rule';
-    return { issue, eligible: !excluded, chosen: !reason, reason: reason ?? `Covered, allowed ${issue.rule}; safety/value rank ${score(issue)}${override}` };
+    return { issue, ...(!excluded && override && { override }), eligible: !excluded, chosen: !reason, reason: reason ?? `Covered, allowed ${issue.rule}; safety/value rank ${score(issue)}${override}` };
   });
 }

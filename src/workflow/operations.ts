@@ -79,7 +79,12 @@ export async function perform(dir: string, run: Run, p: Packet): Promise<Packet>
         case 'fix': {
           const edit = await runFixer(dir, issue, p.base, Math.min(limits.fixerTimeout, remaining));
           log(dir, 'fixer', { issue: issue.id, ...edit });
-          return { ...p, phase: 'verify', ...edit };
+          return { ...p, phase: 'canary', ...edit };
+        }
+        case 'canary': {
+          const path = join(dir, 'evidence', `${issue.id}-canary.json`);
+          if (!existsSync(path)) save(path, JSON.stringify({ simulation: true, phase: p.phase }));
+          return { ...p, phase: 'verify' };
         }
         case 'verify': {
           const outcome = verify(dir, issue, p.base, p.before!, testMs);

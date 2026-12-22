@@ -93,10 +93,13 @@ test('squares negatives', () => assert.equal(square(-2), 4));\n`);
       return [{ session: crypto.randomUUID(), exit: 0, requests: 3, reason: 'done', elapsedMs: 1, limit: false, resultFile: '' }];
     };
     let step: import('../src/types.js').Packet = { ...packet, phase: 'fix' };
-    for (const phase of ['verify', 'repair', 'recheck', 'plan']) {
+    for (const phase of ['canary', 'verify', 'repair', 'probe', 'recheck', 'plan']) {
       step = await performTarget(trial, { ...run, id: trialId }, step, undefined, stub);
       assert.equal(step.phase, phase);
     }
+    const planted = JSON.parse(readFileSync(join(trial, 'canaries.json'), 'utf8'));
+    assert.equal(planted.length, 2);
+    assert.ok(planted.every((row: { status: string }) => row.status === 'rejected'));
     assert.equal(new Set(roots).size, 2);
     assert.equal(step.completed[0].status, success ? 'accepted' : 'rejected');
     assert.ok(step.completed[0].repaired);

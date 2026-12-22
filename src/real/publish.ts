@@ -1,7 +1,9 @@
 import { git } from '../tools/git.js';
+import { assertPublishable } from './sentinels.js';
 import { validateCloud, type Cloud } from './target.js';
 
 function inspectReview(path: string, cloud: Cloud, key: string, run: typeof git) {
+  assertPublishable(key);
   validateCloud(cloud);
   const { remote, baseBranch } = cloud;
   const branch = `night-crew/${key}`;

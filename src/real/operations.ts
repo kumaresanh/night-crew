@@ -16,6 +16,7 @@ import { pace, waitUntil } from './schedule.js';
 import { setting } from './target.js';
 import { tirion, type Attempt } from './tirion.js';
 import { assertOwned, checkout, digest, publishLocal, scope, scratch } from './worktree.js';
+import { challenge } from './canary.js';
 import { feedback } from './repair.js';
 import { morning } from './report.js';
 
@@ -99,6 +100,15 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue, fixer: ty
   const repaired = p.phase === 'repair' || p.phase === 'recheck';
   const key = `${repaired ? 'repair' : 'edit'}-${issue.id}`;
   if (p.phase === 'push' || p.phase === 'gate') return reviewStep(dir, run, p);
+  if (p.phase === 'canary' || p.phase === 'probe') {
+    try {
+      challenge(dir, run, issue, p.phase === 'probe', verifyTarget);
+    } catch (error) {
+      log(dir, 'canary-error', { issue: issue.id, reason: String(error) });
+      return { ...p, phase: p.phase === 'probe' ? 'recheck' : 'verify', failure: 'Canary verification failed' };
+    }
+    return { ...p, phase: p.phase === 'probe' ? 'recheck' : 'verify' };
+  }
   if (p.failure) throw new Error(p.failure);
   if (p.phase === 'worktree' && run.pacing) {
     const { anchor, slots, offset } = run.pacing;
@@ -134,7 +144,7 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue, fixer: ty
     const last = attempts.at(-1)!;
     if (last.reason !== 'done') return { issue, attempts, status: 'failed', reason: last.reason,
       diff: git(root, 'diff', '--no-ext-diff', '--no-textconv', target.revision) };
-    return { ...p, phase: repaired ? 'recheck' : 'verify', session: last.session };
+    return { ...p, phase: repaired ? 'probe' : 'canary', session: last.session };
   }
   const proof = `evidence/${issue.id}-${repaired ? 'repair-' : ''}proof.json`;
   if (existsSync(join(dir, proof))) return load<Evidence>(dir, proof);

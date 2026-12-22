@@ -7,6 +7,7 @@ import { missingOriginal } from '../tools/proof.js';
 import { pollGate, readGate, type Gate } from './cloud.js';
 import type { Evidence } from './operations.js';
 import { deadline, load, record, remaining } from './prepare.js';
+import { assertPublishable } from './sentinels.js';
 import { matchingReview, publishReview } from './publish.js';
 
 export async function proveExisting(dir: string, run: Run, item: Evidence, match = matchingReview) {
@@ -74,6 +75,7 @@ export async function reviewStep(dir: string, run: Run, packet: Packet, publish 
   if (packet.phase !== 'push') throw new Error('Unexpected review phase');
   remaining(run);
   try {
+    assertPublishable(item.issue.id, dir);
     const result = publish(run.target!.path, cloud, item.issue.id, item.commit);
     const file = `${prefix}-push.json`;
     if (!existsSync(join(dir, file))) record(dir, file, { ...result, until: Date.now() + (cloud.gateTimeoutMs ?? 600_000) });

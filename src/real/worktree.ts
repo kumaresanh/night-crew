@@ -3,6 +3,7 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSy
 import { dirname, join, resolve } from 'node:path';
 import { git } from '../tools/git.js';
 import { save } from '../tools/logger.js';
+import { assertPublishable } from './sentinels.js';
 import type { Issue } from './cloud.js';
 import type { Target } from './target.js';
 
@@ -45,6 +46,7 @@ export function scope(target: Target, root: string, file: string) {
 
 // Create, never overwrite. A completed ref is reusable only with this exact run's receipt.
 export function publishLocal(target: Target, root: string, issue: Issue, summary: string, hash: string, dir: string) {
+  assertPublishable(issue.id, dir);
   const name = `night-crew/${issue.id}`;
   const receipt = join(dir, 'evidence', `${issue.id}-commit.json`);
   if (existsSync(receipt)) {
