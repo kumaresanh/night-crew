@@ -5,7 +5,21 @@ import { protectedPath } from '../tools/safety.js';
 import type { Issue } from './cloud.js';
 import type { Coverage } from '../tools/coverage.js';
 
+export type Cloud = { organization: string; projectKey: string; remote: string; baseBranch: string; gateTimeoutMs?: number };
+
+export function validateCloud(cloud: Cloud) {
+  const { organization, projectKey, remote, baseBranch, gateTimeoutMs } = cloud;
+  if (![organization, projectKey, remote, baseBranch].every(v => typeof v === 'string' && v.length > 0) ||
+      !/^[\w-]+$/.test(organization) || !/^[\w.:-]+$/.test(projectKey) ||
+      !/^https:\/\/github\.com\/[\w-]+\/[\w-][\w.-]*\.git$/.test(remote) ||
+      !/^[\w.-]+(?:\/[\w.-]+)*$/.test(baseBranch) ||
+      (gateTimeoutMs !== undefined && (!Number.isSafeInteger(gateTimeoutMs) || gateTimeoutMs < 1))) {
+    throw new Error('Invalid Cloud configuration');
+  }
+}
+
 export type Target = {
+  cloud?: Cloud;
   path: string; revision: string; install: string[]; test: string[]; reporter: 'jasmine' | 'node-tap' | 'mocha' | 'group-counts';
   checks: Record<string, string[]>; allowedRules: string[]; allowedFiles?: string[];
   project?: string; diffBudget: number; sourceDirs?: string[];
@@ -27,6 +41,7 @@ export function loadTarget(name: string): Target {
       (target.allowedFiles && !command(target.allowedFiles)) || !Number.isSafeInteger(target.diffBudget) || target.diffBudget < 1) {
     throw new Error('Invalid target configuration');
   }
+  if (target.cloud !== undefined) validateCloud(target.cloud);
   return { ...target, path: resolve(target.path) };
 }
 

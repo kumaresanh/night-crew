@@ -21,7 +21,7 @@ async function retryRateLimit(response: Response, attempt: number) {
   await delay(Math.max(0, ms));
 }
 
-async function request(path: string, params: Record<string, string>, token?: string): Promise<Fields> {
+async function request(path: string, params: Record<string, string>, token?: string, signal?: AbortSignal): Promise<Fields> {
   const url = new URL(path, 'https://sonarcloud.io/api/');
   url.search = new URLSearchParams(params).toString();
   for (let attempt = 0; ; attempt++) {
@@ -29,12 +29,12 @@ async function request(path: string, params: Record<string, string>, token?: str
     try {
       response = await fetch(url, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
-        redirect: 'error', signal: AbortSignal.timeout(15_000),
+        redirect: 'error', signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000),
       });
     } catch {
       throw new Error('SonarQube Cloud request failed or timed out');
     }
-    if (response.status === 429) {
+    if (response.status === 429 && !signal) {
       await retryRateLimit(response, attempt);
       continue;
     }
@@ -82,9 +82,17 @@ function readPage(data: Fields, page: number, total?: number) {
   return { count, entries: data.issues };
 }
 
+export async function latestAnalysis(project: string, branch: string, signal?: AbortSignal) {
+  const data = await request('project_analyses/search', { project, branch, ps: '1' }, undefined, signal);
+  if (!Array.isArray(data.analyses)) throw new Error('Invalid Cloud analysis response');
+  const latest = data.analyses[0];
+  return object(latest) ? latest : undefined;
+}
+
 export class SonarQubeCloudSource implements IssueSource {
   readonly #token?: string;
-  constructor(private project: string, private dir: string, token?: string) {
+  constructor(private project: string, private dir: string, token?: string,
+    private pin?: { branch: string; revision: string }) {
     this.#token = token;
   }
 
@@ -93,15 +101,22 @@ export class SonarQubeCloudSource implements IssueSource {
     const path = join(this.dir, 'cloud-issues.json');
     if (existsSync(path)) {
       const cache = JSON.parse(readFileSync(path, 'utf8'));
-      if (cache.project !== this.project || !Array.isArray(cache.issues)) throw new Error('Invalid Cloud issue cache');
+      if (cache.project !== this.project || cache.branch !== this.pin?.branch ||
+          cache.revision !== this.pin?.revision || !Array.isArray(cache.issues)) throw new Error('Invalid Cloud issue cache');
       return cache.issues;
     }
+    const checkPin = async () => {
+      if (!this.pin) return;
+      const analysis = await latestAnalysis(this.project, this.pin.branch);
+      if (analysis?.revision !== this.pin.revision) throw new Error(`Cloud revision ${analysis?.revision ?? 'missing'} differs from pin ${this.pin.revision}`);
+    };
+    await checkPin();
     const issues: Issue[] = [];
     const seen = new Set<string>();
     let total: number | undefined;
     for (let page = 1; ; page++) {
       const data = await request('issues/search', {
-        componentKeys: this.project, resolved: 'false', ps: '500', p: String(page),
+        componentKeys: this.project, ...(this.pin && { branch: this.pin.branch }), resolved: 'false', ps: '500', p: String(page),
       }, this.#token);
       const { count, entries } = readPage(data, page, total);
       total = count;
@@ -114,8 +129,9 @@ export class SonarQubeCloudSource implements IssueSource {
       if (issues.length === total) break;
       if (!entries.length || issues.length > total) throw new Error('Inconsistent SonarQube Cloud issue count');
     }
+    await checkPin();
     mkdirSync(this.dir, { recursive: true });
-    save(path, JSON.stringify({ project: this.project, issues }, null, 2) + '\n');
+    save(path, JSON.stringify({ project: this.project, ...this.pin, issues }, null, 2) + '\n');
     return issues;
   }
 }

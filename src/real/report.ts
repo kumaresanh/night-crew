@@ -50,6 +50,8 @@ header pre{font:inherit}article{border-left:5px solid #387b83}</style><header><h
 ${articles.join('\n')}</html>\n`;
 }
 
+const sourceLabel = (plan: Plan) => plan.source === 'local' ? 'Local SonarJS (local)' : plan.source;
+
 function priorCounts(rows: Iterable<Plan['decisions'][number]>) {
   const all = [...rows];
   const fixed = all.filter(d => d.prior?.status === 'already-fixed').length;
@@ -63,7 +65,7 @@ export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
   const stopped = p.stop ?? items.find(i => i.reason === 'model limit reached')?.reason;
   const total = (status: string) => items.filter(i => i.status === status).length;
   const prior = plan.decisions.filter(d => d.prior);
-  const title = `Night Crew · real target · ${plan.source}`;
+  const title = `Night Crew · real target · ${sourceLabel(plan)}`;
   const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
     describeLimits(run.limits),
     `Model limit: ${stopped?.includes('model limit') ? 'reached' : 'not reported'} · ${stopped ?? 'Queue complete'}`,
@@ -105,7 +107,7 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
         prior.set(`${batch.name} · ${row.issue.id}`, row);
       }
     }
-    notes.push(`${batch.name} · ${plan.source} · ${batch.completed?.length ?? 0} attempted · ${batch.stop ?? plan.stop ?? batch.revision}`);
+    notes.push(`${batch.name} · ${sourceLabel(plan)} · ${batch.completed?.length ?? 0} attempted · ${batch.stop ?? plan.stop ?? batch.revision}`);
     links.push(`[${batch.name}: plan](batches/${batch.id}/plan.json)`);
     for (const item of batch.completed ?? []) {
       const proof = load<Evidence>(path, `evidence/${item.id}.json`);

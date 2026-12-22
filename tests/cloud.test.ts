@@ -16,6 +16,29 @@ test('replay filtered public SonarQube Cloud responses without a live token', as
 });
 
 // The remaining API examples are synthetic.
+import { discover } from '../src/real/prepare.js';
+import { loadTarget } from '../src/real/target.js';
+
+for (const mode of ['match', 'different', 'offline', 'changed during search']) {
+  test(`Pinned Cloud discovery: ${mode}`, async t => {
+    const dir = temp(t), target = loadTarget('css-tree');
+    target.cloud = { organization: 'org', projectKey: project, remote: 'https://github.com/org/demo.git', baseBranch: 'master' };
+    let calls = 0, scans = 0;
+    t.mock.method(globalThis, 'fetch', async (url: URL) => {
+      calls++;
+      assert.equal(url.searchParams.get('branch'), 'master');
+      if (mode === 'offline') throw new Error('offline');
+      if (url.pathname.endsWith('issues/search')) return Response.json({ total: 1, issues: [smell] });
+      const mismatch = mode === 'different' || (mode === 'changed during search' && calls > 1);
+      return Response.json({ analyses: [{ revision: mismatch ? 'other' : target.revision }] });
+    });
+    const result = await discover(dir, target, { async issues() { scans++; return []; } });
+    assert.equal(result.source, mode === 'match' ? 'cloud' : 'local');
+    assert.equal(scans, mode === 'match' ? 0 : 1);
+    if (mode === 'match') assert.equal(result.issues[0].id, smell.key);
+    else assert.match(readFileSync(join(dir, 'events.jsonl'), 'utf8'), /cloud-fallback.*(revision|request failed)/);
+  });
+}
 const project = 'org:demo';
 const token = 'synthetic-test-credential';
 const smell = {

@@ -7,7 +7,7 @@ import type { Run } from '../types.js';
 import { SonarQubeCloudSource, type IssueSource } from './cloud.js';
 import { command, targetTests } from './commands.js';
 import { LocalSonarJsSource } from './local.js';
-import { plan, setting } from './target.js';
+import { plan, setting, type Target } from './target.js';
 import { classify } from './tirion.js';
 import { checkout } from './worktree.js';
 
@@ -38,20 +38,33 @@ export function install(dir: string, root: string, run: Run, key: string) {
   if (git(root, 'status', '--porcelain')) throw new Error('Install changed repository state');
 }
 
+export async function discover(dir: string, target: Target, local: IssueSource) {
+  if (target.cloud) {
+    const { projectKey, baseBranch } = target.cloud;
+    try {
+      const scanner = new SonarQubeCloudSource(projectKey, dir, undefined, { branch: baseBranch, revision: target.revision });
+      return { source: 'cloud', issues: await scanner.issues() };
+    } catch (error) {
+      log(dir, 'cloud-fallback', { reason: String(error) });
+    }
+  } else if (target.project) {
+    return { source: 'cloud', issues: await new SonarQubeCloudSource(target.project, dir, setting('SONAR_TOKEN')).issues() };
+  }
+  return { source: 'local', issues: await local.issues() };
+}
+
 export async function prepareTarget(dir: string, run: Run) {
   const target = run.target!;
   if (existsSync(join(dir, 'plan.json'))) return target.revision;
-  const source = target.project ? 'SonarQube Cloud' : 'Local SonarJS (no Cloud project configured)';
-  const result: Plan = { source, decisions: [] };
-  log(dir, 'source', { source });
-  console.log(source);
+  const result: Plan = { source: 'unavailable', decisions: [] };
   try {
     if (git(target.path, 'rev-parse', 'HEAD') !== target.revision) throw new Error('Target HEAD differs from pinned revision');
     const root = checkout(target, run.id, 'baseline');
     install(dir, root, run, 'baseline');
-    const scanner: IssueSource = target.project ? new SonarQubeCloudSource(target.project, dir, setting('SONAR_TOKEN')) :
-      new LocalSonarJsSource(root, target.sourceDirs);
-    const issues = await scanner.issues();
+    const { source, issues } = await discover(dir, target, new LocalSonarJsSource(root, target.sourceDirs));
+    result.source = source;
+    log(dir, 'source', { source });
+    console.log(source);
     record(dir, 'issues.json', issues);
     const files = issues.filter(i => target.allowedRules.includes(i.rule)).map(i => i.file);
     const before = observedBaseline(files, capture => targetTests(root, target, remaining(run), capture));
