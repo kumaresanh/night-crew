@@ -1,14 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { inspect, isDeepStrictEqual, types } from 'node:util';
 import { deserialize } from 'node:v8';
-import { createContext, runInContext } from 'node:vm';
 
 export type Probe = { key: string; before: string; after: string; observed: string[]; typed: boolean[] };
 export type Replay = { compared: number; difference?: string; unknown: string[] };
 
 function boundaries(value: unknown): unknown[] {
   if (typeof value === 'number') return [0, -0, 1, -1, 0.5, Number.MAX_SAFE_INTEGER, Number.MAX_VALUE,
-    NaN, Infinity, -Infinity, value - 1, value + 1, value - 0.5, value + 0.5];
+    Number.NaN, Infinity, -Infinity, value - 1, value + 1, value - 0.5, value + 0.5];
   if (typeof value === 'string') return ['', ' ', ` ${value}`, `${value} `, ' é🚀雪 ', 'é𝄞', 'x'.repeat(16384)];
   if (typeof value === 'boolean') return [false, true];
   if (Array.isArray(value)) return [[]];
@@ -16,7 +15,7 @@ function boundaries(value: unknown): unknown[] {
   return [null, undefined];
 }
 
-// Create fresh values in each realm, without passing host functions or prototypes into evaluated code.
+// Display and deduplication only. Inputs stay data, including signed zero and sparse arrays.
 function literal(value: unknown): string {
   if (typeof value === 'string') return JSON.stringify(value);
   if (typeof value === 'bigint') return `${value}n`;
@@ -29,7 +28,7 @@ function literal(value: unknown): string {
 
 function inputs(probe: Probe) {
   const calls = probe.observed.map(data => deserialize(Buffer.from(data, 'base64')) as unknown[]);
-  const cases = new Set(calls.map(literal));
+  const cases = new Map(calls.map(args => [literal(args), args]));
   for (const args of calls) {
     for (const [index, value] of args.entries()) {
       const values = boundaries(value);
@@ -37,7 +36,7 @@ function inputs(probe: Probe) {
       for (const variant of values) {
         const next = args.slice();
         next[index] = variant;
-        cases.add(literal(next));
+        cases.set(literal(next), next);
         if (cases.size >= 1024) return cases;
       }
     }
@@ -45,12 +44,10 @@ function inputs(probe: Probe) {
   return cases;
 }
 
-function evaluator(code: string) {
-  const context = createContext(Object.create(null), { codeGeneration: { strings: false, wasm: false } });
-  const [object, array] = runInContext('[Object.prototype, Array.prototype]', context);
-  runInContext(`"use strict"; ${code}`, context);
-  return (input: string) => {
-    const args = runInContext(input, context);
+async function evaluator(url: string) {
+  const { default: candidate } = await import(url);
+  return (input: unknown[]) => {
+    const args = structuredClone(input);
     const seen = new Map<object, number>();
     function snapshot(value: unknown): unknown {
       if (typeof value === 'function' || typeof value === 'symbol') throw Error('opaque result');
@@ -59,18 +56,16 @@ function evaluator(code: string) {
       if (seen.has(value)) return { ref: seen.get(value) };
       seen.set(value, seen.size);
       const proto = Object.getPrototypeOf(value);
-      if (proto !== object && proto !== array && proto !== null) throw Error('stateful result');
+      if (proto !== Object.prototype && proto !== Array.prototype && proto !== null) throw Error('stateful result');
       const entries = Reflect.ownKeys(value).map(key => {
         const d = Object.getOwnPropertyDescriptor(value, key)!;
         if (typeof key === 'symbol' || !('value' in d)) throw Error('opaque property');
         return [key, snapshot(d.value), d.enumerable, d.writable, d.configurable];
       });
-      return { type: proto === array ? 'array' : proto === null ? 'dictionary' : 'object', entries, extensible: Object.isExtensible(value) };
+      return { type: proto === Array.prototype ? 'array' : proto === null ? 'dictionary' : 'object', entries, extensible: Object.isExtensible(value) };
     }
-    // Run the call inside the context as well; no host object is made available to the candidate.
-    context.__inputs = args;
     let value: unknown, thrown: unknown, failed = false;
-    try { value = runInContext('__candidate(...__inputs)', context); }
+    try { value = candidate(...args); }
     catch (error) {
       failed = true;
       if (types.isNativeError(error)) {
@@ -93,9 +88,9 @@ const probes: Probe[] = JSON.parse(readFileSync(0, 'utf8'));
 const report: Replay = { compared: 0, unknown: [] };
 for (const probe of probes) {
   try {
-    const original = evaluator(probe.before), patched = evaluator(probe.after);
-    for (const input of inputs(probe)) {
-      const a = original(input), b = patched(input);
+    const original = await evaluator(probe.before), patched = await evaluator(probe.after);
+    for (const [input, args] of inputs(probe)) {
+      const a = original(args), b = patched(args);
       report.compared++;
       if (!isDeepStrictEqual(a.state, b.state) || !isDeepStrictEqual(a.result, b.result)) {
         report.difference = `behaviour changed for input ${input.slice(0, 250)}: before ${a.description()}, after ${b.description()} (${probe.key})`;

@@ -1,5 +1,8 @@
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { bind } from './capabilities.js';
 import { childEnv } from './coverage.js';
@@ -59,6 +62,26 @@ function syntax(file: string, text: string, omitBodies: boolean) {
   return JSON.stringify(tree(source));
 }
 
+// The parent owns cleanup even when a timed-out replay is killed.
+function replay(probes: Probe[], timeout: number) {
+  const dir = mkdtempSync(join(tmpdir(), 'night-replay-'));
+  try {
+    let index = 0;
+    function save(code: string) {
+      const path = join(dir, `${index++}.mjs`);
+      writeFileSync(path, `${code}\nexport default __candidate;`, { flag: 'wx', mode: 0o600 });
+      return pathToFileURL(path).href;
+    }
+    const modules = probes.map(p => ({ ...p, before: save(p.before), after: save(p.after) }));
+    const script = fileURLToPath(new URL('replay.js', import.meta.url));
+    return spawnSync(process.execPath, ['--max-old-space-size=96', '--disallow-code-generation-from-strings', script], {
+      input: JSON.stringify(modules), timeout, killSignal: 'SIGKILL', env: childEnv(), encoding: 'utf8', windowsHide: true,
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+  }
+}
+
 export function behaviour(file: string, before: string, after: string, baseline: TestSummary, rule: string, timeout = 3000) {
   const result = structural(file, before, after);
   if (result.proof || result.difference) return { compared: 0, unknown: [], exempt: false, reason: result.difference, ...result };
@@ -83,9 +106,7 @@ export function behaviour(file: string, before: string, after: string, baseline:
   }
   const report: Replay = { compared: 0, unknown };
   if (probes.length) {
-    const run = spawnSync(process.execPath, ['--max-old-space-size=96', fileURLToPath(new URL('replay.js', import.meta.url))], {
-      input: JSON.stringify(probes), timeout, killSignal: 'SIGKILL', env: childEnv(), encoding: 'utf8', windowsHide: true,
-    });
+    const run = replay(probes, timeout);
     if (run.status === 0 && !run.error) {
       const output: Replay = JSON.parse(run.stdout);
       report.compared = output.compared;
