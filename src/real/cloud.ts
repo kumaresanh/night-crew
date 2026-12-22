@@ -136,6 +136,45 @@ export class SonarQubeCloudSource implements IssueSource {
   }
 }
 
+export type Gate = { status: string; raw?: unknown; failures?: string[] };
+
+function failedConditions(status: Fields) {
+  if (!Array.isArray(status.conditions)) return [];
+  return status.conditions.filter(object).filter(c => c.status === 'ERROR').map(c =>
+    `${c.metricKey}: ${c.actualValue ?? 'unknown'} ${c.comparator} ${c.errorThreshold}`);
+}
+
+// A branch gate has no revision field. Never pair it with an older analysis in the history.
+async function readGate(project: string, branch: string, commit: string, signal: AbortSignal): Promise<Gate | undefined> {
+  const latest = await latestAnalysis(project, branch, signal);
+  if (latest?.revision !== commit) return;
+  const raw = await request('qualitygates/project_status', { projectKey: project, branch }, undefined, signal);
+  const status = raw.projectStatus;
+  if (!object(status) || !['OK', 'ERROR'].includes(String(status.status))) return;
+  const confirmed = await latestAnalysis(project, branch, signal);
+  if (confirmed?.revision !== commit || confirmed.key !== latest.key || signal.aborted) return;
+  return { status: status.status === 'OK' ? 'gate passed' : 'gate failed', raw, failures: failedConditions(status) };
+}
+
+export async function pollGate(project: string, branch: string, commit: string, until: number, once = false): Promise<Gate> {
+  const pending = { status: 'gate pending' };
+  const budget = until - Date.now();
+  if (budget <= 0) return pending;
+  const signal = AbortSignal.timeout(budget);
+  while (Date.now() < until) {
+    try {
+      const gate = await readGate(project, branch, commit, signal);
+      if (gate && Date.now() < until) return gate;
+    } catch (error) {
+      // A newly pushed branch can be absent until Automatic Analysis starts.
+      if (!(error instanceof Error && error.message.endsWith('HTTP 404'))) return { ...pending, raw: String(error) };
+    }
+    if (once) break;
+    await delay(Math.min(15_000, Math.max(0, until - Date.now())));
+  }
+  return pending;
+}
+
 export async function qualityGate(project: string | undefined, token: string | undefined,
   ref: { branch: string } | { pullRequest: string }): Promise<{ status: string; raw?: unknown }> {
   if (!project?.trim() || !token?.trim()) return { status: 'gate not checked' };
