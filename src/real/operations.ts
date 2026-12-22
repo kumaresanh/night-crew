@@ -19,7 +19,7 @@ import { assertOwned, checkout, digest, publishLocal, scope, scratch } from './w
 import { morning } from './report.js';
 
 export type Evidence = Outcome & { issue: Issue; branch?: string; commit?: string; attempts?: Attempt[];
-  gate?: Gate; hash?: string };
+  gate?: Gate; ruleProof?: string; hash?: string };
 
 // Reproduce and run the proposed file in a second, verifier-owned checkout. No Fixer artifacts or dependencies cross over.
 export function verifyTarget(dir: string, run: Run, issue: Issue): Evidence {
@@ -36,7 +36,7 @@ export function verifyTarget(dir: string, run: Run, issue: Issue): Evidence {
       hash = digest(root, file);
       testRoot = checkout(target, run.id, `proof-${issue.id}-${crypto.randomUUID()}`);
       install(dir, testRoot, run, issue.id);
-      clean = new LocalSonarJsSource(testRoot).scan(file);
+      clean = new LocalSonarJsSource(testRoot).scan(file, issue.rule);
       copyFileSync(join(root, file), join(testRoot, file));
       if (digest(testRoot, file) !== hash) throw new Error('Unstable patch');
       return guardedTests(testRoot, () => targetTests(testRoot, target, remaining(run)));
@@ -48,10 +48,11 @@ export function verifyTarget(dir: string, run: Run, issue: Issue): Evidence {
     },
     scan() {
       if (digest(testRoot, file) !== hash || digest(root, file) !== hash) throw new Error('Source changed during checks');
-      return { before: clean, after: new LocalSonarJsSource(testRoot).scan(file), original: issue };
+      return { before: clean, after: new LocalSonarJsSource(testRoot).scan(file, issue.rule), original: issue };
     },
   });
-  return { ...outcome, issue, hash };
+  const rescan = outcome.checks?.find(c => c.name === 'Rule rescan');
+  return { ...outcome, issue, hash, ruleProof: rescan?.ok ? 'local SonarJS' : 'not proven' };
 }
 
 async function finalize(dir: string, run: Run, item: Evidence) {

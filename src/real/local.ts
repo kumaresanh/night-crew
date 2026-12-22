@@ -54,7 +54,19 @@ export class LocalSonarJsSource implements IssueSource {
     this.linter = new (tools('eslint').Linter)({ cwd: root, configType: 'flat' });
   }
 
-  scan(file: string): Issue[] {
+  // S2871 silently returns no diagnostics without TypeScript parser services. Use a fresh
+  // program per revision, without loading target tsconfig, plugins or ambient packages.
+  private sortDiagnostics(file: string, text: string) {
+    const program = ts.createProgram([resolve(this.root, file)], {
+      allowJs: true, checkJs: true, noEmit: true, noResolve: true, types: [], target: ts.ScriptTarget.ESNext,
+    });
+    const config = { files: ['**/*.{js,ts,cjs,mjs,cts,mts,jsx,tsx}'], plugins: { sonarjs: this.plugin },
+      languageOptions: { parser: this.parser, parserOptions: { programs: [program], tsconfigRootDir: this.root } },
+      rules: { 'sonarjs/no-alphabetical-sort': 'error' } };
+    return this.linter.verify(text, [config], { filename: file, allowInlineConfig: false });
+  }
+
+  scan(file: string, rule?: string): Issue[] {
     const text = readFileSync(join(this.root, file), 'utf8');
     const config = { files: ['**/*.{js,ts,cjs,mjs,cts,mts,jsx,tsx}'], plugins: { sonarjs: this.plugin },
       languageOptions: { parser: this.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
@@ -62,6 +74,9 @@ export class LocalSonarJsSource implements IssueSource {
         'sonarjs/prefer-immediate-return': 'warn', 'sonarjs/no-collapsible-if': 'warn',
         'sonarjs/enforce-trailing-comma': ['warn', 'always-multiline'] } };
     const messages = this.linter.verify(text, [config], { filename: file, allowInlineConfig: false });
+    if (rule === 'S2871' || /\b(?:sort|toSorted)\s*\(\s*\)/.test(text)) {
+      messages.push(...this.sortDiagnostics(file, text));
+    }
     const findings = diagnostics(this.plugin, file, messages);
     let direct: Set<string> | undefined;
     findings.forEach((issue, index) => {

@@ -8,7 +8,7 @@ import { uncoveredLines } from './coverage.js';
 import { fixerArtifacts, hiding, patchLines, protectedPath } from './safety.js';
 import { identities, type TestSummary } from './tests.js';
 
-export type Finding = { rule: string; line: number; message: string };
+export type Finding = { source?: 'local' | 'cloud'; rule: string; line: number; message: string };
 export type Check = { name: string; ok: boolean; detail: string; raw?: unknown; human?: boolean;
   diagnostics?: Record<string, string[] | null> };
 export type Outcome = {
@@ -39,6 +39,8 @@ function diagnostic({ rule, message }: Finding) {
   return { text, identity, values };
 }
 
+export const missingOriginal = 'Original issue not reproduced locally';
+
 export function scanProblem({ before, after, original }: ReturnType<Review['scan']>, lines: ReturnType<typeof patchLines>) {
   const same = (a: Finding, b: Finding) => a.rule === b.rule && diagnostic(a).identity === diagnostic(b).identity;
   const target = (f: Finding) => f.rule === original.rule && diagnostic(f).text === diagnostic(original).text;
@@ -47,7 +49,7 @@ export function scanProblem({ before, after, original }: ReturnType<Review['scan
     const nearby = before.filter(f => target(f) && Math.abs(f.line - original.line) <= 2);
     if (nearby.length === 1) index = before.indexOf(nearby[0]);
   }
-  if (index < 0) return 'Original issue not reproduced locally';
+  if (index < 0 && original.source !== 'cloud') return missingOriginal;
   const remaining = before.filter((_, i) => i !== index);
   for (const finding of after) {
     const old = finding.line - lines.added.filter(n => n < finding.line).length;
@@ -56,7 +58,7 @@ export function scanProblem({ before, after, original }: ReturnType<Review['scan
     const anchor = (line: number, deleted: number[]) => line - deleted.filter(n => n < line).length;
     const start = (rows: number[]) => rows.find(n => anchor(n, rows) === old) ?? 0;
     const offset = changed ? start(lines.added) - start(lines.removed) : 0;
-    if (changed && same(original, finding) && lines.removed.includes(before[index].line) &&
+    if (index >= 0 && changed && same(original, finding) && lines.removed.includes(before[index].line) &&
         anchor(before[index].line, lines.removed) === old) return `Issue remains or recurs: ${finding.rule} line ${finding.line}`;
     const { values } = diagnostic(finding);
     // Sonar reports function metrics on the declaration. Don't borrow a score from a nearby declaration.
@@ -72,6 +74,7 @@ export function scanProblem({ before, after, original }: ReturnType<Review['scan
     if (prior < 0) return `${finding.rule === original.rule ? 'Issue remains or recurs' : 'New issue'}: ${finding.rule} line ${finding.line}`;
     remaining.splice(prior, 1);
   }
+  if (index < 0) return missingOriginal;
 }
 
 function testProblem(before: TestSummary, after: TestSummary) {
@@ -136,7 +139,9 @@ export function reviewPatch(review: Review): Outcome {
     check('Test identities', same ? undefined : 'Test identities changed');
     for (const item of review.commands()) check(item.name, item.ok ? undefined : item.detail, item.raw, item.human, item.detail);
     const scan = review.scan();
-    check('Rule rescan', scanProblem(scan, lines), scan);
+    const rescan = scanProblem(scan, lines);
+    check('Rule rescan', rescan, scan, scan.original.source === 'cloud' && rescan === missingOriginal,
+      scan.original.source ? 'Local SonarJS: reproduced before and cleared after' : 'pass');
     const uncovered = {
       before: uncoveredLines(file, original, lines.removed, before.coverage?.[file]),
       after: uncoveredLines(file, patched, lines.added, after.coverage?.[file]),

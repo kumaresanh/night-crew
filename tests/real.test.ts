@@ -49,6 +49,29 @@ test('Local SonarJS scans real syntax and Planner excludes unsafe, duplicate and
   assert.match(scanProblem({ before, after: before, original: issue }, lines)!, /remains/);
 });
 
+test('installed SonarJS reproduces S2871 on Object.keys and clears it only after a comparator', t => {
+  const root = testDir(t), file = 'sort.js';
+  const scan = (comparator: string) => {
+    writeFileSync(join(root, file), `export function keys(types) { return Object.keys(types).sort(${comparator}); }`);
+    return new LocalSonarJsSource(root).scan(file, 'S2871');
+  };
+  const before = scan('');
+  const original = before.find(i => i.rule === 'S2871');
+  assert.ok(original, JSON.stringify(before));
+  const lines = { removed: [1], added: [1] };
+  assert.match(scanProblem({ original, before, after: before }, lines)!, /remains/);
+  const after = scan('(a, b) => { if (a < b) { return -1; } return a > b ? 1 : 0; }');
+  assert.equal(scanProblem({ original, before, after }, lines), undefined);
+});
+
+test('unreproduced Cloud findings cannot hide new local issues', () => {
+  const original = { source: 'cloud' as const, rule: 'S2871', line: 1, message: 'Cloud diagnosis' };
+  const check = (after: typeof original[]) => scanProblem({ original, before: [], after }, { removed: [1], added: [1] });
+  assert.match(check([])!, /not reproduced locally/);
+  assert.match(check([original])!, /remains/);
+  assert.match(check([{ ...original, rule: 'S1481' }])!, /New issue/);
+});
+
 test('S1066 rescan allows lower complexity only at the same mapped declaration', () => {
   const original = { rule: 'S1066', line: 222, message: 'Merge this if statement.' };
   const complexity = (score: number, line = 92) => ({ rule: 'S3776', line,

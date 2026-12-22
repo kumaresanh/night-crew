@@ -39,7 +39,8 @@ function card(item: Evidence, before?: TestSummary) {
   const attempts = item.attempts?.map(describeAttempt);
   const { issue, after } = item;
   const changed = item.checks?.find(c => c.name === 'Diff budget')?.raw;
-  return [`Issue source: ${issue.source} · ${issue.id}`, issue.message, item.reason, `Tests: ${count(before)} → ${count(after)}`,
+  return [`Issue source: ${issue.source} · ${issue.id}`, issue.message, item.reason,
+    `Rule proof: ${item.ruleProof ?? 'not proven'}`, `Tests: ${count(before)} → ${count(after)}`,
     `Changed lines: ${changed ? JSON.stringify(changed) : 'not checked'} (removed: baseline; added: post-fix)`,
     ...checks, ...(attempts ?? ['Tirion: not run']), `Branch: ${item.branch ?? 'none'} ${item.commit ?? ''}`.trimEnd(),
     `Gate: ${item.gate?.status ?? 'gate not checked'} · no merge approval`, '', item.diff || 'No diff recorded'].join('\n');
