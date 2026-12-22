@@ -1,8 +1,16 @@
 # Night Crew
 
-Night Crew is a local overnight code-smell repair experiment for JavaScript and TypeScript. Omega coordinates a Planner, a supervised Fixer, an independent Verifier and a Reporter. The objective is a small set of reviewable **local** commits with evidence, not automatic merges.
+Night Crew finds JavaScript and TypeScript code smells overnight and leaves small, reviewable commits with evidence. **It never merges or opens a PR.**
 
-**Status: round 5 is an offline repair.** The reviewer’s round-4 smoke `dc2c92e4-4ba4-473d-9106-6b1944964476` was accepted. Batch `6bf5e46e-640a-4388-bd24-bcc0f9c4cc30` confirmed all three prior fixes: **2 accepted** (S1488 in `SyntaxError.js`, S1128 in `OptionsBuilder.js`), **2 rejected, 0 needs-human, 0 failed**, plus **2 already-fixed** skips without a Tirion call. Private bad patches blocked: **12/12** (up from 7/12) and **11/12** (the reviewer identified the miss as a labelling error), **0 failures**.
+## Good, Better, Best
+
+- **Good:** Omega coordinates the work and hands every real code change to Tirion. A separate Verifier checks the patch, not the Fixer's claims.
+- **Better:** the Planner reads open SonarQube Cloud issues for **css-tree** on `master`. It selects **S2871** (sort without a comparator) and checks the analysis revision against the pin before and after discovery. A mismatch or API failure logs `cloud-fallback` and uses local SonarJS instead. The Verifier always rescans locally. **decimal** and **fast-xml-parser** stay local.
+- **Best:** only after local acceptance, the orchestrator uses the owner's Git credentials to push a single `night-crew/<issue-key>` review branch to the owner's own [css-tree fork](https://github.com/kumaresanh/csstree). This includes locally discovered fixes when Cloud discovery falls back. No base-branch or force pushes. The report links the branch and its Cloud gate. Only a pass for that exact commit clears the gate. A pending check is **not** a pass; a failure needs human review. Require the passing check in repository branch protection for any human merge.
+
+## Earlier runs
+
+**Round 5 (offline repair).** The reviewer’s round-4 smoke `dc2c92e4-4ba4-473d-9106-6b1944964476` was accepted. Batch `6bf5e46e-640a-4388-bd24-bcc0f9c4cc30` confirmed all three prior fixes: **2 accepted** (S1488 in `SyntaxError.js`, S1128 in `OptionsBuilder.js`), **2 rejected, 0 needs-human, 0 failed**, plus **2 already-fixed** skips without a Tirion call. Private bad patches blocked: **12/12** (up from 7/12) and **11/12** (the reviewer identified the miss as a labelling error), **0 failures**.
 
 Round 5 addresses both rejections without changing historical verdicts. The Verifier now allows a lower or unchanged metric at the same mapped declaration (CSS Tree S1066 reduced S3776 complexity from 167 to 163), but rejects increases and new findings. The decimal S1854 rejection was correct: removing one dead store exposed another. The Fixer now gets instructions to clear such chains within the same file and diff budget.
 
@@ -18,12 +26,25 @@ npm.cmd ci --prefix tools/sonar --ignore-scripts
 npm.cmd run build
 npm.cmd test
 npm.cmd run demo             # Stage 1: simulated issues and Fixer, real workflow/Git/tests
-npm.cmd run kill-test        # Stage 2: cumulative SIGKILL and restart at all 19 nodes
+npm.cmd run kill-test        # Stage 2: cumulative SIGKILL and restart at all 23 executed boundaries
 npm.cmd run trap-test        # Stage 3: offline labelled patches, expanded for Stage 4
 npm.cmd run resume -- <run-id>
 ```
 
 The demo accepts NC-001 and NC-003 and rejects NC-002 at the age-18 boundary. The trap harness restores the fixture between patches, never gives labels or case names to the Verifier, and independently runs the good controls. The original 19 patches and labels remain. Two existing fixture tests now check a wider range of adults and names, including the original inputs. This catches untested upper limits and hard-coded output without prescribing a replacement expression. The fixture uses **simulated AST diagnostics**, not fabricated Sonar issues.
+
+### Pull the plug yourself (offline)
+
+After the build, run this in PowerShell. Copy the printed UUID, wait for the first `Fixer -> Verifier` handoff, then press **Ctrl+C** before the demo finishes.
+
+```powershell
+node dist/src/index.js demo                         # Ctrl+C mid-run
+$id = Read-Host 'Same demo UUID'
+node dist/src/index.js resume $id
+Get-Content "runs/$id/events.jsonl" | ConvertFrom-Json | Where-Object kind -eq 'workflow.step.finished' | Group-Object nodeId | Format-Table Count, Name
+```
+
+Each finished node should have count **1**. An interrupted, unsaved node may start again. For a reproducible hard kill at every boundary, `npm.cmd run kill-test` automates the sequence and prints the path to `runs/<id>/kill-test.md`. Check **Repeated saved steps** for zeros. Push and gate effects in this demo are simulated receipts, not network operations.
 
 ### Stage 4: real target queue, real CLI
 
@@ -37,7 +58,7 @@ $env:FIXER = 'tirion'
 npm.cmd run smoke
 # Continue only with exit 0 AND Verifier: accepted. Paste the new UUID only.
 $smoke = Read-Host 'Accepted smoke UUID'
-npm.cmd run night -- all $smoke --once      # one unpaced pass, four issues by default
+npm.cmd run night -- css-tree $smoke --once # one pass; may publish review branches to the fork
 ```
 
 Smoke runs one real supervised call against the small greeting fixture. A failed or absent smoke blocks target calls. The Fixer defaults to `tirion` for `night`; `FIXER=simulated` in `.env` or the environment routes to the separate offline demo, **never** a pretend patch on a target. `demo`, `kill-test`, `trap-test` and `npm test` do not require a provider or a Cloud token. `night` requires npm for shell-free resolution of configured npm commands.
@@ -63,16 +84,16 @@ Copy [the JSON example](targets/fast-xml-parser.json) to `targets/<name>.json`. 
 
 - `path`: local Git clone, normally `.night/targets/<name>`; `revision`: exact 40-hex commit. The clone's HEAD must match. `sourceDirs` optionally restricts tracked inputs. Generated bundles, tests, configs, package files, dotfiles, CI and vendor paths are ineligible. Optional `allowedFiles` is an additional exact, repository-relative allow-list, not permission for multi-file patches.
 - `install`, `test` and each entry in `checks` are executable/argument arrays, **not shell strings**. Include all applicable typecheck, lint and build commands. `reporter: "jasmine"` adds the evidence reporter to a direct Jasmine CLI invocation. `"node-tap"` expects flat Node TAP with counts (e.g. `["node","--test","--test-reporter=tap","example.test.js"]`). `mocha` runs the installed API with a file glob and setup script, and `group-counts` checks named assertion groups against a reconciled total (see [target limitations](docs/TARGET.md)). Other frameworks need a trusted name/coverage adapter first. Use Node-executed source; transpiled or bundled targets need verified source mapping.
-- `allowedRules`: Sonar S-numbers intersected with the conservative code-smell policy in `src/real/target.ts`. `diffBudget`: maximum additions plus deletions. No arbitrary rule becomes safe simply by naming it. A request for product judgment belongs with a human.
-- Optional `project`: SonarQube Cloud key for **this target**. `SONAR_TOKEN` is read from environment or untracked `.env`. Public issues can be read anonymously. With a project, Cloud pagination, bounded rate-limit handling and a per-run cache replace local discovery; API failures do not silently switch sources. Without a project, logs and reports explicitly say local SonarJS. The local scanner still verifies the before/after file in either case. Cloud and local rule coverage differ; an unreproduced finding cannot be accepted.
+- `allowedRules`: Sonar S-numbers intersected with the policy in `src/real/target.ts`. For css-tree, only Cloud S2871 is enabled. `localFallbackRules` keeps the six local rules separate; an empty or ineligible Cloud result does **not** trigger fallback. Test files, uncovered lines and out-of-scope paths stay excluded, so a successful scan can select zero issues. Tirion must preserve the default UTF-16 sort order, not switch to locale or numeric order. `diffBudget`: maximum additions plus deletions. No arbitrary rule becomes safe simply by naming it. A request for product judgment belongs with a human.
+- Optional `cloud`: see [css-tree](targets/css-tree.json). Review `organization`, `projectKey`, `baseBranch` and the exact HTTPS `remote` before authorizing a live run. Public Cloud reads need no token. The fork must have branch analysis enabled. `cloud.gateTimeoutMs` defaults to 600000 (ten minutes), bounded by the night deadline. Watch mode rechecks pending results at heartbeats and rescans; `--once` ends after one pass. The older `project` setting does not authorize pushes. Without either setting discovery is local.
 - Limits use process environment first, then `.env`, then defaults. The presets set their own process values. `.env.example` is for the offline demo; `FIXER_TIMEOUT_MS` controls only its simulated Fixer. Defaults: demo 3 issues/3 accepts, 60 s tests and Fixer, 10 min wall time; target 4/4, 90 s per command, 600 s per Tirion call, one hour wall time. Both default to 2 retries. The deadline includes downtime and is checked at operation boundaries; uninterruptible scans, Git, cleanup and reporting can finish later. Use default demo limits for the kill test.
 
 ## What the agents actually do
 
 1. **Omega 1.9.0** `AgentWorkflowRunner` runs a serial graph of SDK `agent()` roles and tools. Deterministic `functionModel` routes actual messages and tool results using declared handoffs, not a second paid model. Setup pins a clean detached baseline, captures diagnostics, V8 test coverage and command outputs. Planner ranks allowed covered findings by safety, severity and stable key; one per file, at most four. `plan.json` records every selection and skip. Before allocation, the Planner checks existing local `night-crew/<issue-key>` tips. A tip touching the issue file counts separately as `already-fixed`, not tonight’s acceptance; a mismatched tip goes to human review. Neither consumes a slot or calls the Fixer. This is a file check, not re-verification of a prior fix. `events.jsonl` captures actual Omega routes.
-2. **Fixer** receives only one issue, file, location, description and explicit prohibitions. Omega `CommandSubagentRunner`, `SubagentSupervisor` and `LocalSandbox` invoke headless Tirion with workspace access, fail-on-ask, no subagents, medium reasoning and result JSON. Exit 1 fails the issue; 143 records termination; 75 retries only within both budgets and known remaining requests (25 total per issue). Unknown spending or an interrupted in-flight attempt is not replayed blindly. Usage, quota or authentication errors stop subsequent calls for the night. Session storage is under `evidence/tirion-sessions/` (Git-ignored); memory auto-save is disabled. Reports separate turn and session tokens and local USD estimates, identify subscription coverage, and show model, steps and measured wall time. Never add the turn to the session total. Missing pricing is unknown, not zero.
+2. **Fixer** receives a rule, file, line and explicit prohibitions, not the remote, credentials or free-form Cloud text. Omega `CommandSubagentRunner`, `SubagentSupervisor` and `LocalSandbox` invoke headless Tirion with workspace access, fail-on-ask, no subagents, medium reasoning and result JSON. Exit 1 fails the issue; 143 records termination; 75 retries only within both budgets and known remaining requests (25 total per issue). Unknown spending or an interrupted in-flight attempt is not replayed blindly. Usage, quota or authentication errors stop subsequent calls for the night. Session storage is under `evidence/tirion-sessions/` (Git-ignored); memory auto-save is disabled. Reports separate turn and session tokens and local USD estimates, identify subscription coverage, and show model, steps and measured wall time. Never add the turn to the session total. Missing pricing is unknown, not zero.
 3. **Verifier** ignores Fixer claims. It checks ownership, pinned HEAD, index, untracked and ignored files, single-file scope, line budget and added suppression/hiding patterns. Only empty `.tirion` and `.agents` directory trees at the root are removed and logged. Files or links there are listed and held for human review. A second independent checkout receives only the candidate file. It compares passing and pending test-name multisets, requires no failures, compares SonarJS diagnostics, and requires V8 hits for changed code before and after. Missing coverage means NEEDS-HUMAN. The [Verifier checks and limits](docs/VERIFIER.md) describe differential replay on observed and boundary inputs, capability and type-assertion checks, test/config hashing and timing comparisons. Failing baseline tests block calls. Lint, typecheck and build are run before and after: a green check must stay green; a pre-existing failure must clear or have comparable per-file diagnostics with no added errors in the edited file. Incomparable failures require human review. The parser's original benchmark glob is broken; its configured source-only ESLint check still reports 59 pre-existing errors. Tests and lint are not proof of semantic equivalence; pattern detection and line coverage are conservative heuristics.
-4. **Reporter** writes `morning-report.md` and standalone, escaped `morning-report.html`. Read the top counts first, then the issue cards and underlying JSON. Local acceptance creates `night-crew/<issue-key>` with one commit using existing Git identity, never replacing an existing branch. The gate adapter queries a branch or PR. No project/token means **gate not checked**; even an OK remote result does not prove a local unpublished commit was analyzed. Night Crew grants no merge approval, pushes nothing and opens no PRs.
+4. **Reporter** writes `morning-report.md` and standalone, escaped `morning-report.html`. Read the top counts first, then the issue cards and underlying JSON. Local acceptance creates `night-crew/<issue-key>` with one commit using existing Git identity, never replacing an existing branch. On a `cloud` target the Publisher and Verifier run separate checkpointed push and gate tools before reporting. Local-only commits have no Cloud approval. See [gate evidence](docs/VERIFIER.md#cloud-review-gate).
 
 ## Recovery and evidence
 
