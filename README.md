@@ -79,6 +79,10 @@ npm.cmd run night:6h -- <smoke-uuid>
 
 The preset uses Tirion on all targets, with up to 40 issue slots and 40 accepts. It spaces selected issues over the remaining time (about nine minutes apart for 40), not retries. For rehearsal, substitute `night:30m` (6 attempts, 6 accepts). The Markdown and HTML morning reports show limits and sources, outcomes and skipped branches, per-issue evidence and why the queue stopped. Only a passing review gate can authorize fork integration.
 
+### How the picker works
+
+This is a small calibrated model on a few dozen past attempts, not deep learning. The current committed target summaries contain 22 attempts and 9 accepts. The picker uses a Beta(1,1) prior per rule and shrunk log-odds adjustments for issue-line coverage, function size, standalone shape (a replayability proxy) and file churn in the pin's last 50 commits. All prior selections were covered; this provides no evidence about uncovered code, which remains ineligible. Training labels come only from committed plans and summaries, with code features reconstructed at recorded pins. `picker.json` records the evidence, fitted counts, coefficients and per-batch predictions. The score is estimated acceptance probability × value (1 for code, 0.1 for formatting); the formatting cap and all policy filters still apply. A missing fit falls back to deterministic ordering. No out-of-sample calibration or live uplift is claimed.
+
 ## Configure a target
 
 Copy [the JSON example](targets/fast-xml-parser.json) to `targets/<name>.json`. Invoke `npm.cmd run night -- <name> [smoke-id] [--once]`. Use a single name for a preflight without a smoke ID.

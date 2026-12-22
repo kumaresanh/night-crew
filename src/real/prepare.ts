@@ -1,11 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { git } from '../tools/git.js';
 import { log, save } from '../tools/logger.js';
 import { observedBaseline, type TestSummary } from '../tools/tests.js';
 import type { Run } from '../types.js';
 import { SonarQubeCloudSource, type IssueSource } from './cloud.js';
 import { command, targetTests } from './commands.js';
+import { training, rank } from './picker.js';
 import { locate } from './locations.js';
 import { LocalSonarJsSource } from './local.js';
 import { allowedRule, plan, setting, type Target } from './target.js';
@@ -54,6 +55,19 @@ export async function discover(dir: string, target: Target, local: IssueSource) 
   return { source: 'local', issues: await local.issues() };
 }
 
+function predictIssues(dir: string, root: string, issues: import('./cloud.js').Issue[], coverage: Record<string, number[]>) {
+  try {
+    const parent = basename(dirname(dir)) === 'batches' ? dirname(dirname(dir)) : dir;
+    const model = existsSync(join(parent, 'picker.json')) ? load<ReturnType<typeof training>>(parent, 'picker.json') : training(git('.', 'rev-parse', 'HEAD'));
+    const predictions = rank(model, root, issues, coverage);
+    if (parent !== dir) record(parent, 'picker.json', model);
+    record(dir, 'picker.json', { ...model, predictions: Object.fromEntries(predictions) });
+    return predictions;
+  } catch (error) {
+    log(dir, 'picker-unavailable', { reason: String(error) });
+  }
+}
+
 export async function prepareTarget(dir: string, run: Run) {
   const target = run.target!;
   if (existsSync(join(dir, 'plan.json'))) return target.revision;
@@ -72,6 +86,7 @@ export async function prepareTarget(dir: string, run: Run) {
     const before = observedBaseline(files, capture => targetTests(root, target, remaining(run), capture));
     record(dir, 'baseline.json', before);
     if (git(root, 'status', '--porcelain')) throw new Error('Tests changed baseline');
+    const predictions = predictIssues(dir, root, issues.filter(i => allowedRule(target, i)), before.coverage ?? {});
     const refs = git(target.path, 'for-each-ref', '--format=%(refname:lstrip=2) %(objectname)', 'refs/heads/night-crew/');
     const branches = new Map(refs.split('\n').map(line => line.split(' ') as [string, string]));
     result.decisions = plan(issues, target, before.coverage ?? {}, run.limits.maxIssues, issue => {
@@ -80,7 +95,7 @@ export async function prepareTarget(dir: string, run: Run) {
       if (!commit) return;
       const touched = git(target.path, 'diff-tree', '--root', '--no-commit-id', '--name-only', '-r', commit, '--', `:(literal)${issue.file}`);
       return { branch, commit, status: touched ? 'already-fixed' : 'needs-human' };
-    });
+    }, predictions);
     const checks = Object.entries(target.checks).map(([name, argv]) => command(root, name, argv, remaining(run)));
     for (const check of checks) if (!check.ok) check.detail = `pre-existing failure: ${check.detail}`;
     record(dir, 'baseline-checks.json', checks);

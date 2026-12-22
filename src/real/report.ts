@@ -8,6 +8,7 @@ import type { Check, Outcome } from '../tools/proof.js';
 import type { TestSummary } from '../tools/tests.js';
 import type { Packet, Run } from '../types.js';
 import { formatting, type Cloud } from './target.js';
+import type { Model } from './picker.js';
 import type { Queue } from './queue.js';
 import type { Attempt } from './tirion.js';
 import type { Evidence } from './operations.js';
@@ -80,6 +81,13 @@ ${articles.join('\n')}</html>\n`;
 
 const sourceLabel = (plan: Plan) => plan.source === 'local' ? 'Local SonarJS (local)' : plan.source;
 
+function pickerLine(dir: string) {
+  if (!existsSync(join(dir, 'picker.json'))) return 'Picker: no fitted evidence available';
+  const { trials, accepted, features } = load<Model>(dir, 'picker.json');
+  const top = features.slice(0, 4).map(f => `${f.name} ${f.adjustment.toFixed(3)} (n=${f.trials})`);
+  return `Picker: ${accepted}/${trials} past proven accepts · top log-odds adjustments: ${top.join(', ') || 'none'}`;
+}
+
 function priorCounts(rows: Iterable<Plan['decisions'][number]>) {
   const all = [...rows];
   const fixed = all.filter(d => d.prior?.status === 'already-fixed').length;
@@ -95,6 +103,7 @@ export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
   const prior = plan.decisions.filter(d => d.prior);
   const title = `Night Crew · real target · ${sourceLabel(plan)}`;
   const summary = [...(alert(dir) ? [alert(dir)] : []), tally(traps(dir)), `Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
+    pickerLine(dir),
     `Accepted on retry: ${items.filter(i => i.repaired && i.status === 'accepted').length}`,
     describeLimits(run.limits),
     `Model limit: ${stopped?.includes('model limit') ? 'reached' : 'not reported'} · ${stopped ?? 'Queue complete'}`,
@@ -147,6 +156,7 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
     }
   }
   const summary = [...(alert(dir) ? [alert(dir)] : []), tally(traps(dir)), `Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
+    pickerLine(dir),
     `Accepted on retry: ${items.filter(i => i.repaired && i.status === 'accepted').length}`,
     describeLimits(queue.limits),
     `Model limit: ${stop.includes('model limit') ? 'reached' : 'not reported'} · ${stop}`,

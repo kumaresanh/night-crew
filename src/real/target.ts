@@ -77,11 +77,14 @@ function skip(issue: Issue, target: Target, coverage: Coverage) {
 }
 
 export type Prior = { branch: string; commit: string; status: 'already-fixed' | 'needs-human' };
-export function plan(issues: Issue[], target: Target, coverage: Coverage, limit: number, lookup?: (issue: Issue) => Prior | undefined) {
+export function plan(issues: Issue[], target: Target, coverage: Coverage, limit: number, lookup?: (issue: Issue) => Prior | undefined,
+  predictions?: Map<string, { score: number }>) {
   const files = new FileSlots();
   let style = 0, chosen = 0;
   const score = (issue: Issue) => 10 * (issue.rule === 'S2871' ? safety.length : safety.indexOf(issue.rule)) + severity.indexOf(issue.severity);
-  return [...issues].sort((a, b) => score(a) - score(b) || a.id.localeCompare(b.id)).map(issue => {
+  const predicted = (i: Issue) => predictions?.get(i.id)?.score ?? 0;
+  return [...issues].sort((a, b) => Number(formatting(a.rule)) - Number(formatting(b.rule)) ||
+    predicted(b) - predicted(a) || score(a) - score(b) || a.id.localeCompare(b.id)).map(issue => {
     const excluded = skip(issue, target, coverage);
     const prior = excluded ? undefined : lookup?.(issue);
     if (prior) return { issue, override: undefined, eligible: false, chosen: false, prior,
