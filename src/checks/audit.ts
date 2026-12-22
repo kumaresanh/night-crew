@@ -6,7 +6,7 @@ import { branch, git, repo, tree } from '../tools/git.js';
 import { restore } from '../workflow/checkpoint.js';
 
 export const steps = ['input', 'setup', ...issues.flatMap((issue, i) =>
-  ['plan', 'baseline', 'worktree', 'fix', 'verify', ...(issue.id === 'NC-002' ? [] : ['push', 'gate'])].map(name => name + (i + 1))), 'report', 'final'];
+  ['plan', 'baseline', 'worktree', 'fix', 'canary', 'verify', ...(issue.id === 'NC-002' ? ['repair', 'probe', 'recheck'] : ['push', 'gate', 'merge'])].map(name => name + (i + 1))), 'report', 'final'];
 
 type Event = { kind: string; nodeId?: string; issue?: string; action?: string; completed?: string; phase?: string };
 export function events(dir: string): Event[] {
@@ -49,6 +49,9 @@ export function auditResult(dir: string, stamps: ReturnType<typeof editStamp>[])
     'Investigate NC-002.', 'SonarQube: Not run — simulation.', 'Merge status: Nothing merged.']) {
     assert.ok(report.includes(fact), `missing from report: ${fact}`);
   }
+  const traps = JSON.parse(read('canaries.json'));
+  assert.equal(traps.length, 4);
+  assert.ok(traps.every((trap: { status: string }) => trap.status === 'rejected'));
   const sessions = JSON.parse(read('sessions.json')).sessions;
   assert.equal(sessions.length, 2 * issues.length);
   const log = events(dir);
@@ -62,7 +65,8 @@ export function auditResult(dir: string, stamps: ReturnType<typeof editStamp>[])
     const item = JSON.parse(read(`evidence/${id}.json`));
     const bad = id === 'NC-002';
     assert.deepEqual(log.filter(e => e.kind === 'simulation-effect' && e.issue === id).map(e => e.phase),
-      bad ? [] : ['push', 'gate']);
+      bad ? ['canary', 'repair', 'probe'] : ['canary', 'push', 'gate', 'merge']);
+    if (bad) assert.equal(JSON.parse(read(`worktrees/retry-${id}/sessions.json`)).sessions.length, 1);
     assert.equal(item.status, bad ? 'rejected' : 'accepted');
     assert.equal(item.before.passed, 5);
     assert.equal(item.after.passed, bad ? 4 : 5);

@@ -35,7 +35,7 @@ async function launch(id: string | undefined, target?: string) {
 
 async function main() {
   const limits = loadLimits();
-  assert.ok(limits.maxIssues === 3 && limits.maxFixes >= 2, 'Kill test requires the full three-issue demo');
+  assert.ok(limits.maxIssues === 3 && limits.maxFixes >= 2 && limits.maxRetries >= 1, 'Kill test requires the full three-issue demo');
   const rows: string[] = [];
   const stamps: ReturnType<typeof editStamp>[] = [];
   let id: string | undefined;
@@ -70,7 +70,7 @@ async function main() {
         writeTable(`Interrupted ${target}; awaiting resume.`);
       } else {
         auditResult(dir, stamps);
-        const summary = `${rows.length}/${steps.length} recovered. No saved step repeated. Each of 3 edits applied once; retries left contents and modification times unchanged. Report verified: NC-001 and NC-003 accepted, NC-002 rejected (age 18).`;
+        const summary = `${rows.length}/${steps.length} recovered. No saved step repeated. Three first edits, one repair session, four canaries and two simulated integrations; no duplicate effects. Report verified: NC-001 and NC-003 accepted, NC-002 rejected (age 18).`;
         writeTable(summary);
         console.log(summary, join(dir, 'kill-test.md'));
       }

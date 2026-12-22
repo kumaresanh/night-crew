@@ -120,6 +120,8 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue, fixer: ty
     }
     return { ...p, phase: p.phase === 'probe' ? 'recheck' : 'verify' };
   }
+  const failed = `evidence/${issue.id}-failed.json`;
+  if ((p.phase === 'verify' || p.phase === 'recheck') && existsSync(join(dir, failed))) return load<Evidence>(dir, failed);
   if (p.failure) throw new Error(p.failure);
   if (p.phase === 'worktree' && run.pacing) {
     const { anchor, slots, offset } = run.pacing;
@@ -155,8 +157,10 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue, fixer: ty
     const attempts = await fixer(dir, root, { ...issue, repair }, repaired ? 0 : run.limits.maxRetries, deadline(run));
     record(dir, `evidence/${issue.id}-${repaired ? 'repair-' : ''}attempts.json`, attempts);
     const last = attempts.at(-1)!;
-    if (last.reason !== 'done') return { issue, attempts, status: 'failed', reason: last.reason,
-      diff: git(root, 'diff', '--no-ext-diff', '--no-textconv', target.revision) };
+    if (last.reason !== 'done') {
+      record(dir, `evidence/${issue.id}-failed.json`, { issue, attempts, status: 'failed', reason: last.reason,
+        diff: git(root, 'diff', '--no-ext-diff', '--no-textconv', target.revision) });
+    }
     return { ...p, phase: repaired ? 'probe' : 'canary', session: last.session };
   }
   const proof = `evidence/${issue.id}-${repaired ? 'repair-' : ''}proof.json`;
@@ -176,7 +180,7 @@ export async function performTarget(dir: string, run: Run, p: Packet, beat?: () 
   try {
     result = await operate(dir, run, p, issue, fixer, beat);
     if ('phase' in result) return result;
-    if (p.phase === 'verify' && deadline(run) - Date.now() >= 1000 && retry(dir, run, issue).repair) {
+    if (p.phase === 'verify' && result.status !== 'failed' && deadline(run) - Date.now() >= 1000 && retry(dir, run, issue).repair) {
       return { ...p, phase: 'repair' };
     }
     const verified = p.phase === 'verify' || p.phase === 'recheck';

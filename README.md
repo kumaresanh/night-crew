@@ -26,7 +26,7 @@ npm.cmd ci --prefix tools/sonar --ignore-scripts
 npm.cmd run build
 npm.cmd test
 npm.cmd run demo             # Stage 1: simulated issues and Fixer, real workflow/Git/tests
-npm.cmd run kill-test        # Stage 2: cumulative SIGKILL and restart at all 23 executed boundaries
+npm.cmd run kill-test        # Stage 2: cumulative SIGKILL and restart at all 31 executed boundaries
 npm.cmd run trap-test        # Stage 3: offline labelled patches, expanded for Stage 4
 npm.cmd run precision        # pinned target checkouts required; no model
 npm.cmd run resume -- <run-id>
@@ -45,7 +45,7 @@ node dist/src/index.js resume $id
 Get-Content "runs/$id/events.jsonl" | ConvertFrom-Json | Where-Object kind -eq 'workflow.step.finished' | Group-Object nodeId | Format-Table Count, Name
 ```
 
-Each finished node should have count **1**. An interrupted, unsaved node may start again. For a reproducible hard kill at every boundary, `npm.cmd run kill-test` automates the sequence and prints the path to `runs/<id>/kill-test.md`. Check **Repeated saved steps** for zeros. Push and gate effects in this demo are simulated receipts, not network operations.
+Each finished node should have count **1**. An interrupted, unsaved node may start again. For a reproducible hard kill at every boundary, `npm.cmd run kill-test` automates the sequence and prints the path to `runs/<id>/kill-test.md`. Check **Repeated saved steps** for zeros. The drill includes four disposable canaries and a second supervised (still wrong) simulated Fixer attempt for NC-002. Push, gate and merge effects in this demo are simulated receipts, not network operations. Separate integration tests use real local Git merges and reverts with a stubbed fork and gate.
 
 ### Stage 4: real target queue, real CLI
 
@@ -123,6 +123,9 @@ The kill harness holds tools after their effects but before returning to Omega, 
 | Offline suite | Bad caught | Good accepted | Accepted precision (95% Wilson) | Excluded |
 | --- | ---: | ---: | ---: | ---: |
 | [Round 9 mutation corpus](runs/precision-1797941205165/precision.md) | 503/503 | 40/40 | 100% (91.24–100%) | 298 equivalent-or-undetectable |
+| [Round 9 labelled traps](runs/740590a2-f5c8-41a3-a6b9-0a8047cc35e4/trap-test.md) | 35/35 | 16/16 | 100% (80.64–100%) | 0 |
+
+Round 9 offline: 114/114 tests and [31/31 kill boundaries](runs/a27c35bf-92c7-4ed8-b47d-b40c63eeca1c/kill-test.md) passed, with zero repeated saved steps. Both in-scope cached Cloud findings passed local verification with hand-prepared controls on the pinned css-tree checkout (16,725 tests each). These are not live Tirion fixes, Cloud gate results or a measured change in overnight acceptance.
 
 `npm.cmd run precision` requires the three pinned local checkouts, Git identity and installed scanner. It reconstructs 32 committed acceptances (11 distinct patches) from Git, including all nine distinct library fixes. With the built-in and additional structural controls it generated 1,987 mutants and evaluated 801 distinct mutants plus 40 controls. The sample is fixed before scoring: up to three sites per expensive library patch, operator-stratified examples for fixtures. Only six distinguished bad cases in that run were library mutants; the rest are fixtures. A failing test or an observable difference on recorded or boundary inputs is required for a bad label. Policy violations alone don't earn a catch. Correlated variants are not independent field trials. This measures **suite precision**, not the probability that any production fix is safe.
 

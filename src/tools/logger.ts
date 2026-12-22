@@ -4,7 +4,18 @@ import type { AgentWorkflowStreamEvent } from '@future-agi/omega-core';
 
 export function save(path: string, data: string) {
   writeFileSync(`${path}.tmp`, data, { flush: true });
-  renameSync(`${path}.tmp`, path);
+  // Windows scanners can briefly hold the destination open. Retry only the atomic
+  // rename, never the tool that produced the receipt and never unlink the old file.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      renameSync(`${path}.tmp`, path);
+      return;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (attempt >= 4 || (code !== 'EPERM' && code !== 'EBUSY')) throw error;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25 * (attempt + 1));
+    }
+  }
 }
 
 export function log(dir: string, kind: string, details: object) {

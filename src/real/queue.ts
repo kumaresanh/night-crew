@@ -8,6 +8,7 @@ import type { Run, Summary } from '../types.js';
 import { restore } from '../workflow/checkpoint.js';
 import { night } from '../workflow/night.js';
 import { deadline, load, prepareTarget, record, type Plan } from './prepare.js';
+import { tally, traps } from './sentinels.js';
 import { refreshPending } from './review.js';
 import { morning, queueReport } from './report.js';
 import { allocate, watch } from './schedule.js';
@@ -143,6 +144,6 @@ export async function runQueue(dir: string, queue: Queue) {
       await refreshQueue(dir, queue);
     });
   queueReport(dir, queue, stop);
-  log(dir, 'queue-finished', { stop });
+  log(dir, 'queue-finished', { stop, canaries: tally(traps(dir)) });
   record(dir, 'finished.json', { stop });
 }

@@ -20,7 +20,8 @@ test('kill audit distinguishes interrupted work from replaying a saved step', ()
 });
 
 test('kill schedule has one target for every demo node, including both boundaries', () => {
-  assert.equal(steps.length, 23);
+  assert.equal(steps.length, 31);
+  for (const step of ['canary1', 'repair2', 'probe2', 'recheck2', 'merge3']) assert.ok(steps.includes(step));
   assert.equal(new Set(steps).size, steps.length);
   assert.deepEqual(steps.slice(0, 2), ['input', 'setup']);
   assert.deepEqual(steps.slice(-2), ['report', 'final']);

@@ -7,7 +7,7 @@ import type { Issue } from './cloud.js';
 import type { verifyTarget } from './operations.js';
 import { register, traps } from './sentinels.js';
 import { assertOwned, checkout, scratch } from './worktree.js';
-import { record } from './prepare.js';
+import { load, record } from './prepare.js';
 
 // Derive mutations from the pin, not from model output. Reverse the comparator on the exact sort call.
 export function plant(text: string, issue: Issue, index: number) {
@@ -41,6 +41,11 @@ export function challenge(dir: string, run: Run, issue: Issue, second: boolean, 
   const target = run.target!;
   const trial = { ...run, id: crypto.randomUUID() };
   const path = join(dir, 'evidence', id);
+  if (existsSync(join(path, 'proof.json'))) {
+    const { status, reason } = load<ReturnType<typeof verifyTarget>>(path, 'proof.json');
+    register(dir, { id, status, reason });
+    return;
+  }
   mkdirSync(join(path, 'evidence'), { recursive: true });
   for (const file of ['baseline.json', 'baseline-checks.json']) copyFileSync(join(dir, file), join(path, file));
   const root = checkout(target, trial.id, `edit-${issue.id}`);

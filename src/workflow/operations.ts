@@ -4,6 +4,7 @@ import { runFixer, TemporaryFailure } from '../agents/fixer.js';
 import { pickIssue } from '../agents/planner.js';
 import { report } from '../agents/reporter.js';
 import { baseline, verify, type Outcome } from '../agents/verifier.js';
+import { repairDrill, canaryDrill } from '../simulation/drill.js';
 import { issueById } from '../simulation/issues.js';
 import { branch, prepareTree } from '../tools/git.js';
 import { log, save } from '../tools/logger.js';
@@ -81,13 +82,24 @@ export async function perform(dir: string, run: Run, p: Packet): Promise<Packet>
           log(dir, 'fixer', { issue: issue.id, ...edit });
           return { ...p, phase: 'canary', ...edit };
         }
-        case 'canary': {
-          const path = join(dir, 'evidence', `${issue.id}-canary.json`);
-          if (!existsSync(path)) save(path, JSON.stringify({ simulation: true, phase: p.phase }));
-          return { ...p, phase: 'verify' };
+        case 'canary':
+        case 'probe':
+          await canaryDrill(dir, issue, p, testMs);
+          return { ...p, phase: p.phase === 'canary' ? 'verify' : 'recheck' };
+        case 'repair': {
+          const edit = await repairDrill(dir, issue, Math.min(limits.fixerTimeout, remaining));
+          return { ...p, phase: 'probe', session: edit.session, action: edit.action };
+        }
+        case 'recheck': {
+          const retry = await repairDrill(dir, issue, testMs);
+          return verify(retry.root, issue, retry.base, p.before!, testMs);
         }
         case 'verify': {
           const outcome = verify(dir, issue, p.base, p.before!, testMs);
+          if (limits.maxRetries && outcome.checks?.some(c => !c.ok && c.detail.startsWith('behaviour changed for input'))) {
+            save(join(dir, 'evidence', `${issue.id}-first.json`), JSON.stringify(outcome));
+            return { ...p, phase: 'repair' };
+          }
           if (outcome.status !== 'accepted') return outcome;
           save(join(dir, 'evidence', `${issue.id}-proof.json`), JSON.stringify(outcome));
           return { ...p, phase: 'push' };
