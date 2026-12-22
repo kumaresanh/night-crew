@@ -17,7 +17,7 @@ export function baseline(dir: string, base: string, timeout: number) {
 }
 
 // Offline fixture diagnostics, not SonarJS findings. Recognize smells, never prescribed replacements.
-function simulatedScan(root: string, file: string) {
+export function simulatedScan(root: string, file: string) {
   const source = ts.createSourceFile(file, readFileSync(join(root, file), 'utf8'), ts.ScriptTarget.Latest, true);
   const findings: Finding[] = [];
   function visit(node: ts.Node) {

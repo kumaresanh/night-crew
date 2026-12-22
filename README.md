@@ -28,6 +28,7 @@ npm.cmd test
 npm.cmd run demo             # Stage 1: simulated issues and Fixer, real workflow/Git/tests
 npm.cmd run kill-test        # Stage 2: cumulative SIGKILL and restart at all 23 executed boundaries
 npm.cmd run trap-test        # Stage 3: offline labelled patches, expanded for Stage 4
+npm.cmd run precision        # pinned target checkouts required; no model
 npm.cmd run resume -- <run-id>
 ```
 
@@ -108,6 +109,12 @@ The kill harness holds tools after their effects but before returning to Omega, 
 [Automatic Analysis](.sonarcloud.properties) covers `src/`, `tests/` and `.github/`. This scopes the analysis without weakening the Sonar way quality gate. `runs/` contains generated evidence, including reports that repeat across runs. `fixtures/sample-project` contains deliberate code smells for the agents to fix. The local scanner dependencies in `tools/sonar/` and compiled output in `dist/` are also outside the product scope.
 
 ## Measured results
+
+| Offline suite | Bad caught | Good accepted | Accepted precision (95% Wilson) | Excluded |
+| --- | ---: | ---: | ---: | ---: |
+| [Round 9 mutation corpus](runs/precision-1797941205165/precision.md) | 503/503 | 40/40 | 100% (91.24–100%) | 298 equivalent-or-undetectable |
+
+`npm.cmd run precision` requires the three pinned local checkouts, Git identity and installed scanner. It reconstructs 32 committed acceptances (11 distinct patches) from Git, including all nine distinct library fixes. With the built-in and additional structural controls it generated 1,987 mutants and evaluated 801 distinct mutants plus 40 controls. The sample is fixed before scoring: up to three sites per expensive library patch, operator-stratified examples for fixtures. Only six distinguished bad cases in that run were library mutants; the rest are fixtures. A failing test or an observable difference on recorded or boundary inputs is required for a bad label. Policy violations alone don't earn a catch. Correlated variants are not independent field trials. This measures **suite precision**, not the probability that any production fix is safe.
 
 - **Round 5 reviewer:** 60/60 tests passed. Private bad cases blocked: set 1 **12/12**, set 2 **11/12** (the miss was a labelling error). Real batch `3dbd6d81-bede-4c3c-8106-cf819468a79e`: **2 accepted** including the previously rejected `match.js` S1066, **2 needs-human** (decimal’s dead-store chain was removed but `taylorSeries` could not be replayed in isolation; a whole import declaration was removed), **4 already-fixed skipped**, **0 false rejections**, **0 bad accepts**.
 

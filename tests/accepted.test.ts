@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import test from 'node:test';
+import { accepted } from '../src/checks/accepted.js';
+import { loadTarget } from '../src/real/target.js';
+
+test('reconstructs committed acceptances, not attempts, prior branches or duplicate reports', () => {
+  const targets = ['css-tree', 'decimal', 'fast-xml-parser'].map(loadTarget);
+  const absent = targets.filter(t => !existsSync(join(t.path, '.git')));
+  if (absent.length) {
+    // Fresh clones have the evidence but not the ignored, separately pinned upstream repositories.
+    assert.throws(accepted, (error: Error) => {
+      assert.match(error.message, /^Missing \d+ accepted patches:/);
+      for (const target of absent) assert.ok(error.message.includes(target.revision));
+      return true;
+    });
+    return;
+  }
+  const fixes = accepted();
+  checkProvenance(fixes);
+  checkTargets(fixes);
+});
+
+function checkProvenance(fixes: ReturnType<typeof accepted>) {
+  const sources = fixes.flatMap(f => f.sources);
+  assert.equal(sources.length, 32);
+  assert.equal(new Set(sources).size, sources.length);
+  assert.equal(fixes.length, 11);
+  const active = fixes.find(f => f.file === 'active.ts')!;
+  assert.equal(active.sources.length, 9);
+  assert.ok(active.sources.every(s => s.endsWith('/evidence/NC-001.json')));
+  assert.equal(active.after, active.before.replace(' === true ? true : false', ' === true'));
+  const greet = fixes.find(f => f.file === 'greeting.ts')!;
+  assert.equal(greet.sources.filter(s => s.endsWith('/smoke.json')).length, 5);
+  assert.equal(greet.sources.filter(s => s.endsWith('/evidence/NC-003.json')).length, 9);
+  assert.equal(greet.after, greet.before.replace('let greeting', 'const greeting'));
+  assert.ok(!fixes.some(f => f.file === 'admission.ts'));
+}
+
+function checkTargets(fixes: ReturnType<typeof accepted>) {
+  const counts: Record<string, number> = {};
+  for (const { issue, target, file, before, after, sources } of fixes) {
+    assert.notEqual(before, after);
+    const finalLF = !['src/validator.js', 'src/xmlparser/OptionsBuilder.js'].includes(file);
+    assert.equal(before.endsWith('\n'), finalLF, file);
+    assert.equal(after.endsWith('\n'), finalLF, file);
+    if (!target) continue;
+    assert.equal(issue?.file, file);
+    assert.equal(issue?.source, 'local');
+    assert.equal(sources.length, 1);
+    assert.ok(sources[0].endsWith(`/morning-report.md#${issue?.id}`));
+    const name = basename(target.path);
+    assert.deepEqual(target, loadTarget(name === 'decimal.js' ? 'decimal' : name));
+    counts[name] = (counts[name] ?? 0) + 1;
+  }
+  assert.deepEqual(counts, { 'css-tree': 6, 'decimal.js': 1, 'fast-xml-parser': 2 });
+  const syntax = fixes.find(f => f.file === 'lib/parser/SyntaxError.js')!;
+  const first = syntax.before.replace('const error = Object.assign', 'return Object.assign');
+  assert.equal(syntax.after, first.replace('\n    return error;\n', ''));
+}

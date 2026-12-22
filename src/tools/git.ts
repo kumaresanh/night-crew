@@ -30,10 +30,14 @@ function resolveGit() {
 
 const gitPath = resolveGit();
 
-export function git(cwd: string, ...args: string[]) {
+export function gitRaw(cwd: string, args: string[], input?: string) {
   return execFileSync(gitPath, ['-c', 'core.autocrlf=false', ...args], {
-    cwd, encoding: 'utf8', timeout: 15000, stdio: 'pipe', windowsHide: true,
-  }).trimEnd();
+    cwd, input, encoding: 'utf8', timeout: 15000, stdio: 'pipe', windowsHide: true,
+  });
+}
+
+export function git(cwd: string, ...args: string[]) {
+  return gitRaw(cwd, args).trimEnd();
 }
 
 export async function prepareRepo(dir: string, retries = 2) {

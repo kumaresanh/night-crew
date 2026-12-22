@@ -14,6 +14,7 @@ export type TestSummary = {
   elapsedMs?: number;
   baselineMs?: number[];
   observations?: Record<string, string[]>;
+  numericFields?: Record<string, boolean>;
   captureError?: string;
   raw?: { stdout: string; stderr: string; status: number | null };
 };
@@ -36,6 +37,11 @@ export function observedBaseline(files: string[], run: (capture?: string) => Tes
         calls[key] = [...new Set([...(calls[key] ?? []), ...values])].slice(0, 24);
       }
     }
+    const fields: Record<string, boolean> = Object.create(null);
+    for (const name of readdirSync(dir).filter(name => name.endsWith('.fields'))) {
+      for (const [key, value] of JSON.parse(readFileSync(join(dir, name), 'utf8'))) fields[key] = fields[key] !== false && value === true;
+    }
+    clean.numericFields = fields;
     clean.observations = calls;
   } catch (e) {
     clean.captureError = String(e);

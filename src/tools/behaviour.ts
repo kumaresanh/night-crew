@@ -7,6 +7,7 @@ import ts from 'typescript';
 import { bind } from './capabilities.js';
 import { childEnv } from './coverage.js';
 import { structural } from './structural.js';
+import { guardProof } from './guards.js';
 import { functions } from './functions.js';
 import type { Probe, Replay } from './replay.js';
 import type { TestSummary } from './tests.js';
@@ -83,8 +84,15 @@ function replay(probes: Probe[], timeout: number) {
 }
 
 export function behaviour(file: string, before: string, after: string, baseline: TestSummary, rule: string, timeout = 3000) {
+  const guard = rule === 'S1940' && guardProof(file, before, after, baseline);
+  if (guard) return { proof: guard, compared: 0, unknown: [], exempt: false, reason: undefined, difference: undefined };
   const result = structural(file, before, after);
   if (result.proof || result.difference) return { compared: 0, unknown: [], exempt: false, reason: result.difference, ...result };
+  return differential(file, before, after, baseline, rule, timeout);
+}
+
+// The mutation oracle must replay even when the structural prover would short-circuit.
+export function differential(file: string, before: string, after: string, baseline: TestSummary, rule: string, timeout = 3000) {
   const left = functions(file, before), right = functions(file, after);
   const unknown: string[] = [], probes: Probe[] = [];
   const checkers = new Map<ts.SourceFile, ts.TypeChecker>();

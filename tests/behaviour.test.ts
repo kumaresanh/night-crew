@@ -76,6 +76,28 @@ test('CommonJS arrow and ESM export are captured before mutation, with a bounded
   assert.match(behaviour('b.mjs', esm, esm.replace('return x;', 'return x === 13 ? 7 : x;'), before, 'S1').difference!, /13/);
 });
 
+test('numeric guard needs declared receiver contract, stable own values and the NaN arm', t => {
+  const path = testDir(t), file = 'quantity.js';
+  const original = `const P = {}; P.sqrt = function () { var x = this; if (!(x.s > 0)) return NaN; return 1; }; export default P;`;
+  const after = original.replace('!(x.s > 0)', 'x.s <= 0 || !x.s');
+  writeFileSync(join(path, file), original);
+  const target: Target = { path, revision: 'HEAD', install: [], checks: {}, allowedRules: [], diffBudget: 5,
+    reporter: 'node-tap', test: ['node', '--test', '--test-reporter=tap', 'check.mjs'] };
+  const attempt = (extra: string) => {
+    writeFileSync(join(path, 'check.mjs'), `import test from 'node:test'; import P from './quantity.js';
+      test('values', () => { for (const s of [NaN, -0, 1]) P.sqrt.call({ s }); ${extra} });`);
+    return observedBaseline([file], capture => targetTests(path, target, 15000, capture));
+  };
+  assert.ok(!behaviour(file, original, after, attempt(''), 'S1940').proof);
+  writeFileSync(join(path, 'quantity.d.ts'), 'export declare class Quantity { readonly s: number; sqrt(): number; }');
+  const data = attempt('');
+  assert.match(behaviour(file, original, after, data, 'S1940').proof!, /numeric guard/);
+  for (const invalid of [after.replace(' || !x.s', ''), after.replace('return 1', 'return 0')]) {
+    assert.ok(behaviour(file, original, invalid, data, 'S1940').reason);
+  }
+  assert.ok(!behaviour(file, original, after, attempt('P.sqrt.call({ get s() { return 2; } });'), 'S1940').proof);
+});
+
 test('signed zero, non-finite, nullish, empty containers, unicode and long strings are exercised', () => {
   const source = 'function f(x) { return false; }';
   for (const [value, condition] of [[2, 'Object.is(x, -0)'], [3, 'Number.isNaN(x)'], [4, 'x === -Infinity'],

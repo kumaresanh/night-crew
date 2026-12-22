@@ -1,4 +1,5 @@
 import ts from 'typescript';
+import { numericGuards, receiverFields } from './guards.js';
 
 // Use the same keys for recording and replay, including private module helpers and CommonJS assignments.
 export function functions(file: string, text: string) {
@@ -38,8 +39,13 @@ export function functions(file: string, text: string) {
 }
 
 // No disk edits. The instrumented baseline is separate from the pristine V8 coverage measurement.
-export function instrument(file: string, text: string, hook: string) {
+export function instrument(file: string, text: string, hook: string, declaration = '') {
   const inserts: [number, string][] = [];
+  const { fields, methods } = receiverFields(declaration);
+  for (const guard of declaration ? numericGuards(file, ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true)) : []) {
+    if (!fields.has(guard.field) || !methods.has(guard.method)) continue;
+    inserts.push([guard.start, `(globalThis[${JSON.stringify(hook)}](${guard.key},${guard.object},${JSON.stringify(guard.field)}),`], [guard.end, ')']);
+  }
   for (const [key, { node, standalone }] of functions(file, text)) {
     if (!standalone) continue;
     const body = node.body!;
