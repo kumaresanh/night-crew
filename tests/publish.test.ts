@@ -6,12 +6,13 @@ import { git as localGit } from '../src/tools/git.js';
 import { testDir } from './sample.js';
 import { defaults } from '../src/config.js';
 import { loadTarget } from '../src/real/target.js';
-import { reviewStep } from '../src/real/review.js';
-import { performTarget } from '../src/real/operations.js';
+import { missingOriginal } from '../src/tools/proof.js';
+import { proveExisting, reviewStep } from '../src/real/review.js';
+import { performTarget, type Evidence } from '../src/real/operations.js';
 import { refreshQueue, type Queue } from '../src/real/queue.js';
 import { record } from '../src/real/prepare.js';
 import { pollGate } from '../src/real/cloud.js';
-import { publishReview } from '../src/real/publish.js';
+import { matchingReview, publishReview } from '../src/real/publish.js';
 import { prompt } from '../src/real/tirion.js';
 
 const cloud = { organization: 'kumaresanh', projectKey: 'kumaresanh_csstree',
@@ -42,6 +43,49 @@ test('publish one exact ref and recover a lost push receipt from ls-remote', () 
   assert.throws(() => publishReview('.', cloud, 'key', commit, () => 'origin'), /rewrite/);
   assert.deepEqual(pushes, [['push', '--no-follow-tags', '--recurse-submodules=no', cloud.remote, `${commit}:${ref}`]]);
 });
+
+test('read-only fallback requires a known single-parent commit with exactly the verified diff', () => {
+  const git = (_path: string, ...args: string[]) => {
+    if (args.includes('--get-url')) return cloud.remote;
+    if (args.includes('ls-remote')) return `${commit}\t${ref}`;
+    if (args.includes('show')) return 'base';
+    if (args.includes('diff')) return 'patch';
+    assert.ok(args.includes('config'));
+    return '';
+  };
+  assert.deepEqual(matchingReview('.', cloud, 'key', 'base', 'patch', git), { branch, commit });
+  assert.equal(matchingReview('.', cloud, 'key', 'other', 'patch', git), undefined);
+  assert.equal(matchingReview('.', cloud, 'key', 'base', 'different', git), undefined);
+});
+
+for (const mode of ['absent', 'still open', 'incomplete', 'ERROR', 'other hold', 'not published']) {
+  test(`unreproduced Cloud rule: ${mode}`, async t => {
+    const dir = testDir(t);
+    mkdirSync(join(dir, 'evidence'));
+    const run = { id: 'batch', started: new Date().toISOString(), limits: defaults, target: loadTarget('css-tree') };
+    const item: Evidence = { issue: { id: 'key', source: 'cloud', rule: 'S2871', file: 'lib/a.js', severity: 'MAJOR', line: 1, message: 'sort' },
+      status: 'needs-human', reason: missingOriginal, diff: 'patch', ruleProof: 'not proven',
+      checks: [{ name: 'Rule rescan', ok: false, detail: missingOriginal }] };
+    if (mode === 'other hold') item.checks!.push({ name: 'Coverage', ok: false, detail: 'missing' });
+    const calls: URL[] = [];
+    t.mock.method(globalThis, 'fetch', async (url: URL) => {
+      calls.push(url);
+      if (url.pathname.endsWith('project_status')) return Response.json({ projectStatus: { status: mode === 'ERROR' ? 'ERROR' : 'OK' } });
+      if (url.pathname.endsWith('issues/search')) {
+        const issues = mode === 'still open' ? [{ key: 'new', rule: 'javascript:S2871', message: 'sort',
+          component: `${cloud.projectKey}:lib/a.js`, line: 2, type: 'BUG', severity: 'MAJOR' }] : [];
+        return Response.json({ total: mode === 'incomplete' ? 2 : issues.length, issues });
+      }
+      return Response.json({ analyses: [{ revision: commit }] });
+    });
+    await proveExisting(dir, run, item, () => mode === 'not published' ? undefined : { branch, commit });
+    assert.equal(item.status, mode === 'absent' ? 'accepted' : 'needs-human');
+    assert.equal(item.ruleProof, mode === 'absent' ? 'Cloud gate and branch issue absence' : 'not proven');
+    if (mode === 'other hold' || mode === 'not published') assert.equal(calls.length, 0);
+    if (mode === 'absent') assert.equal(calls.filter(u => u.pathname.endsWith('issues/search')).length, 1);
+    for (const url of calls) assert.equal(url.searchParams.get('branch'), branch);
+  });
+}
 
 test('Fixer sees neither publication details nor secrets embedded in Cloud text', () => {
   const issue = { file: 'lib/a.js', rule: 'S1488', line: 4, ...cloud, message: `${cloud.remote} synthetic-secret` };

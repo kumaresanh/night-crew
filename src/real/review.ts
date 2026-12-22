@@ -3,10 +3,35 @@ import { join } from 'node:path';
 import type { Packet, Run, Summary } from '../types.js';
 import { log } from '../tools/logger.js';
 import { remember } from '../workflow/memory.js';
-import { pollGate, type Gate } from './cloud.js';
+import { missingOriginal } from '../tools/proof.js';
+import { pollGate, readGate, type Gate } from './cloud.js';
 import type { Evidence } from './operations.js';
 import { deadline, load, record, remaining } from './prepare.js';
-import { publishReview } from './publish.js';
+import { matchingReview, publishReview } from './publish.js';
+
+export async function proveExisting(dir: string, run: Run, item: Evidence, match = matchingReview) {
+  const target = run.target!;
+  const failed = item.checks?.filter(c => !c.ok) ?? [];
+  if (!target.cloud || item.issue.source !== 'cloud' || item.status !== 'needs-human' || !item.diff ||
+      failed.length !== 1 || failed[0].name !== 'Rule rescan' || failed[0].detail !== missingOriginal) return;
+  try {
+    remaining(run);
+    const prior = match(target.path, target.cloud, item.issue.id, target.revision, item.diff);
+    if (!prior) return;
+    const signal = AbortSignal.timeout(remaining(run));
+    const gate = await readGate(target.cloud.projectKey, prior.branch, prior.commit, signal, item.issue);
+    if (!gate) return;
+    Object.assign(item, prior, { gate });
+    record(dir, `evidence/${item.issue.id}-gate.json`, { ...prior, gate, issue: item.issue.id, absent: gate.status === 'gate passed' });
+    if (gate.status === 'gate passed') {
+      item.status = 'accepted';
+      item.ruleProof = 'Cloud gate and branch issue absence';
+      item.reason = 'Identical published patch verified by Cloud; local rule not reproduced';
+    } else item.reason = ['gate failed', ...(gate.failures ?? [])].join('; ');
+  } catch {
+    log(dir, 'cloud-proof-unavailable', { issue: item.issue.id });
+  }
+}
 
 type Push = ReturnType<typeof publishReview> & { until: number };
 type Receipt = { commit: string; gate: Gate };

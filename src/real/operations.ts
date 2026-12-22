@@ -7,7 +7,7 @@ import { relativeCheck } from './checks.js';
 import { reviewPatch, type Check, type Outcome } from '../tools/proof.js';
 import type { Packet, Run, Summary } from '../types.js';
 import { remember } from '../workflow/memory.js';
-import { refreshPending, reviewStep } from './review.js';
+import { proveExisting, refreshPending, reviewStep } from './review.js';
 import { qualityGate, type Issue, type Gate } from './cloud.js';
 import { command, targetTests } from './commands.js';
 import { LocalSonarJsSource } from './local.js';
@@ -58,7 +58,7 @@ export function verifyTarget(dir: string, run: Run, issue: Issue): Evidence {
 async function finalize(dir: string, run: Run, item: Evidence) {
   const { issue } = item;
   const target = run.target!;
-  if (item.status !== 'accepted') return;
+  if (item.status !== 'accepted') return proveExisting(dir, run, item);
   const root = scratch(run.id, `edit-${issue.id}`);
   try {
     item.commit = publishLocal(target, root, issue, item.reason, item.hash!, dir);
@@ -142,7 +142,7 @@ export async function performTarget(dir: string, run: Run, p: Packet, beat?: () 
     result = await operate(dir, run, p, issue, beat);
     if ('phase' in result) return result;
     if (p.phase === 'verify') await finalize(dir, run, result);
-    if (p.phase === 'verify' && result.status === 'accepted' && run.target!.cloud) {
+    if (p.phase === 'verify' && result.status === 'accepted' && run.target!.cloud && !result.gate) {
       record(dir, `evidence/${issue.id}-verified.json`, result);
       return { ...p, phase: 'push' };
     }

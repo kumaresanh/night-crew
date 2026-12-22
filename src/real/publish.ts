@@ -1,11 +1,11 @@
 import { git } from '../tools/git.js';
 import { validateCloud, type Cloud } from './target.js';
 
-export function publishReview(path: string, cloud: Cloud, key: string, commit: string, run = git) {
+function inspectReview(path: string, cloud: Cloud, key: string, run: typeof git) {
   validateCloud(cloud);
   const { remote, baseBranch } = cloud;
   const branch = `night-crew/${key}`;
-  if (!/^[\w-]{1,90}$/.test(key) || !/^[a-f0-9]{40}$/.test(commit) || branch === baseBranch) {
+  if (!/^[\w-]{1,90}$/.test(key) || branch === baseBranch) {
     throw new Error('Invalid review ref');
   }
   // Check Git's effective push URL too: pushInsteadOf can rewrite even an explicit URL.
@@ -16,6 +16,22 @@ export function publishReview(path: string, cloud: Cloud, key: string, commit: s
   const ref = `refs/heads/${branch}`;
   const options = ['-c', 'http.followRedirects=false'];
   const tip = run(path, ...options, 'ls-remote', '--refs', remote, ref);
+  return { branch, remote, ref, options, tip };
+}
+
+// Read only. Never publish a candidate to obtain missing verification evidence.
+export function matchingReview(path: string, cloud: Cloud, key: string, base: string, diff: string, run = git) {
+  const { branch, ref, tip } = inspectReview(path, cloud, key, run);
+  const commit = tip.split('\t')[0];
+  if (!/^[a-f0-9]{40}$/.test(commit) || tip !== `${commit}\t${ref}`) return;
+  if (run(path, 'show', '-s', '--format=%P', commit) !== base) return;
+  if (run(path, 'diff', '--no-ext-diff', '--no-textconv', base, commit) !== diff) return;
+  return { branch, commit };
+}
+
+export function publishReview(path: string, cloud: Cloud, key: string, commit: string, run = git) {
+  if (!/^[a-f0-9]{40}$/.test(commit)) throw new Error('Invalid review commit');
+  const { branch, remote, ref, options, tip } = inspectReview(path, cloud, key, run);
   if (tip && tip !== `${commit}\t${ref}`) throw new Error('Remote branch conflict');
   if (!tip) run(path, ...options, 'push', '--no-follow-tags', '--recurse-submodules=no', remote, `${commit}:${ref}`);
   return { branch, commit, remote, recovered: !!tip };

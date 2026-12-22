@@ -145,13 +145,29 @@ function failedConditions(status: Fields) {
     `${c.metricKey}: ${c.actualValue ?? 'unknown'} ${c.comparator} ${c.errorThreshold}`);
 }
 
+// Only a complete, branch-scoped inventory can prove absence. A moved line or a new
+// key for the same rule and file is not evidence of a fix.
+async function absentOnBranch(project: string, branch: string, original: Issue, signal: AbortSignal) {
+  const data = await request('issues/search', { componentKeys: project, branch, resolved: 'false', ps: '500', p: '1' }, undefined, signal);
+  const { count, entries } = readPage(data, 1);
+  const seen = new Set<string>();
+  for (const entry of entries) {
+    const finding = issue(entry, project);
+    if (!finding.file || !finding.rule || finding.id === original.id ||
+        (finding.file === original.file && finding.rule === original.rule)) return false;
+    seen.add(finding.id);
+  }
+  return seen.size === count && entries.length === count;
+}
+
 // A branch gate has no revision field. Never pair it with an older analysis in the history.
-async function readGate(project: string, branch: string, commit: string, signal: AbortSignal): Promise<Gate | undefined> {
+export async function readGate(project: string, branch: string, commit: string, signal: AbortSignal, original?: Issue): Promise<Gate | undefined> {
   const latest = await latestAnalysis(project, branch, signal);
   if (latest?.revision !== commit) return;
   const raw = await request('qualitygates/project_status', { projectKey: project, branch }, undefined, signal);
   const status = raw.projectStatus;
-  if (!object(status) || !['OK', 'ERROR'].includes(String(status.status))) return;
+  if (!object(status) || (status.status !== 'OK' && status.status !== 'ERROR')) return;
+  if (original && status.status === 'OK' && !await absentOnBranch(project, branch, original, signal)) return;
   const confirmed = await latestAnalysis(project, branch, signal);
   if (confirmed?.revision !== commit || confirmed.key !== latest.key || signal.aborted) return;
   return { status: status.status === 'OK' ? 'gate passed' : 'gate failed', raw, failures: failedConditions(status) };
