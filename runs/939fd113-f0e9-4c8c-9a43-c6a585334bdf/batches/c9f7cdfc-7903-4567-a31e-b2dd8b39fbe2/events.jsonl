@@ -1,0 +1,21 @@
+{"timestamp":"2026-12-22T15:41:50.013Z","simulation":false,"kind":"source","source":"cloud"}
+{"timestamp":"2026-12-22T15:42:15.537Z","simulation":false,"kind":"plan","source":"cloud","issues":37,"chosen":0,"baseline":16725,"failedChecks":[]}
+{"timestamp":"2026-12-22T15:42:15.548Z","simulation":false,"kind":"night-limits","limits":{"sources":{"MAX_ISSUES":"default","MAX_FIXES":"default","MAX_RETRIES":"default","FIXER_TIMEOUT_MS":"default","TEST_TIMEOUT_MS":"default","NIGHT_TIMEOUT_MS":"default"},"maxIssues":4,"maxFixes":4,"maxRetries":2,"fixerTimeout":60000,"testTimeout":90000,"nightTimeout":3600000}}
+{"timestamp":"2026-12-22T15:42:15.551Z","simulation":false,"kind":"checkpoint","phase":"created"}
+{"timestamp":"2026-12-22T15:42:15.574Z","simulation":false,"kind":"workflow.step.started","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"input","attempt":1}
+{"timestamp":"2026-12-22T15:42:15.578Z","simulation":false,"kind":"workflow.step.finished","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"input","attempt":1,"durationMs":4,"status":"succeeded"}
+{"timestamp":"2026-12-22T15:42:15.584Z","simulation":false,"kind":"checkpoint","phase":"after_superstep","step":0,"completed":"input","next":["setup"]}
+{"timestamp":"2026-12-22T15:42:15.585Z","simulation":false,"kind":"workflow.step.started","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"setup","attempt":1}
+{"timestamp":"2026-12-22T15:42:15.589Z","simulation":false,"kind":"workflow.step.finished","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"setup","attempt":1,"durationMs":4,"status":"succeeded"}
+{"timestamp":"2026-12-22T15:42:15.593Z","simulation":false,"kind":"checkpoint","phase":"after_superstep","step":1,"completed":"setup","next":["plan1"]}
+{"timestamp":"2026-12-22T15:42:15.594Z","simulation":false,"kind":"workflow.step.started","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"plan1","attempt":1}
+{"timestamp":"2026-12-22T15:42:15.816Z","simulation":false,"kind":"workflow.step.finished","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"plan1","attempt":1,"durationMs":222,"status":"succeeded"}
+{"timestamp":"2026-12-22T15:42:15.837Z","simulation":false,"kind":"handoff","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"plan1","next":"report","from":"Planner","to":"Reporter","issue":"night","message":"Planner -> Reporter: night (report)"}
+{"timestamp":"2026-12-22T15:42:15.843Z","simulation":false,"kind":"checkpoint","phase":"after_superstep","step":2,"completed":"plan1","next":["report"]}
+{"timestamp":"2026-12-22T15:42:15.845Z","simulation":false,"kind":"workflow.step.started","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"report","attempt":1}
+{"timestamp":"2026-12-22T15:42:15.880Z","simulation":false,"kind":"workflow.step.finished","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"report","attempt":1,"durationMs":36,"status":"succeeded"}
+{"timestamp":"2026-12-22T15:42:15.884Z","simulation":false,"kind":"checkpoint","phase":"after_superstep","step":3,"completed":"report","next":["final"]}
+{"timestamp":"2026-12-22T15:42:15.886Z","simulation":false,"kind":"workflow.step.started","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"final","attempt":1}
+{"timestamp":"2026-12-22T15:42:15.887Z","simulation":false,"kind":"workflow.step.finished","workflowRunId":"workflow_run_af6a698f-6866-43fb-8e27-8e5318fc8809","nodeId":"final","attempt":1,"durationMs":1,"status":"succeeded"}
+{"timestamp":"2026-12-22T15:42:15.892Z","simulation":false,"kind":"checkpoint","phase":"after_superstep","step":4,"completed":"final","next":[]}
+{"timestamp":"2026-12-22T15:42:15.896Z","simulation":false,"kind":"checkpoint","phase":"finished","step":4,"completed":"final","next":[]}

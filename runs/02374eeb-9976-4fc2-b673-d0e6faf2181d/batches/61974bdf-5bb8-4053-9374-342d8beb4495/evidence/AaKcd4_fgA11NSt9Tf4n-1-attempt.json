@@ -1,0 +1,27 @@
+{
+  "session": "subagent_session_f46c58f2-4764-4849-b9eb-3927ac6c5319",
+  "exit": 0,
+  "reason": "done",
+  "limit": false,
+  "elapsedMs": 40880,
+  "turn": {
+    "inputTokens": 49225,
+    "outputTokens": 458,
+    "cachedInputTokens": 46153,
+    "estimatedMicros": 61356,
+    "subscriptionMicros": 61356
+  },
+  "sessionUsage": {
+    "inputTokens": 49225,
+    "outputTokens": 458,
+    "cachedInputTokens": 46153,
+    "estimatedMicros": 61356,
+    "subscriptionMicros": 61356
+  },
+  "billing": "subscription",
+  "model": "gpt-6.3-astra",
+  "requests": 5,
+  "durationMs": 40880,
+  "costUSD": 0.061356,
+  "resultFile": "AaKcd4_fgA11NSt9Tf4n-1-result.json"
+}

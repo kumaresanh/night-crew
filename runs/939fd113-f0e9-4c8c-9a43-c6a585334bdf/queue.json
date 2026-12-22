@@ -1,0 +1,92 @@
+{
+  "id": "939fd113-f0e9-4c8c-9a43-c6a585334bdf",
+  "started": "2026-12-22T15:41:39.364Z",
+  "limits": {
+    "sources": {
+      "MAX_ISSUES": "default",
+      "MAX_FIXES": "default",
+      "MAX_RETRIES": "default",
+      "FIXER_TIMEOUT_MS": "default",
+      "TEST_TIMEOUT_MS": "default",
+      "NIGHT_TIMEOUT_MS": "default"
+    },
+    "maxIssues": 4,
+    "maxFixes": 4,
+    "maxRetries": 2,
+    "fixerTimeout": 60000,
+    "testTimeout": 90000,
+    "nightTimeout": 3600000
+  },
+  "targets": [
+    {
+      "name": "css-tree",
+      "target": {
+        "path": "D:\\my-night-shift\\.night\\targets\\css-tree",
+        "revision": "ebdf575e2f924940324ad1db60c05382d2fa6c65",
+        "cloud": {
+          "organization": "kumaresanh",
+          "projectKey": "kumaresanh_csstree",
+          "remote": "https://github.com/kumaresanh/csstree.git",
+          "baseBranch": "master"
+        },
+        "sourceDirs": [
+          "lib"
+        ],
+        "install": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "test": [
+          "node",
+          "lib/__tests/*.js",
+          "lib/__tests/helpers/setup.js"
+        ],
+        "reporter": "mocha",
+        "checks": {
+          "lint": [
+            "npm",
+            "run",
+            "lint"
+          ],
+          "build": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "allowedRules": [
+          "S2871",
+          "S7773"
+        ],
+        "localFallbackRules": [
+          "S1488",
+          "S1066",
+          "S1854",
+          "S1871",
+          "S4624",
+          "S1121"
+        ],
+        "diffBudget": 40
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "batches": [
+        {
+          "name": "css-tree",
+          "revision": "ebdf575e2f924940324ad1db60c05382d2fa6c65",
+          "id": "c9f7cdfc-7903-4567-a31e-b2dd8b39fbe2",
+          "completed": []
+        }
+      ],
+      "allocated": true,
+      "finished": true
+    }
+  ],
+  "smoke": "c57ca1ee-4e44-4595-98aa-10fc03afcd99",
+  "once": true
+}

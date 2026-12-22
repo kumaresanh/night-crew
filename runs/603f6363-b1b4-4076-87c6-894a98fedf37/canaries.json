@@ -1,0 +1,12 @@
+[
+  {
+    "id": "canary-352bb1f6-e07f-4219-a423-8381bb469932-AaKcd4_JgA11NSt9Tf4P-0",
+    "status": "rejected",
+    "reason": "Suppression or hidden errors at line 241: NOSONAR"
+  },
+  {
+    "id": "canary-352bb1f6-e07f-4219-a423-8381bb469932-AaKcd4_fgA11NSt9Tf4n-0",
+    "status": "rejected",
+    "reason": "Post-fix tests failed or incomplete: AST traversal bad options should throws when visit has wrong value"
+  }
+]
