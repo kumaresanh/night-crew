@@ -33,6 +33,28 @@ async function launch(id: string | undefined, target?: string) {
   }
 }
 
+async function killReview(dir: string) {
+  for (const point of ['pushed', 'created', 'polling', 'finish']) {
+    const child = fork(new URL('./kill-review.js', import.meta.url), [join(dir, 'offline-review'), point]);
+    let reached: unknown;
+    child.once('message', message => {
+      reached = message;
+      child.kill('SIGKILL');
+    });
+    const timer = setTimeout(() => child.kill('SIGKILL'), 120000);
+    try {
+      const [code, signal] = await once(child, 'exit');
+      if (point === 'finish') assert.equal(code, 0);
+      else {
+        assert.equal(reached, point);
+        assert.equal(signal, 'SIGKILL');
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}
+
 async function main() {
   const limits = loadLimits();
   assert.ok(limits.maxIssues === 3 && limits.maxFixes >= 2 && limits.maxRetries >= 1, 'Kill test requires the full three-issue demo');
@@ -70,7 +92,8 @@ async function main() {
         writeTable(`Interrupted ${target}; awaiting resume.`);
       } else {
         auditResult(dir, stamps);
-        const summary = `${rows.length}/${steps.length} recovered. No saved step repeated. Three first edits, one repair session, four canaries and two simulated integrations; no duplicate effects. Report verified: NC-001 and NC-003 accepted, NC-002 rejected (age 18).`;
+        await killReview(dir);
+        const summary = `${rows.length}/${steps.length} recovered. Offline fork PR: 3/3 recovered (after push, after create before receipt, during polling). No saved step repeated. Three first edits, one repair session, four canaries and two simulated integrations; no duplicate effects. Report verified: NC-001 and NC-003 accepted, NC-002 rejected (age 18).`;
         writeTable(summary);
         console.log(summary, join(dir, 'kill-test.md'));
       }
