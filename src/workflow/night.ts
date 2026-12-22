@@ -15,7 +15,7 @@ import { persist, restore } from './checkpoint.js';
 import { perform } from './operations.js';
 
 const owner = {
-  plan: 'Planner', baseline: 'Verifier', worktree: 'Fixer', fix: 'Fixer', canary: 'Verifier', probe: 'Verifier', verify: 'Verifier', repair: 'Fixer', recheck: 'Verifier', push: 'Publisher', gate: 'Verifier', report: 'Reporter',
+  plan: 'Planner', baseline: 'Verifier', worktree: 'Fixer', fix: 'Fixer', canary: 'Verifier', probe: 'Verifier', verify: 'Verifier', repair: 'Fixer', recheck: 'Verifier', push: 'Publisher', gate: 'Verifier', merge: 'Publisher', report: 'Reporter',
 } as const;
 const roles = {
   Planner: ['Verifier', 'Reporter'], Verifier: ['Fixer', 'Planner', 'Reporter', 'Publisher'],
@@ -95,7 +95,8 @@ function graph(run: Run, agents: ReturnType<typeof crew>['agents']) {
     add('probe', `recheck${i}`);
     add('recheck', `push${i}`, next);
     add('push', `gate${i}`, next);
-    add('gate', next);
+    add('gate', `merge${i}`, next);
+    add('merge', next);
   }
   steps.push(agentStep('report', spec('Reporter')), outputStep('final', { inputFrom: 'nodes.report.content' }));
   edges.push(workflowEdge('report', 'final'));

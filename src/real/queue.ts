@@ -85,7 +85,7 @@ async function scan(dir: string, queue: Queue, round: Round) {
 
 export async function refreshQueue(dir: string, queue: Queue) {
   for (const batch of queue.rounds.flatMap(r => r.batches)) {
-    if (!batch.completed?.some(s => s.gate === 'gate pending')) continue;
+    if (!batch.completed?.some(s => s.gate === 'gate pending' || s.integrationGate === 'gate pending')) continue;
     const path = batchDir(dir, batch);
     const { run } = restore(path);
     if (await refreshPending(path, run, batch.completed)) {

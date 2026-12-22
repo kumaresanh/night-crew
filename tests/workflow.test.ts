@@ -21,7 +21,7 @@ test('Omega hands off all three issues, rejects the boundary regression and cont
   assert.deepEqual(evidence[1].after.failed, ['admission includes age 18']);
   assert.equal((await (await loadMemory(dir)).list()).length, 3);
   const events = readFileSync(join(dir, 'events.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line));
-  assert.equal(events.filter(event => event.kind === 'handoff').length, 16);
+  assert.equal(events.filter(event => event.kind === 'handoff').length, 18);
   const finished = events.filter(e => e.kind === 'workflow.step.finished').map(e => e.nodeId);
   assert.deepEqual(events.filter(e => e.kind === 'checkpoint' && e.phase === 'after_superstep').map(e => e.completed), finished);
   assert.match(readFileSync(join(dir, 'morning-report.md'), 'utf8'), /Post-fix tests failed or incomplete: admission includes age 18/);

@@ -5,10 +5,19 @@ import { validateCloud, type Cloud } from './target.js';
 function inspectReview(path: string, cloud: Cloud, key: string, run: typeof git) {
   assertPublishable(key);
   validateCloud(cloud);
-  const { remote, baseBranch } = cloud;
+  const { baseBranch } = cloud;
   const branch = `night-crew/${key}`;
   if (!/^[\w-]{1,90}$/.test(key) || branch === baseBranch) {
     throw new Error('Invalid review ref');
+  }
+  return inspectBranch(path, cloud, branch, run);
+}
+
+export function inspectBranch(path: string, cloud: Cloud, branch: string, run = git) {
+  validateCloud(cloud);
+  const { remote } = cloud;
+  if (branch === cloud.baseBranch || !/^night-crew\/[\w-]+$/.test(branch) || !remote.startsWith(`https://github.com/${cloud.organization}/`)) {
+    throw new Error('Unexpected fork or branch');
   }
   // Check Git's effective push URL too: pushInsteadOf can rewrite even an explicit URL.
   const keys = run(path, 'config', '--name-only', '--list');

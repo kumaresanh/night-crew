@@ -4,8 +4,8 @@ import type { Limits } from './config.js';
 import type { TestSummary } from './tools/tests.js';
 
 export type Run = { id: string; started: string; limits: Limits; target?: Target; smoke?: string; pacing?: { anchor: number; slots: number; offset: number } };
-export type Summary = { repaired?: boolean; gate?: string; id: string; branch: string; status: Outcome['status']; reason: string };
-export type Phase = 'plan' | 'baseline' | 'worktree' | 'fix' | 'canary' | 'probe' | 'verify' | 'repair' | 'recheck' | 'push' | 'gate' | 'report';
+export type Summary = { repaired?: boolean; integrationGate?: string; gate?: string; id: string; branch: string; status: Outcome['status']; reason: string };
+export type Phase = 'plan' | 'baseline' | 'worktree' | 'fix' | 'canary' | 'probe' | 'verify' | 'repair' | 'recheck' | 'push' | 'gate' | 'merge' | 'report';
 export type Packet = {
   base: string;
   phase: Phase;

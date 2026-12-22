@@ -1,12 +1,14 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Packet, Run, Summary } from '../types.js';
+import { git } from '../tools/git.js';
 import { log } from '../tools/logger.js';
 import { remember } from '../workflow/memory.js';
 import { missingOriginal } from '../tools/proof.js';
 import { pollGate, readGate, type Gate } from './cloud.js';
 import type { Evidence } from './operations.js';
 import { deadline, load, record, remaining } from './prepare.js';
+import { integrate } from './integration.js';
 import { assertPublishable } from './sentinels.js';
 import { matchingReview, publishReview } from './publish.js';
 
@@ -69,13 +71,14 @@ export async function reviewStep(dir: string, run: Run, packet: Packet, publish 
     throw new Error('Missing accepted local commit');
   }
   if (packet.phase === 'gate') {
-    await check(dir, run, item, false);
+    if (item.ruleProof !== 'Cloud gate and branch issue absence') await check(dir, run, item, false);
     return item;
   }
   if (packet.phase !== 'push') throw new Error('Unexpected review phase');
   remaining(run);
   try {
     assertPublishable(item.issue.id, dir);
+    if (item.ruleProof === 'Cloud gate and branch issue absence') return { ...packet, phase: 'gate' };
     const result = publish(run.target!.path, cloud, item.issue.id, item.commit);
     const file = `${prefix}-push.json`;
     if (!existsSync(join(dir, file))) record(dir, file, { ...result, until: Date.now() + (cloud.gateTimeoutMs ?? 600_000) });
@@ -91,11 +94,13 @@ export async function reviewStep(dir: string, run: Run, packet: Packet, publish 
 export async function refreshPending(dir: string, run: Run, summaries: Summary[]) {
   let changed = false;
   for (const summary of summaries) {
-    if (summary.gate !== 'gate pending' || Date.now() >= deadline(run)) continue;
+    if ((summary.gate !== 'gate pending' && summary.integrationGate !== 'gate pending') || Date.now() >= deadline(run)) continue;
     const file = `evidence/${summary.id}.json`;
     const item = load<Evidence>(dir, file);
-    await check(dir, run, item, true);
-    if (item.gate?.status === summary.gate) continue;
+    if (summary.gate === 'gate pending') await check(dir, run, item, true);
+    if (item.gate?.status === 'gate passed') await integrate(dir, run, item, git, pollGate, true);
+    if (item.gate?.status === summary.gate && summary.integrationGate === item.integration?.gate?.status && item.status === summary.status) continue;
+    summary.integrationGate = item.integration?.gate?.status;
     record(dir, file, item);
     Object.assign(summary, { status: item.status, reason: item.reason, gate: item.gate?.status });
     await remember(dir, summary, false);

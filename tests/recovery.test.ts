@@ -16,7 +16,7 @@ test('resume after Fixer: no second edit, no second session, Verifier runs next'
   const run = { id: 'resume-test', started: new Date().toISOString(), limits: { ...defaults, maxIssues: 1 } };
   assert.equal(await night(dir, run, 'fix1'), 'waiting');
   const saved = restore(dir).checkpoint!;
-  assert.deepEqual(saved.nextNodeIds, ['verify1']);
+  assert.deepEqual(saved.nextNodeIds, ['canary1']);
   assert.ok(saved.completedNodeIds.includes('fix1'));
   const path = join(tree(dir, issues[0]), issues[0].file);
   const edited = statSync(path).mtimeMs;
@@ -30,7 +30,7 @@ test('resume after Fixer: no second edit, no second session, Verifier runs next'
   const log = () => readFileSync(join(dir, 'events.jsonl'), 'utf8');
   const events = log().trim().split('\n').map(line => JSON.parse(line));
   const steps = events.filter(e => e.kind === 'workflow.step.started').map(e => e.nodeId);
-  assert.deepEqual(steps, ['input', 'setup', 'plan1', 'baseline1', 'worktree1', 'fix1', 'verify1', 'push1', 'gate1', 'report', 'final']);
+  assert.deepEqual(steps, ['input', 'setup', 'plan1', 'baseline1', 'worktree1', 'fix1', 'canary1', 'verify1', 'push1', 'gate1', 'merge1', 'report', 'final']);
   assert.equal(events.filter(e => e.action === 'simulated edit applied').length, 1);
   assert.equal(restore(dir).checkpoint?.phase, 'finished');
   const done = log();

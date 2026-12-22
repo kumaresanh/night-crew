@@ -1,3 +1,4 @@
+import { integration } from './integration.js';
 import { alert, tally, traps } from './sentinels.js';
 import { describeLimits } from '../config.js';
 import { existsSync } from 'node:fs';
@@ -44,15 +45,24 @@ function card(item: Evidence, before?: TestSummary) {
     `Rule proof: ${item.ruleProof ?? 'not proven'}`, `Tests: ${count(before)} → ${count(after)}`,
     `Changed lines: ${changed ? JSON.stringify(changed) : 'not checked'} (removed: baseline; added: post-fix)`,
     ...checks, ...(attempts ?? ['Tirion: not run']), `Branch: ${item.branch ?? 'none'} ${item.commit ?? ''}`.trimEnd(),
-    `Gate: ${item.gate?.status ?? 'gate not checked'} · no merge approval`, '', item.diff || 'No diff recorded'].join('\n');
+    `Gate: ${item.gate?.status ?? 'gate not checked'}`,
+    ...(item.integration?.merge ? [`Integration: ${item.integration.merge} · ${item.integration.gate?.status ?? 'push unconfirmed'} · revert ${item.integration.revert ?? 'none'}`] : []),
+    '', item.diff || 'No diff recorded'].join('\n');
 }
 
 type Card = { title: string; text: string; links?: [string, string][] };
 function reviewLinks(item?: Evidence, cloud?: Cloud): [string, string][] {
   if (!cloud || !item?.branch || !item.gate) return [];
   const query = new URLSearchParams({ id: cloud.projectKey, branch: item.branch });
-  return [['GitHub', `${cloud.remote.slice(0, -4)}/tree/${item.branch}`],
+  const fork = cloud.remote.slice(0, -4);
+  const links: [string, string][] = [['GitHub', `${fork}/tree/${item.branch}`],
     ['SonarQube Cloud', `https://sonarcloud.io/summary/new_code?${query}`]];
+  if (item.integration?.pushed) {
+    query.set('branch', integration);
+    links.push(['Integration branch', `${fork}/tree/${integration}`], ['Integration commit', `${fork}/commit/${item.integration.merge}`],
+      ['Integration gate', `https://sonarcloud.io/summary/new_code?${query}`]);
+  }
+  return links;
 }
 
 function page(title: string, summary: string, cards: Card[]) {
@@ -90,7 +100,7 @@ export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
     `Model limit: ${stopped?.includes('model limit') ? 'reached' : 'not reported'} · ${stopped ?? 'Queue complete'}`,
     `${plan.decisions.length} findings · ${plan.decisions.filter(d => d.chosen).length} selected · ${count(before)}`,
     ...checks.map(c => `Baseline ${c.name}: ${c.ok ? 'PASS' : c.detail}`),
-    'Real Tirion only; no simulated fixes. Review only. No automatic PR or merge.',
+    'Real Tirion only; no simulated fixes. Fork integration only after exact review gate approval. No PR.',
     `${run.id} · ${p.base} · ${run.started} → ${new Date().toISOString()}`].join('\n');
   const cards: Card[] = plan.decisions.filter(d => d.chosen).map(({ issue }) => {
     const item = items.find(i => i.issue.id === issue.id);
@@ -139,7 +149,7 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
   const summary = [...(alert(dir) ? [alert(dir)] : []), tally(traps(dir)), `Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,
     `Accepted on retry: ${items.filter(i => i.repaired && i.status === 'accepted').length}`,
     describeLimits(queue.limits),
-    `Model limit: ${stop.includes('model limit') ? 'reached' : 'not reported'} · ${stop} · no merge approval`,
+    `Model limit: ${stop.includes('model limit') ? 'reached' : 'not reported'} · ${stop}`,
     `${queue.id} · ${queue.started} → ${new Date().toISOString()}`, ...notes].join('\n');
   for (const [key, row] of prior) cards.push({ title: `${key} · ${row.issue.file}`, text: row.reason, style: formatting(row.issue.rule) });
   cards.sort((a, b) => Number(a.style) - Number(b.style));

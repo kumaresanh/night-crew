@@ -16,12 +16,13 @@ import { pace, waitUntil } from './schedule.js';
 import { setting } from './target.js';
 import { tirion, type Attempt } from './tirion.js';
 import { assertOwned, checkout, digest, publishLocal, scope, scratch } from './worktree.js';
+import { integrate, type Integration } from './integration.js';
 import { challenge } from './canary.js';
 import { feedback } from './repair.js';
 import { morning } from './report.js';
 
 export type Evidence = Outcome & { issue: Issue; repaired?: boolean; branch?: string; commit?: string; attempts?: Attempt[];
-  gate?: Gate; ruleProof?: string; hash?: string };
+  integration?: Integration; gate?: Gate; ruleProof?: string; hash?: string };
 
 // Reproduce and run the proposed file in a second, verifier-owned checkout. No Fixer artifacts or dependencies cross over.
 export function verifyTarget(dir: string, run: Run, issue: Issue, key = `edit-${issue.id}`): Evidence {
@@ -54,7 +55,7 @@ export function verifyTarget(dir: string, run: Run, issue: Issue, key = `edit-${
     },
   });
   const rescan = outcome.checks?.find(c => c.name === 'Rule rescan');
-  return { ...outcome, issue, hash, ruleProof: rescan?.ok ? 'local SonarJS' : 'not proven' };
+  return { ...outcome, issue, hash, ruleProof: rescan?.ok ? rescan.detail : 'not proven' };
 }
 
 async function finalize(dir: string, run: Run, item: Evidence) {
@@ -99,6 +100,12 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue, fixer: ty
   const target = run.target!;
   const repaired = p.phase === 'repair' || p.phase === 'recheck';
   const key = `${repaired ? 'repair' : 'edit'}-${issue.id}`;
+  if (p.phase === 'merge') {
+    const accepted = load<Evidence>(dir, `evidence/${issue.id}-approved.json`);
+    if (accepted.issue.id !== issue.id) throw new Error('Wrong merge candidate');
+    await integrate(dir, run, accepted);
+    return accepted;
+  }
   if (p.phase === 'push' || p.phase === 'gate') return reviewStep(dir, run, p);
   if (p.phase === 'canary' || p.phase === 'probe') {
     try {
@@ -168,6 +175,14 @@ export async function performTarget(dir: string, run: Run, p: Packet, beat?: () 
     }
     const verified = p.phase === 'verify' || p.phase === 'recheck';
     if (verified) await finalize(dir, run, result);
+    if (verified && run.target!.cloud && result.status === 'accepted' && result.gate?.status === 'gate passed') {
+      record(dir, `evidence/${issue.id}-verified.json`, result);
+      return { ...p, phase: 'push' };
+    }
+    if (p.phase === 'gate' && result.status === 'accepted' && result.gate?.status === 'gate passed') {
+      record(dir, `evidence/${issue.id}-approved.json`, result);
+      return { ...p, phase: 'merge' };
+    }
     if (verified && result.status === 'accepted' && run.target!.cloud && !result.gate) {
       record(dir, `evidence/${issue.id}-verified.json`, result);
       return { ...p, phase: 'push' };
@@ -181,7 +196,7 @@ export async function performTarget(dir: string, run: Run, p: Packet, beat?: () 
   const second = `evidence/${issue.id}-repair-attempts.json`;
   if (existsSync(join(dir, second))) result.attempts = [...result.attempts ?? [], ...load<Attempt[]>(dir, second)];
   record(dir, `evidence/${issue.id}.json`, result);
-  const summary: Summary = { id: issue.id, ...(result.repaired && { repaired: true }), gate: result.gate?.status, branch: result.branch ?? '', status: result.status, reason: result.reason };
+  const summary: Summary = { id: issue.id, integrationGate: result.integration?.gate?.status, ...(result.repaired && { repaired: true }), gate: result.gate?.status, branch: result.branch ?? '', status: result.status, reason: result.reason };
   log(dir, 'verdict', summary);
   await remember(dir, summary, false);
   const completed = [...p.completed, summary];

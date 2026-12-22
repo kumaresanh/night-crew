@@ -1,12 +1,12 @@
 # Night Crew
 
-Night Crew finds JavaScript and TypeScript code smells overnight and leaves small, reviewable commits with evidence. **It never merges or opens a PR.**
+Night Crew finds JavaScript and TypeScript code smells overnight and leaves small, reviewable commits with evidence. **Nothing is merged until SonarQube passes it**. “Merged” means a non-fast-forward merge into `night-crew/integration` on the configured owner's fork only. Never `main`, `master`, or upstream. Night Crew doesn't open PRs.
 
 ## Good, Better, Best
 
 - **Good:** Omega coordinates the work and hands every real code change to Tirion. A separate Verifier checks the patch, not the Fixer's claims.
 - **Better:** the Planner reads open SonarQube Cloud issues for **css-tree** on `master`. It selects **S2871** (sort without a comparator) and checks the analysis revision against the pin before and after discovery. A mismatch or API failure logs `cloud-fallback` and uses local SonarJS instead. The Verifier always rescans locally. **decimal** and **fast-xml-parser** stay local.
-- **Best:** only after local acceptance, the orchestrator uses the owner's Git credentials to push a single `night-crew/<issue-key>` review branch to the owner's own [css-tree fork](https://github.com/kumaresanh/csstree). This includes locally discovered fixes when Cloud discovery falls back. No base-branch or force pushes. The report links the branch and its Cloud gate. Only a pass for that exact commit clears the gate. A pending check is **not** a pass; a failure needs human review. Require the passing check in repository branch protection for any human merge.
+- **Best:** only after local acceptance, the orchestrator uses the owner's Git credentials to push a single `night-crew/<issue-key>` review branch to the owner's own [css-tree fork](https://github.com/kumaresanh/csstree). This includes locally discovered fixes when Cloud discovery falls back. No base-branch or force pushes. The report links the branch and its Cloud gate. Only a pass for that exact commit clears the gate. A pending check is **not** a pass. After approval, a detached checkout merges that SHA with `--no-ff` onto the integration tip (the configured pin on first use). The Publisher pushes just that ref and checks Cloud again for the merge SHA. A conflict leaves the review branch alone. A red integration gate triggers a new revert commit and push, not a history rewrite. Pending integration blocks further merges for that fork tonight. Humans still decide whether to take anything upstream.
 
 ## Earlier runs
 
@@ -77,7 +77,7 @@ npm.cmd run smoke
 npm.cmd run night:6h -- <smoke-uuid>
 ```
 
-The preset uses Tirion on all targets, with up to 24 attempts and 24 accepts. It spaces selected issues over the remaining time (about 15 minutes apart for 24), not retries. For rehearsal, substitute `night:30m` (6 attempts, 6 accepts). The Markdown and HTML morning reports show limits and sources, outcomes and skipped branches, per-issue evidence and why the queue stopped. Nothing is merged.
+The preset uses Tirion on all targets, with up to 24 attempts and 24 accepts. It spaces selected issues over the remaining time (about 15 minutes apart for 24), not retries. For rehearsal, substitute `night:30m` (6 attempts, 6 accepts). The Markdown and HTML morning reports show limits and sources, outcomes and skipped branches, per-issue evidence and why the queue stopped. Only a passing review gate can authorize fork integration.
 
 ## Configure a target
 
