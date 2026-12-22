@@ -28,6 +28,27 @@ jobs:
       - run: npm ci --prefix tools/sonar --ignore-scripts
       - run: New-Item -ItemType Directory -Force coverage | Out-Null
       - run: npm run test:coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/lcov.info
+          retention-days: 7
+  sonarqube:
+    # The scanner action does not run on Windows runners; analysis runs on Linux.
+    needs: build-test-analyze
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage
+          path: coverage
+      - name: Use forward slashes in coverage paths
+        run: sed -i 's#\\#/#g' coverage/lcov.info && grep -m3 '^SF:' coverage/lcov.info
       - name: SonarQube Cloud analysis
         uses: SonarSource/sonarqube-scan-action@v5
         env:
