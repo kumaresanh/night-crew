@@ -5,9 +5,11 @@ import { git } from '../tools/git.js';
 import { compareNames } from '../tools/order.js';
 import { log } from '../tools/logger.js';
 import type { Run, Summary } from '../types.js';
+import { restore } from '../workflow/checkpoint.js';
 import { night } from '../workflow/night.js';
 import { deadline, load, prepareTarget, record, type Plan } from './prepare.js';
-import { queueReport } from './report.js';
+import { refreshPending } from './review.js';
+import { morning, queueReport } from './report.js';
 import { allocate, watch } from './schedule.js';
 import { loadTarget, type Target } from './target.js';
 
@@ -81,7 +83,20 @@ async function scan(dir: string, queue: Queue, round: Round) {
   record(dir, 'queue.json', queue);
 }
 
+export async function refreshQueue(dir: string, queue: Queue) {
+  for (const batch of queue.rounds.flatMap(r => r.batches)) {
+    if (!batch.completed?.some(s => s.gate === 'gate pending')) continue;
+    const path = batchDir(dir, batch);
+    const { run } = restore(path);
+    if (await refreshPending(path, run, batch.completed)) {
+      morning(path, run, { phase: 'report', base: batch.revision, completed: batch.completed, stop: batch.stop }, load(path, 'plan.json'));
+      record(dir, 'queue.json', queue);
+    }
+  }
+}
+
 async function sweep(dir: string, queue: Queue) {
+  await refreshQueue(dir, queue);
   let round = queue.rounds.at(-1);
   if (!round || round.finished) {
     round = newRound(queue);
@@ -99,7 +114,7 @@ async function sweep(dir: string, queue: Queue) {
       const offset = round.batches.reduce((n, b) => n + (b.completed?.length ?? 0), 0);
       start.pacing = { ...round.pacing, offset };
     }
-    if (await night(path, start) !== 'succeeded') throw new Error(`Incomplete batch: ${batch.id}`);
+    if (await night(path, start, undefined, () => refreshQueue(dir, queue)) !== 'succeeded') throw new Error(`Incomplete batch: ${batch.id}`);
     const result = load<{ completed: Summary[]; stop?: string }>(path, 'summary.json');
     batch.completed = result.completed;
     batch.stop = result.stop;
@@ -116,7 +131,10 @@ export async function runQueue(dir: string, queue: Queue) {
   log(dir, 'night-limits', { limits: queue.limits });
   record(dir, 'queue.json', queue);
   const stop = await watch(Date.parse(queue.started), deadline(queue), () => sweep(dir, queue),
-    () => log(dir, 'heartbeat', { rounds: queue.rounds.length, attempted: spent(queue).length }));
+    async () => {
+      log(dir, 'heartbeat', { rounds: queue.rounds.length, attempted: spent(queue).length });
+      await refreshQueue(dir, queue);
+    });
   queueReport(dir, queue, stop);
   log(dir, 'queue-finished', { stop });
   record(dir, 'finished.json', { stop });

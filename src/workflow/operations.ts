@@ -81,7 +81,23 @@ export async function perform(dir: string, run: Run, p: Packet): Promise<Packet>
           log(dir, 'fixer', { issue: issue.id, ...edit });
           return { ...p, phase: 'verify', ...edit };
         }
-        case 'verify': return verify(dir, issue, p.base, p.before!, testMs);
+        case 'verify': {
+          const outcome = verify(dir, issue, p.base, p.before!, testMs);
+          if (outcome.status !== 'accepted') return outcome;
+          save(join(dir, 'evidence', `${issue.id}-proof.json`), JSON.stringify(outcome));
+          return { ...p, phase: 'push' };
+        }
+        case 'push':
+        case 'gate': {
+          // Offline demo only: exercise both recovery boundaries without publishing or claiming a Cloud result.
+          const receipt = join(dir, 'evidence', `${issue.id}-${p.phase}.json`);
+          if (!existsSync(receipt)) {
+            save(receipt, JSON.stringify({ simulation: true, branch: branch(issue), phase: p.phase }));
+            log(dir, 'simulation-effect', { issue: issue.id, phase: p.phase });
+          }
+          if (p.phase === 'push') return { ...p, phase: 'gate' };
+          return JSON.parse(readFileSync(join(dir, 'evidence', `${issue.id}-proof.json`), 'utf8')) as Outcome;
+        }
         default: throw new Error('Unexpected operation');
       }
     });

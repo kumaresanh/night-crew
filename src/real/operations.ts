@@ -7,7 +7,8 @@ import { relativeCheck } from './checks.js';
 import { reviewPatch, type Check, type Outcome } from '../tools/proof.js';
 import type { Packet, Run, Summary } from '../types.js';
 import { remember } from '../workflow/memory.js';
-import { qualityGate, type Issue } from './cloud.js';
+import { refreshPending, reviewStep } from './review.js';
+import { qualityGate, type Issue, type Gate } from './cloud.js';
 import { command, targetTests } from './commands.js';
 import { LocalSonarJsSource } from './local.js';
 import { baselineEvidence, deadline, install, load, record, remaining, type Plan } from './prepare.js';
@@ -18,7 +19,7 @@ import { assertOwned, checkout, digest, publishLocal, scope, scratch } from './w
 import { morning } from './report.js';
 
 export type Evidence = Outcome & { issue: Issue; branch?: string; commit?: string; attempts?: Attempt[];
-  gate?: Awaited<ReturnType<typeof qualityGate>>; hash?: string };
+  gate?: Gate; hash?: string };
 
 // Reproduce and run the proposed file in a second, verifier-owned checkout. No Fixer artifacts or dependencies cross over.
 export function verifyTarget(dir: string, run: Run, issue: Issue): Evidence {
@@ -66,6 +67,7 @@ async function finalize(dir: string, run: Run, item: Evidence) {
     return;
   }
   item.branch = `night-crew/${issue.id}`;
+  if (target.cloud) return;
   try {
     item.gate = await qualityGate(target.project, setting('SONAR_TOKEN'), { branch: item.branch });
   } catch (error) {
@@ -83,9 +85,10 @@ function next(run: Run, p: Packet, plan: Plan): Packet {
   return { ...p, phase: 'baseline', issue: issue.id };
 }
 
-async function operate(dir: string, run: Run, p: Packet, issue: Issue): Promise<Packet | Evidence> {
+async function operate(dir: string, run: Run, p: Packet, issue: Issue, beat?: () => Promise<void>): Promise<Packet | Evidence> {
   const target = run.target!;
   const key = `edit-${issue.id}`;
+  if (p.phase === 'push' || p.phase === 'gate') return reviewStep(dir, run, p);
   if (p.failure) throw new Error(p.failure);
   if (p.phase === 'worktree' && run.pacing) {
     const { anchor, slots, offset } = run.pacing;
@@ -93,7 +96,11 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue): Promise<
     const { due, intervalMs } = pace(anchor, deadline(run), slots, index);
     const queueDir = join(dir, '..', '..');
     log(queueDir, 'pacing', { issue: issue.id, index, slots, intervalMs, due, waitMs: Math.max(0, due - Date.now()) });
-    await waitUntil(due, () => log(queueDir, 'heartbeat', { waitingFor: issue.id, due }));
+    await waitUntil(due, async () => {
+      log(queueDir, 'heartbeat', { waitingFor: issue.id, due });
+      await refreshPending(dir, run, p.completed);
+      await beat?.();
+    });
   }
   remaining(run);
   if (p.phase === 'baseline') {
@@ -124,16 +131,20 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue): Promise<
   return item;
 }
 
-export async function performTarget(dir: string, run: Run, p: Packet): Promise<Packet> {
+export async function performTarget(dir: string, run: Run, p: Packet, beat?: () => Promise<void>): Promise<Packet> {
   const plan = load<Plan>(dir, 'plan.json');
   if (p.phase === 'plan') return next(run, p, plan);
   if (p.phase === 'report') { morning(dir, run, p, plan); return p; }
   const issue = plan.decisions.find(d => d.chosen && d.issue.id === p.issue)!.issue;
   let result: Evidence | Packet;
   try {
-    result = await operate(dir, run, p, issue);
+    result = await operate(dir, run, p, issue, beat);
     if ('phase' in result) return result;
-    await finalize(dir, run, result);
+    if (p.phase === 'verify') await finalize(dir, run, result);
+    if (p.phase === 'verify' && result.status === 'accepted' && run.target!.cloud) {
+      record(dir, `evidence/${issue.id}-verified.json`, result);
+      return { ...p, phase: 'push' };
+    }
   } catch (error) {
     if (p.phase === 'worktree') return { ...p, phase: 'fix', failure: String(error) };
     result = { issue, status: 'failed', reason: `${p.phase}: ${String(error)}` };
@@ -141,7 +152,7 @@ export async function performTarget(dir: string, run: Run, p: Packet): Promise<P
   const attempts = `evidence/${issue.id}-attempts.json`;
   if (existsSync(join(dir, attempts))) result.attempts = load(dir, attempts);
   record(dir, `evidence/${issue.id}.json`, result);
-  const summary: Summary = { id: issue.id, branch: result.branch ?? '', status: result.status, reason: result.reason };
+  const summary: Summary = { id: issue.id, gate: result.gate?.status, branch: result.branch ?? '', status: result.status, reason: result.reason };
   log(dir, 'verdict', summary);
   await remember(dir, summary, false);
   const completed = [...p.completed, summary];

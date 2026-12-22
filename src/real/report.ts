@@ -5,7 +5,7 @@ import { save } from '../tools/logger.js';
 import type { Check, Outcome } from '../tools/proof.js';
 import type { TestSummary } from '../tools/tests.js';
 import type { Packet, Run } from '../types.js';
-import { formatting } from './target.js';
+import { formatting, type Cloud } from './target.js';
 import type { Queue } from './queue.js';
 import type { Attempt } from './tirion.js';
 import type { Evidence } from './operations.js';
@@ -29,19 +29,35 @@ export function describeAttempt(a: Attempt) {
   return rows.join('\n');
 }
 
+function verdict(item?: Evidence) {
+  if (!item) return 'not attempted';
+  return item.gate ? `${item.status} · ${item.gate.status}` : item.status;
+}
+
 function card(item: Evidence, before?: TestSummary) {
   const checks = item.checks?.map(check => `${check.ok ? 'PASS' : 'FAIL'} ${check.name}: ${check.detail}`) ?? [];
   const attempts = item.attempts?.map(describeAttempt);
   const { issue, after } = item;
   const changed = item.checks?.find(c => c.name === 'Diff budget')?.raw;
-  return [issue.message, item.reason, `Tests: ${count(before)} → ${count(after)}`,
+  return [`Issue source: ${issue.source} · ${issue.id}`, issue.message, item.reason, `Tests: ${count(before)} → ${count(after)}`,
     `Changed lines: ${changed ? JSON.stringify(changed) : 'not checked'} (removed: baseline; added: post-fix)`,
     ...checks, ...(attempts ?? ['Tirion: not run']), `Branch: ${item.branch ?? 'none'} ${item.commit ?? ''}`.trimEnd(),
     `Gate: ${item.gate?.status ?? 'gate not checked'} · no merge approval`, '', item.diff || 'No diff recorded'].join('\n');
 }
 
-function page(title: string, summary: string, cards: { title: string; text: string }[]) {
-  const articles = cards.map(c => `<article><h2>${escape(c.title)}</h2><pre>${escape(c.text)}</pre></article>`);
+type Card = { title: string; text: string; links?: [string, string][] };
+function reviewLinks(item?: Evidence, cloud?: Cloud): [string, string][] {
+  if (!cloud || !item?.branch || !item.gate) return [];
+  const query = new URLSearchParams({ id: cloud.projectKey, branch: item.branch });
+  return [['GitHub', `${cloud.remote.slice(0, -4)}/tree/${item.branch}`],
+    ['SonarQube Cloud', `https://sonarcloud.io/summary/new_code?${query}`]];
+}
+
+function page(title: string, summary: string, cards: Card[]) {
+  const articles = cards.map(c => {
+    const links = c.links?.map(([name, url]) => `<a href="${escape(url)}">${name}</a>`).join(' · ');
+    return `<article><h2>${escape(c.title)}</h2>${links ?? ''}<pre>${escape(c.text)}</pre></article>`;
+  });
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>${escape(title)}</title><style>body{background:#f4f6fa;color:#142737;font:16px/1.5 system-ui;max-width:68rem;margin:auto;padding:3vw}
 header,article{padding:1.3rem 2rem;border-radius:12px;margin:1rem 0;background:white}header{background:#143649;color:white}
@@ -71,23 +87,23 @@ export function morning(dir: string, run: Run, p: Packet, plan: Plan) {
     `Model limit: ${stopped?.includes('model limit') ? 'reached' : 'not reported'} · ${stopped ?? 'Queue complete'}`,
     `${plan.decisions.length} findings · ${plan.decisions.filter(d => d.chosen).length} selected · ${count(before)}`,
     ...checks.map(c => `Baseline ${c.name}: ${c.ok ? 'PASS' : c.detail}`),
-    'Real Tirion only; no simulated fixes. No push, PR or merge. Local branches are not merge approvals.',
+    'Real Tirion only; no simulated fixes. Review only. No automatic PR or merge.',
     `${run.id} · ${p.base} · ${run.started} → ${new Date().toISOString()}`].join('\n');
-  const cards = plan.decisions.filter(d => d.chosen).map(({ issue }) => {
+  const cards: Card[] = plan.decisions.filter(d => d.chosen).map(({ issue }) => {
     const item = items.find(i => i.issue.id === issue.id);
-    const label = `${issue.id} · ${issue.rule} · ${issue.file}:${issue.line} · ${item?.status ?? 'not attempted'}`;
+    const label = `${issue.id} · ${issue.rule} · ${issue.file}:${issue.line} · ${verdict(item)}`;
     const text = card(item ?? { issue, reason: stopped ?? 'Not reached', status: 'needs-human' }, before);
-    return { title: label, text };
+    return { title: label, text, links: reviewLinks(item, run.target?.cloud) };
   });
   for (const row of prior) cards.push({ title: `${row.issue.id} · ${row.issue.file}`, text: row.reason });
   record(dir, 'summary.json', { completed: p.completed, stop: stopped });
   writeReport(dir, title, summary, cards, '[All selection decisions](plan.json)');
 }
 
-function writeReport(dir: string, title: string, summary: string, cards: { title: string; text: string }[], links: string) {
+function writeReport(dir: string, title: string, summary: string, cards: Card[], links: string) {
   const fence = (text: string) => `\n\`\`\`text\n${text.replaceAll('```', '` ` `')}\n\`\`\`\n`;
   save(join(dir, 'morning-report.md'), [`# ${title}`, fence(summary), links,
-    ...cards.map(c => `## ${escape(c.title)}\n${fence(c.text)}`), ''].join('\n\n'));
+    ...cards.map(c => `## ${escape(c.title)}\n${c.links?.map(([name, url]) => `[${name}](${url})`).join(' · ') ?? ''}${fence(c.text)}`), ''].join('\n\n'));
   save(join(dir, 'morning-report.html'), page(title, summary, cards));
   console.log(summary);
 }
@@ -112,8 +128,9 @@ export function queueReport(dir: string, queue: Queue, stop: string) {
     for (const item of batch.completed ?? []) {
       const proof = load<Evidence>(path, `evidence/${item.id}.json`);
       const { rule, file, line } = proof.issue;
-      const title = `${batch.name} · ${item.id} · ${rule} · ${file}:${line} · ${item.status}`;
-      cards.push({ title, text: card(proof, baselineEvidence(path)), style: formatting(rule) });
+      const title = `${batch.name} · ${item.id} · ${rule} · ${file}:${line} · ${verdict(proof)}`;
+      const cloud = queue.targets.find(t => t.name === batch.name)?.target.cloud;
+      cards.push({ title, text: card(proof, baselineEvidence(path)), style: formatting(rule), links: reviewLinks(proof, cloud) });
     }
   }
   const summary = [`Attempted ${items.length} · Accepted ${total('accepted')} · Rejected ${total('rejected')} · Needs-human ${total('needs-human')} · Failed ${total('failed')} · ${priorCounts(prior.values())}`,

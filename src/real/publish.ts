@@ -9,9 +9,10 @@ export function publishReview(path: string, cloud: Cloud, key: string, commit: s
     throw new Error('Invalid review ref');
   }
   // Check Git's effective push URL too: pushInsteadOf can rewrite even an explicit URL.
-  const name = `review-${crypto.randomUUID()}`;
-  const effective = run(path, '-c', `remote.${name}.url=${remote}`, 'remote', 'get-url', '--push', '--all', name);
-  if (effective !== remote) throw new Error('Unexpected push URL rewrite');
+  const keys = run(path, 'config', '--name-only', '--list');
+  if (/^url\..*\.pushinsteadof$/im.test(keys) || run(path, 'ls-remote', '--get-url', remote) !== remote) {
+    throw new Error('Unexpected push URL rewrite');
+  }
   const ref = `refs/heads/${branch}`;
   const options = ['-c', 'http.followRedirects=false'];
   const tip = run(path, ...options, 'ls-remote', '--refs', remote, ref);

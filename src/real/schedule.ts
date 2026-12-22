@@ -54,22 +54,22 @@ export function pace(anchor: number, end: number, slots: number, index: number) 
   return { intervalMs, due: anchor + index * intervalMs };
 }
 
-export async function waitUntil(due: number, beat: () => void, clock = wall) {
+export async function waitUntil(due: number, beat: () => unknown, clock = wall) {
   while (clock.now() < due) {
     await clock.wait(Math.min(cadence.heartbeat, due - clock.now()));
-    if (clock.now() < due) beat();
+    if (clock.now() < due) await beat();
   }
 }
 
 // Keep the original cadence across a restart, but never back-fill missed events.
-export async function watch(start: number, end: number, scan: () => Promise<string | undefined>, beat: () => void,
+export async function watch(start: number, end: number, scan: () => Promise<string | undefined>, beat: () => unknown,
   clock = wall, intervals = cadence) {
   const next = (step: number) => start + (Math.floor((clock.now() - start) / step) + 1) * step;
   let pulse = next(intervals.heartbeat);
   let rescan = clock.now();
   while (clock.now() < end) {
     if (clock.now() >= pulse) {
-      beat();
+      await beat();
       pulse = next(intervals.heartbeat);
     }
     if (clock.now() >= rescan) {

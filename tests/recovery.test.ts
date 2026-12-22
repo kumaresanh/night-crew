@@ -30,7 +30,7 @@ test('resume after Fixer: no second edit, no second session, Verifier runs next'
   const log = () => readFileSync(join(dir, 'events.jsonl'), 'utf8');
   const events = log().trim().split('\n').map(line => JSON.parse(line));
   const steps = events.filter(e => e.kind === 'workflow.step.started').map(e => e.nodeId);
-  assert.deepEqual(steps, ['input', 'setup', 'plan1', 'baseline1', 'worktree1', 'fix1', 'verify1', 'report', 'final']);
+  assert.deepEqual(steps, ['input', 'setup', 'plan1', 'baseline1', 'worktree1', 'fix1', 'verify1', 'push1', 'gate1', 'report', 'final']);
   assert.equal(events.filter(e => e.action === 'simulated edit applied').length, 1);
   assert.equal(restore(dir).checkpoint?.phase, 'finished');
   const done = log();

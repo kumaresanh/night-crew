@@ -1,0 +1,79 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Packet, Run, Summary } from '../types.js';
+import { log } from '../tools/logger.js';
+import { remember } from '../workflow/memory.js';
+import { pollGate, type Gate } from './cloud.js';
+import type { Evidence } from './operations.js';
+import { deadline, load, record, remaining } from './prepare.js';
+import { publishReview } from './publish.js';
+
+type Push = ReturnType<typeof publishReview> & { until: number };
+type Receipt = { commit: string; gate: Gate };
+
+async function check(dir: string, run: Run, item: Evidence, refresh: boolean) {
+  const cloud = run.target!.cloud!;
+  const prefix = `evidence/${item.issue.id}`;
+  const push = load<Push>(dir, `${prefix}-push.json`);
+  if (push.commit !== item.commit || push.branch !== item.branch || push.remote !== cloud.remote) {
+    throw new Error('Mismatched publication receipt');
+  }
+  const file = `${prefix}-gate.json`;
+  const receipt = existsSync(join(dir, file)) ? load<Receipt>(dir, file) : undefined;
+  if (receipt && receipt.commit !== push.commit) throw new Error('Mismatched gate receipt');
+  let gate = receipt?.gate;
+  if (!gate || (refresh && gate.status === 'gate pending')) {
+    const end = refresh ? deadline(run) : Math.min(push.until, deadline(run));
+    gate = await pollGate(cloud.projectKey, push.branch, push.commit, end, refresh);
+    record(dir, file, { commit: push.commit, gate });
+    log(dir, 'gate', { branch: push.branch, commit: push.commit, status: gate.status });
+  }
+  item.gate = gate;
+  if (gate.status === 'gate failed') {
+    item.status = 'needs-human';
+    item.reason = ['gate failed', ...(gate.failures ?? [])].join('; ');
+  }
+}
+
+export async function reviewStep(dir: string, run: Run, packet: Packet, publish = publishReview): Promise<Packet | Evidence> {
+  const cloud = run.target!.cloud!;
+  const prefix = `evidence/${packet.issue}`;
+  const item = load<Evidence>(dir, `${prefix}-verified.json`);
+  if (item.status !== 'accepted' || !item.commit || item.issue.id !== packet.issue || item.branch !== `night-crew/${packet.issue}`) {
+    throw new Error('Missing accepted local commit');
+  }
+  if (packet.phase === 'gate') {
+    await check(dir, run, item, false);
+    return item;
+  }
+  if (packet.phase !== 'push') throw new Error('Unexpected review phase');
+  remaining(run);
+  try {
+    const result = publish(run.target!.path, cloud, item.issue.id, item.commit);
+    const file = `${prefix}-push.json`;
+    if (!existsSync(join(dir, file))) record(dir, file, { ...result, until: Date.now() + (cloud.gateTimeoutMs ?? 600_000) });
+    log(dir, 'push', result);
+    return { ...packet, phase: 'gate' };
+  } catch {
+    item.status = 'needs-human';
+    item.reason = 'Review branch push failed or conflicted; inspect remote before retrying';
+    return item;
+  }
+}
+
+export async function refreshPending(dir: string, run: Run, summaries: Summary[]) {
+  let changed = false;
+  for (const summary of summaries) {
+    if (summary.gate !== 'gate pending' || Date.now() >= deadline(run)) continue;
+    const file = `evidence/${summary.id}.json`;
+    const item = load<Evidence>(dir, file);
+    await check(dir, run, item, true);
+    if (item.gate?.status === summary.gate) continue;
+    record(dir, file, item);
+    Object.assign(summary, { status: item.status, reason: item.reason, gate: item.gate?.status });
+    await remember(dir, summary, false);
+    log(dir, 'updated-verdict', summary);
+    changed = true;
+  }
+  return changed;
+}

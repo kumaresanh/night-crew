@@ -15,14 +15,15 @@ import { persist, restore } from './checkpoint.js';
 import { perform } from './operations.js';
 
 const owner = {
-  plan: 'Planner', baseline: 'Verifier', worktree: 'Fixer', fix: 'Fixer', verify: 'Verifier', report: 'Reporter',
+  plan: 'Planner', baseline: 'Verifier', worktree: 'Fixer', fix: 'Fixer', verify: 'Verifier', push: 'Publisher', gate: 'Verifier', report: 'Reporter',
 } as const;
 const roles = {
-  Planner: ['Verifier', 'Reporter'], Verifier: ['Fixer', 'Planner', 'Reporter'],
+  Planner: ['Verifier', 'Reporter'], Verifier: ['Fixer', 'Planner', 'Reporter', 'Publisher'],
+  Publisher: ['Verifier', 'Planner', 'Reporter'],
   Fixer: ['Verifier', 'Planner', 'Reporter'], Reporter: [],
 };
 
-function crew(dir: string, run: Run, afterEffect: () => Promise<void>) {
+function crew(dir: string, run: Run, afterEffect: () => Promise<void>, beat?: () => Promise<void>) {
   const providers = new ProviderRegistry();
   const tools = new ToolRegistry();
   tools.register(tool({ name: 'setup', description: 'Initialize the pinned baseline', inputSchema: {},
@@ -37,7 +38,7 @@ function crew(dir: string, run: Run, afterEffect: () => Promise<void>) {
         if (typeof packet !== 'string') throw new Error('Missing agent input');
         const work: Packet = JSON.parse(packet);
         if (owner[work.phase] !== name) throw new Error(`Wrong agent for ${work.phase}`);
-        const result = await (run.target ? performTarget : perform)(dir, run, work);
+        const result = await (run.target ? performTarget : perform)(dir, run, work, beat);
         await afterEffect();
         return { packet: JSON.stringify(result) };
       } });
@@ -86,14 +87,16 @@ function graph(run: Run, agents: ReturnType<typeof crew>['agents']) {
     add('baseline', `worktree${i}`, next);
     add('worktree', `fix${i}`);
     add('fix', `verify${i}`, next);
-    add('verify', next);
+    add('verify', `push${i}`, next);
+    add('push', `gate${i}`, next);
+    add('gate', next);
   }
   steps.push(agentStep('report', spec('Reporter')), outputStep('final', { inputFrom: 'nodes.report.content' }));
   edges.push(workflowEdge('report', 'final'));
   return defineWorkflow({ id: 'night-crew', name: run.target ? 'Night Crew target' : 'Night Crew simulation', steps, edges }).workflow;
 }
 
-export async function night(dir: string, start?: Run, pauseAfter?: string) {
+export async function night(dir: string, start?: Run, pauseAfter?: string, beat?: () => Promise<void>) {
   if (start) {
     mkdirSync(join(dir, 'evidence'), { recursive: true });
     if (start.target) record(dir, 'target.json', start.target);
@@ -110,7 +113,7 @@ export async function night(dir: string, start?: Run, pauseAfter?: string) {
     process.send({ runId: run.id, nodeId: active });
     await new Promise<void>(() => setTimeout(() => process.exit(2), 30000));
   }
-  const team = crew(dir, run, crashPoint);
+  const team = crew(dir, run, crashPoint, beat);
   const workflow = graph(run, team.agents);
   // The only tool node is repeatable repository setup. Agent boundaries use workflow checkpoints.
   const runner = new AgentWorkflowRunner({ ...team, maxConcurrency: 1, journal: false,

@@ -1,5 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { git as localGit } from '../src/tools/git.js';
+import { testDir } from './sample.js';
+import { defaults } from '../src/config.js';
+import { loadTarget } from '../src/real/target.js';
+import { reviewStep } from '../src/real/review.js';
+import { performTarget } from '../src/real/operations.js';
+import { refreshQueue, type Queue } from '../src/real/queue.js';
+import { record } from '../src/real/prepare.js';
 import { pollGate } from '../src/real/cloud.js';
 import { publishReview } from '../src/real/publish.js';
 import { prompt } from '../src/real/tirion.js';
@@ -12,7 +22,8 @@ test('publish one exact ref and recover a lost push receipt from ls-remote', () 
   let tip = '';
   const pushes: string[][] = [];
   function git(_path: string, ...args: string[]) {
-    if (args.includes('get-url')) return cloud.remote;
+    if (args.includes('config')) return '';
+    if (args.includes('--get-url')) return localGit(_path, ...args);
     if (args.includes('ls-remote')) {
       assert.deepEqual(args.slice(-2), [cloud.remote, ref]);
       return tip;
@@ -35,6 +46,43 @@ test('publish one exact ref and recover a lost push receipt from ls-remote', () 
 test('Fixer sees neither publication details nor secrets embedded in Cloud text', () => {
   const issue = { file: 'lib/a.js', rule: 'S1488', line: 4, ...cloud, message: `${cloud.remote} synthetic-secret` };
   assert.doesNotMatch(prompt(issue), /github|synthetic-secret|kumaresanh/);
+});
+
+test('gate receipt survives resume and a later heartbeat updates the batch verdict and links', async t => {
+  const root = testDir(t), dir = join(root, 'batches', 'batch');
+  mkdirSync(join(dir, 'evidence'), { recursive: true });
+  const target = { ...loadTarget('css-tree'), cloud };
+  const run = { id: 'batch', started: new Date().toISOString(), limits: defaults, target };
+  const issue = { id: 'key', source: 'cloud', rule: 'S1488', file: 'lib/a.js', line: 1, message: 'inline' };
+  record(dir, 'plan.json', { decisions: [{ chosen: true, issue }], source: 'cloud' });
+  record(dir, 'checkpoint.json', { run });
+  record(dir, 'evidence/key-verified.json', { issue, status: 'accepted', branch, commit, reason: 'verified' });
+  const push = { phase: 'push' as const, completed: [], issue: issue.id, base: target.revision };
+  const packet = await reviewStep(dir, run, push, () => ({ branch, commit, remote: cloud.remote, recovered: false }));
+  assert.ok('phase' in packet && packet.phase === 'gate');
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async (url: URL) => {
+    if (++calls === 1) throw new Error('offline');
+    if (url.pathname.endsWith('project_status')) return Response.json({ projectStatus: { status: 'ERROR',
+      conditions: [{ status: 'ERROR', metricKey: 'bugs', comparator: 'GT', actualValue: '3', errorThreshold: '0' }] } });
+    return Response.json({ analyses: [{ revision: commit }] });
+  });
+  const done = await performTarget(dir, run, packet);
+  assert.equal(done.completed[0].gate, 'gate pending');
+  assert.deepEqual(await performTarget(dir, run, packet), done);
+  assert.equal(calls, 1);
+  const batch = { name: 'css-tree', id: run.id, revision: target.revision, completed: done.completed };
+  const queue: Queue = { ...run, once: false, targets: [{ name: batch.name, target }], rounds: [{ batches: [batch] }] };
+  await refreshQueue(root, queue);
+  await refreshQueue(root, queue);
+  assert.equal(calls, 4);
+  assert.equal(batch.completed[0].status, 'needs-human');
+  for (const ext of ['md', 'html']) {
+    const report = readFileSync(join(dir, `morning-report.${ext}`), 'utf8');
+    for (const text of ['needs-human · gate failed', 'bugs: 3 GT 0', commit, '/tree/night-crew/key', 'branch=night-crew%2Fkey']) {
+      assert.ok(report.includes(text), text);
+    }
+  }
 });
 
 for (const mode of ['OK', 'ERROR', 'offline', 'stale', 'moving', 'timeout']) {

@@ -5,8 +5,8 @@ import { issues } from '../simulation/issues.js';
 import { branch, git, repo, tree } from '../tools/git.js';
 import { restore } from '../workflow/checkpoint.js';
 
-export const steps = ['input', 'setup', ...issues.flatMap((_, i) =>
-  ['plan', 'baseline', 'worktree', 'fix', 'verify'].map(name => name + (i + 1))), 'report', 'final'];
+export const steps = ['input', 'setup', ...issues.flatMap((issue, i) =>
+  ['plan', 'baseline', 'worktree', 'fix', 'verify', ...(issue.id === 'NC-002' ? [] : ['push', 'gate'])].map(name => name + (i + 1))), 'report', 'final'];
 
 type Event = { kind: string; nodeId?: string; issue?: string; action?: string; completed?: string; phase?: string };
 export function events(dir: string): Event[] {
@@ -61,6 +61,8 @@ export function auditResult(dir: string, stamps: ReturnType<typeof editStamp>[])
     assert.deepEqual(attempts.map((s: { result: { stdout: string } }) => s.result.stdout.trim()), actions);
     const item = JSON.parse(read(`evidence/${id}.json`));
     const bad = id === 'NC-002';
+    assert.deepEqual(log.filter(e => e.kind === 'simulation-effect' && e.issue === id).map(e => e.phase),
+      bad ? [] : ['push', 'gate']);
     assert.equal(item.status, bad ? 'rejected' : 'accepted');
     assert.equal(item.before.passed, 5);
     assert.equal(item.after.passed, bad ? 4 : 5);
