@@ -88,6 +88,16 @@ test('S1128: removing one unused binding preserves its same-line neighbour and m
   assert.match(behaviour(file, `import 'effects';`, '', suite, 'S1128').reason!, /not proven/);
 });
 
+test('S2871 prompt preserves default sort semantics rather than locale or numeric order', () => {
+  const issue = { file: 'a.js', rule: 'S2871', message: 'Use localeCompare', line: 1 };
+  const text = prompt(issue);
+  for (const instruction of ['UTF-16 code units', 'undefined last', 'Never use localeCompare', 'For string arrays',
+    'a < b ? -1 : a > b ? 1 : 0', 'Only when elements may not be strings', 'String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0']) {
+    assert.ok(text.includes(instruction), instruction);
+  }
+  assert.doesNotMatch(prompt({ ...issue, rule: 'S1488' }), /localeCompare/);
+});
+
 test('Fixer prompt covers cascading smells without expanding scope', () => {
   const instructions = prompt({ file: 'a.js', rule: 'S1854', message: 'Dead store', line: 4 });
   assert.match(instructions, /does not trigger the same rule on nearby code/);
