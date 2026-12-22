@@ -51,7 +51,9 @@ function checkTargets(fixes: ReturnType<typeof accepted>) {
     assert.equal(sources.length, 1);
     assert.ok(sources[0].endsWith(`/morning-report.md#${issue?.id}`));
     const name = basename(target.path);
-    assert.deepEqual(target, loadTarget(name === 'decimal.js' ? 'decimal' : name));
+    const configured = loadTarget(name === 'decimal.js' ? 'decimal' : name);
+    assert.deepEqual({ ...target, revision: configured.revision }, configured);
+    assert.match(target.revision, /^[0-9a-f]{40}$/);
     counts[name] = (counts[name] ?? 0) + 1;
   }
   // Reviewed live evidence at the time of writing; later nights only add to it.

@@ -68,8 +68,8 @@ function* batchPatches(dir: string, batch: Batch): Generator<Patch> {
   const accepted = ids(completed);
   if (accepted.join() !== ids(batch.completed ?? []).join()) throw new Error(`Queue/summary mismatch: ${dir}`);
   if (!accepted.length) return;
-  const target = loadTarget(batch.name);
-  if (target.revision !== batch.revision) throw new Error(`Pin mismatch: ${dir}`);
+  // Evidence is replayed at the revision it was verified against; the live pin may have moved since.
+  const target = { ...loadTarget(batch.name), revision: batch.revision };
   const { decisions } = read<Plan>(`${dir}/plan.json`);
   const report = `${dir}/morning-report.md`;
   const cards = show(report).split(/^## /m);
