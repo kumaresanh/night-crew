@@ -10,6 +10,7 @@ import type { Evidence } from './operations.js';
 import { deadline, load, record, remaining } from './prepare.js';
 import { integrate } from './integration.js';
 import { assertPublishable } from './sentinels.js';
+import { pullRequest, type Gh } from './pull-request.js';
 import { matchingReview, publishReview } from './publish.js';
 
 export async function proveExisting(dir: string, run: Run, item: Evidence, match = matchingReview) {
@@ -25,7 +26,7 @@ export async function proveExisting(dir: string, run: Run, item: Evidence, match
     const gate = await readGate(target.cloud.projectKey, prior.branch, prior.commit, signal, item.issue);
     if (!gate) return;
     Object.assign(item, prior, { gate });
-    record(dir, `evidence/${item.issue.id}-gate.json`, { ...prior, gate, issue: item.issue.id, absent: gate.status === 'gate passed' });
+    record(dir, `evidence/${item.issue.id}-branch-proof.json`, { ...prior, gate, issue: item.issue.id, absent: gate.status === 'gate passed' });
     if (gate.status === 'gate passed') {
       item.status = 'accepted';
       item.ruleProof = 'Cloud gate and branch issue absence';
@@ -36,10 +37,10 @@ export async function proveExisting(dir: string, run: Run, item: Evidence, match
   }
 }
 
-type Push = ReturnType<typeof publishReview> & { until: number };
+type Push = ReturnType<typeof publishReview> & { until: number; path?: 'pr'; pullRequest?: number };
 type Receipt = { commit: string; gate: Gate };
 
-async function check(dir: string, run: Run, item: Evidence, refresh: boolean) {
+async function check(dir: string, run: Run, item: Evidence, refresh: boolean, gh?: Gh) {
   const cloud = run.target!.cloud!;
   const prefix = `evidence/${item.issue.id}`;
   const push = load<Push>(dir, `${prefix}-push.json`);
@@ -49,11 +50,27 @@ async function check(dir: string, run: Run, item: Evidence, refresh: boolean) {
   const file = `${prefix}-gate.json`;
   const receipt = existsSync(join(dir, file)) ? load<Receipt>(dir, file) : undefined;
   if (receipt && receipt.commit !== push.commit) throw new Error('Mismatched gate receipt');
+  function ensurePR() {
+    if (!push.pullRequest) {
+      push.pullRequest = pullRequest(cloud, push.branch, push.commit, item.issue, gh);
+      push.path = 'pr';
+      record(dir, `${prefix}-push.json`, push);
+    }
+    return push.pullRequest;
+  }
   let gate = receipt?.gate;
+  if (gate?.path !== 'pr' || !push.pullRequest || gate.pullRequest !== push.pullRequest) gate = undefined;
   if (!gate || (refresh && gate.status === 'gate pending')) {
     const end = refresh ? deadline(run) : Math.min(push.until, deadline(run));
-    gate = await pollGate(cloud.projectKey, push.branch, push.commit, end, refresh);
-    record(dir, file, { commit: push.commit, gate });
+    // Legacy branch-only receipts get one compatibility probe. Never authorize a merge on it.
+    if (!push.path) {
+      gate = await pollGate(cloud.projectKey, push.branch, push.commit, end, true, undefined, ensurePR);
+      if (gate.path === 'branch') record(dir, `${prefix}-branch-proof.json`, { commit: push.commit, gate });
+    }
+    if (gate?.path !== 'pr' || gate.status === 'gate pending') {
+      gate = await pollGate(cloud.projectKey, push.branch, push.commit, end, refresh, ensurePR());
+    }
+    record(dir, file, { commit: push.commit, ruleProof: item.ruleProof, gate });
     log(dir, 'gate', { branch: push.branch, commit: push.commit, status: gate.status });
   }
   item.gate = gate;
@@ -63,7 +80,7 @@ async function check(dir: string, run: Run, item: Evidence, refresh: boolean) {
   }
 }
 
-export async function reviewStep(dir: string, run: Run, packet: Packet, publish = publishReview): Promise<Packet | Evidence> {
+export async function reviewStep(dir: string, run: Run, packet: Packet, publish = publishReview, gh?: Gh): Promise<Packet | Evidence> {
   const cloud = run.target!.cloud!;
   const prefix = `evidence/${packet.issue}`;
   const item = load<Evidence>(dir, `${prefix}-verified.json`);
@@ -71,17 +88,19 @@ export async function reviewStep(dir: string, run: Run, packet: Packet, publish 
     throw new Error('Missing accepted local commit');
   }
   if (packet.phase === 'gate') {
-    if (item.ruleProof !== 'Cloud gate and branch issue absence') await check(dir, run, item, false);
+    assertPublishable(item.issue.id, dir);
+    await check(dir, run, item, false, gh);
     return item;
   }
   if (packet.phase !== 'push') throw new Error('Unexpected review phase');
   remaining(run);
   try {
     assertPublishable(item.issue.id, dir);
-    if (item.ruleProof === 'Cloud gate and branch issue absence') return { ...packet, phase: 'gate' };
-    const result = publish(run.target!.path, cloud, item.issue.id, item.commit);
+    const result = item.ruleProof === 'Cloud gate and branch issue absence' ?
+      { branch: item.branch, commit: item.commit, remote: cloud.remote, recovered: true } :
+      publish(run.target!.path, cloud, item.issue.id, item.commit);
     const file = `${prefix}-push.json`;
-    if (!existsSync(join(dir, file))) record(dir, file, { ...result, until: Date.now() + (cloud.gateTimeoutMs ?? 600_000) });
+    if (!existsSync(join(dir, file))) record(dir, file, { ...result, path: 'pr', until: Date.now() + (cloud.gateTimeoutMs ?? 600_000) });
     log(dir, 'push', result);
     return { ...packet, phase: 'gate' };
   } catch {

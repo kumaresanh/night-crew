@@ -109,7 +109,7 @@ test('Fixer sees neither publication details nor secrets embedded in Cloud text'
 test('gate receipt survives resume and a later heartbeat updates the batch verdict and links', async t => {
   const root = testDir(t), dir = join(root, 'batches', 'batch');
   mkdirSync(join(dir, 'evidence'), { recursive: true });
-  const target = { ...loadTarget('css-tree'), cloud };
+  const target = { ...loadTarget('css-tree'), cloud: { ...cloud, gateTimeoutMs: 500 } };
   const run = { id: 'batch', started: new Date().toISOString(), limits: defaults, target };
   const issue = { id: 'key', source: 'cloud', rule: 'S1488', file: 'lib/a.js', line: 1, message: 'inline' };
   record(dir, 'plan.json', { decisions: [{ chosen: true, issue }], source: 'cloud' });
@@ -123,8 +123,9 @@ test('gate receipt survives resume and a later heartbeat updates the batch verdi
     if (++calls === 1) throw new Error('offline');
     if (url.pathname.endsWith('project_status')) return Response.json({ projectStatus: { status: 'ERROR',
       conditions: [{ status: 'ERROR', metricKey: 'bugs', comparator: 'GT', actualValue: '3', errorThreshold: '0' }] } });
-    return Response.json({ analyses: [{ revision: commit }] });
+    return Response.json({ pullRequests: [{ key: '2', branch, commit: { sha: commit } }] });
   });
+  await reviewStep(dir, run, packet, undefined, () => JSON.stringify([{ number: 2, headRefOid: commit, isCrossRepository: false }]));
   const done = await performTarget(dir, run, packet);
   assert.equal(done.completed[0].gate, 'gate pending');
   assert.deepEqual(await performTarget(dir, run, packet), done);
@@ -137,11 +138,42 @@ test('gate receipt survives resume and a later heartbeat updates the batch verdi
   assert.equal(batch.completed[0].status, 'needs-human');
   for (const ext of ['md', 'html']) {
     const report = readFileSync(join(dir, `morning-report.${ext}`), 'utf8');
-    for (const text of ['needs-human · gate failed', 'bugs: 3 GT 0', commit, '/tree/night-crew/key', 'branch=night-crew%2Fkey']) {
+    for (const text of ['needs-human · gate failed', 'bugs: 3 GT 0', commit, '/tree/night-crew/key', '/pull/2', 'pullRequest=2']) {
       assert.ok(report.includes(text), text);
     }
   }
 });
+
+for (const mode of ['OK', 'ERROR', 'missing', 'other PR', 'stale', 'moving', 'unknown', 'offline', 'denied']) {
+  test(`exact PR gate: ${mode}`, async t => {
+    const calls: URL[] = [];
+    t.mock.method(globalThis, 'fetch', async (url: URL) => {
+      calls.push(url);
+      if (url.searchParams.has('branch')) return Response.json({ errors: [
+        { msg: 'Organization is not allowed to access data from non main branches.' },
+      ] }, { status: 403 });
+      if (mode === 'offline') throw new Error('offline');
+      if (url.pathname.endsWith('project_status')) return Response.json({ projectStatus: {
+        status: mode === 'ERROR' ? 'ERROR' : mode === 'unknown' ? undefined : 'OK',
+      } });
+      const sha = mode === 'stale' || (mode === 'moving' && calls.length > 1) ? 'other' : commit;
+      return Response.json({ pullRequests: mode === 'missing' ? [] : [{ key: mode === 'other PR' ? '3' : '2', branch, commit: { sha } }] });
+    });
+    const end = Date.now() + (mode === 'offline' ? 40 : 5000);
+    const result = await pollGate(cloud.projectKey, branch, commit, end, mode !== 'offline', mode === 'denied' ? undefined : 2, () => 2);
+    assert.equal(result.path, 'pr');
+    assert.equal(result.pullRequest, 2);
+    assert.equal(result.status, ['OK', 'denied'].includes(mode) ? 'gate passed' : mode === 'ERROR' ? 'gate failed' : 'gate pending');
+    if (mode === 'offline') assert.ok(Date.now() >= end);
+    if (mode === 'denied') calls.shift();
+    if (['missing', 'other PR', 'stale'].includes(mode)) assert.equal(calls.length, 1);
+    for (const url of calls) {
+      assert.ok(!url.searchParams.has('branch'));
+      if (url.pathname.endsWith('project_status')) assert.equal(url.searchParams.get('pullRequest'), '2');
+      else assert.equal(url.pathname, '/api/project_pull_requests/list');
+    }
+  });
+}
 
 for (const mode of ['OK', 'ERROR', 'offline', 'stale', 'moving', 'timeout']) {
   test(`exact branch gate: ${mode}`, async t => {

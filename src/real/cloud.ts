@@ -22,6 +22,8 @@ async function retryRateLimit(response: Response, attempt: number) {
   await delay(Math.max(0, ms));
 }
 
+class BranchDenied extends Error {}
+
 async function request(path: string, params: Record<string, string>, token?: string, signal?: AbortSignal): Promise<Fields> {
   const url = new URL(path, 'https://sonarcloud.io/api/');
   url.search = new URLSearchParams(params).toString();
@@ -39,9 +41,12 @@ async function request(path: string, params: Record<string, string>, token?: str
       await retryRateLimit(response, attempt);
       continue;
     }
-    if (!response.ok) throw new Error(`SonarQube Cloud HTTP ${response.status}`);
     // Never propagate transport diagnostics, response bodies on errors, or echoed credentials.
     const data: unknown = await response.json().catch(() => null);
+    if (params.branch && object(data) && Array.isArray(data.errors) && data.errors.some(e => object(e) &&
+        typeof e.msg === 'string' && /not allowed to access data from non main branches/i.test(e.msg))) throw new BranchDenied();
+    if (!response.ok) throw new Error(`SonarQube Cloud HTTP ${response.status}`);
+    if (object(data) && data.errors) throw new Error('SonarQube Cloud API error');
     if (!object(data) || (token && JSON.stringify(data).includes(token))) {
       throw new Error('Invalid SonarQube Cloud response');
     }
@@ -138,7 +143,7 @@ export class SonarQubeCloudSource implements IssueSource {
   }
 }
 
-export type Gate = { status: string; raw?: unknown; failures?: string[] };
+export type Gate = { status: string; path?: 'branch' | 'pr'; pullRequest?: number; raw?: unknown; failures?: string[] };
 
 function failedConditions(status: Fields) {
   if (!Array.isArray(status.conditions)) return [];
@@ -171,21 +176,47 @@ export async function readGate(project: string, branch: string, commit: string, 
   if (original && status.status === 'OK' && !await absentOnBranch(project, branch, original, signal)) return;
   const confirmed = await latestAnalysis(project, branch, signal);
   if (confirmed?.revision !== commit || confirmed.key !== latest.key || signal.aborted) return;
-  return { status: status.status === 'OK' ? 'gate passed' : 'gate failed', raw, failures: failedConditions(status) };
+  return { path: 'branch', status: status.status === 'OK' ? 'gate passed' : 'gate failed', raw, failures: failedConditions(status) };
 }
 
-export async function pollGate(project: string, branch: string, commit: string, until: number, once = false): Promise<Gate> {
-  const pending = { status: 'gate pending' };
+async function readPullGate(project: string, branch: string, commit: string, number: number, signal: AbortSignal): Promise<Gate | undefined> {
+  const pullRequest = String(number);
+  async function matches() {
+    const { pullRequests } = await request('project_pull_requests/list', { project }, undefined, signal);
+    if (!Array.isArray(pullRequests)) return false;
+    const entries = pullRequests.filter(pr => object(pr) && pr.key === pullRequest);
+    const pr = entries[0];
+    return entries.length === 1 && pr.branch === branch && object(pr.commit) && pr.commit.sha === commit;
+  }
+  if (!await matches()) return;
+  const raw = await request('qualitygates/project_status', { projectKey: project, pullRequest }, undefined, signal);
+  const status = raw.projectStatus;
+  if (!object(status) || (status.status !== 'OK' && status.status !== 'ERROR')) return;
+  // project_status has no SHA. A second list read catches a moving integration tip.
+  if (!await matches() || signal.aborted) return;
+  return { path: 'pr', pullRequest: number, status: status.status === 'OK' ? 'gate passed' : 'gate failed', raw, failures: failedConditions(status) };
+}
+
+export async function pollGate(project: string, branch: string, commit: string, until: number, once = false,
+  number?: number, onBranchDenied?: () => number): Promise<Gate> {
+  const pending: Gate = { status: 'gate pending', path: number ? 'pr' : 'branch', pullRequest: number };
   const budget = until - Date.now();
   if (budget <= 0) return pending;
   const signal = AbortSignal.timeout(budget);
   while (Date.now() < until) {
     try {
-      const gate = await readGate(project, branch, commit, signal);
+      const gate = number ? await readPullGate(project, branch, commit, number, signal) :
+        await readGate(project, branch, commit, signal);
       if (gate && Date.now() < until) return gate;
     } catch (error) {
-      // A newly pushed branch can be absent until Automatic Analysis starts.
-      if (!(error instanceof Error && error.message.endsWith('HTTP 404'))) return { ...pending, raw: String(error) };
+      if (error instanceof BranchDenied) {
+        if (!onBranchDenied) return pending;
+        number = onBranchDenied();
+        pending.path = 'pr';
+        pending.pullRequest = number;
+        continue;
+      }
+      // Missing analyses and transient API failures remain pending for the same budget.
     }
     if (once) break;
     await delay(Math.min(15_000, Math.max(0, until - Date.now())));

@@ -6,6 +6,7 @@ import type { Run } from '../types.js';
 import { pollGate, type Gate } from './cloud.js';
 import type { Evidence } from './operations.js';
 import { deadline, load, record, remaining } from './prepare.js';
+import { pullRequest, type Gh } from './pull-request.js';
 import { inspectBranch } from './publish.js';
 import { assertPublishable, nightRoot } from './sentinels.js';
 import { scratch } from './worktree.js';
@@ -13,7 +14,7 @@ import { scratch } from './worktree.js';
 export const integration = 'night-crew/integration';
 export type Integration = {
   remote: string; review: string; base: string; previous: string; merge?: string; pushed?: boolean;
-  until?: number; gate?: Gate; revert?: string; reverted?: boolean;
+  until?: number; pullRequest?: number; gate?: Gate; revert?: string; reverted?: boolean;
 };
 
 type Transport = typeof git;
@@ -65,13 +66,14 @@ function authorized(dir: string, run: Run, item: Evidence, transport: Transport)
     throw new Error('No accepted review');
   }
   const gate = load<{ commit: string; gate: Gate }>(dir, `evidence/${id}-gate.json`);
-  if (gate.commit !== item.commit || gate.gate.status !== 'gate passed' ||
+  if (gate.commit !== item.commit || gate.gate.status !== 'gate passed' || gate.gate.path !== 'pr' ||
+      !gate.gate.pullRequest || gate.gate.pullRequest !== item.gate.pullRequest ||
       tip(inspectBranch(path, cloud, item.branch, transport)) !== item.commit) throw new Error('Stale review gate');
   requireParents(path, item.commit, revision);
   return item.commit;
 }
 
-export async function integrate(dir: string, run: Run, item: Evidence, transport = git, poll = pollGate, refresh = false) {
+export async function integrate(dir: string, run: Run, item: Evidence, transport = git, poll = pollGate, refresh = false, gh?: Gh) {
   const { path, cloud, revision } = run.target!;
   const id = item.issue.id;
   const file = `evidence/${id}-integration.json`;
@@ -113,7 +115,11 @@ export async function integrate(dir: string, run: Run, item: Evidence, transport
       checkpoint();
     }
     if (!state.gate || (refresh && state.gate.status === 'gate pending')) {
-      state.gate = await poll(cloud!.projectKey, integration, state.merge, refresh ? deadline(run) : state.until!, refresh);
+      if (!state.pullRequest) {
+        state.pullRequest = pullRequest(cloud!, integration, state.merge, item.issue, gh);
+        checkpoint();
+      }
+      state.gate = await poll(cloud!.projectKey, integration, state.merge, refresh ? deadline(run) : state.until!, refresh, state.pullRequest);
       checkpoint();
     }
     if (state.gate.status === 'gate failed') {

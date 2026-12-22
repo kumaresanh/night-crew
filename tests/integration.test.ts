@@ -30,7 +30,7 @@ for (const mode of ['pass', 'revert', 'pending', 'conflict', 'moved', 'lost push
     git(path, 'switch', '-c', branch);
     const commit = change('verified');
     git(path, 'switch', 'main');
-    const gate = { status: 'gate passed' };
+    const gate = { status: 'gate passed', path: 'pr' as const, pullRequest: 2 };
     record(dir, 'evidence/review-gate.json', { commit: mode === 'wrong gate' ? revision : commit, gate });
     const candidate = (): Evidence => ({ branch, commit, gate, status: mode === 'unapproved' ? 'rejected' : 'accepted', reason: 'proved',
       issue: { id: 'review', file: 'a.js', rule: 'S1488', line: 1, message: 'inline', severity: 'MAJOR', source: 'local' } });
@@ -61,7 +61,12 @@ for (const mode of ['pass', 'revert', 'pending', 'conflict', 'moved', 'lost push
       return '';
     };
     let polls = 0;
-    const poll = async (project: string, name: string, sha: string) => {
+    const gh = (args: string[]) => {
+      assert.equal(args[1], 'list');
+      return JSON.stringify([{ number: 3, headRefOid: remote, isCrossRepository: false }]);
+    };
+    const poll = async (project: string, name: string, sha: string, _end: number, _once?: boolean, number?: number) => {
+      assert.equal(number, 3);
       assert.equal(name, integration);
       assert.equal(project, target.cloud!.projectKey);
       assert.equal(sha, remote);
@@ -70,10 +75,10 @@ for (const mode of ['pass', 'revert', 'pending', 'conflict', 'moved', 'lost push
       return { status: mode === 'revert' ? 'gate failed' : 'gate passed' };
     };
     const first = candidate();
-    await integrate(dir, run, first, transport, poll);
+    await integrate(dir, run, first, transport, poll, false, gh);
     if (mode === 'pending') assert.equal(first.integration?.gate?.status, 'gate pending');
     const resumed = candidate();
-    await integrate(dir, run, resumed, transport, poll, true);
+    await integrate(dir, run, resumed, transport, poll, true, gh);
     assert.equal(git(path, 'rev-parse', 'main'), revision);
     assert.equal(git(path, 'rev-parse', branch), commit);
     if (['wrong gate', 'unapproved', 'moved', 'conflict'].includes(mode)) {
