@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { accessSync, constants, cpSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { rename } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
-import { join, resolve } from 'node:path';
+import { delimiter, isAbsolute, join, resolve } from 'node:path';
 import type { Issue } from '../simulation/issues.js';
 
 export const fixture = resolve('fixtures/sample-project');
@@ -10,8 +10,28 @@ export const repo = (dir: string) => join(dir, 'repo');
 export const branch = (issue: Issue) => `night-crew/${issue.id}`;
 export const tree = (dir: string, issue: Issue) => join(dir, 'worktrees', issue.id);
 
+// Resolve before entering any target worktree. Never search the working directory or relative PATH entries.
+function resolveGit() {
+  const windows = process.platform === 'win32';
+  for (const entry of (process.env.PATH ?? '').split(delimiter)) {
+    const dir = windows ? entry.replace(/^"(.*)"$/, '$1') : entry;
+    if (!isAbsolute(dir) || (windows && !/^[A-Za-z]:[\\/]/.test(dir))) continue;
+    try {
+      const path = realpathSync(join(dir, windows ? 'git.exe' : 'git'));
+      if (!lstatSync(path).isFile()) continue;
+      accessSync(path, constants.X_OK);
+      return path;
+    } catch {
+      // No accessible Git executable in this directory.
+    }
+  }
+  throw new Error('Git not found in an absolute PATH directory');
+}
+
+const gitPath = resolveGit();
+
 export function git(cwd: string, ...args: string[]) {
-  return execFileSync('git', ['-c', 'core.autocrlf=false', ...args], {
+  return execFileSync(gitPath, ['-c', 'core.autocrlf=false', ...args], {
     cwd, encoding: 'utf8', timeout: 15000, stdio: 'pipe', windowsHide: true,
   }).trimEnd();
 }
