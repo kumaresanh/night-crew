@@ -1,0 +1,31 @@
+### 2026-12-22T18:50:27Z START demo
+Night Crew | SIMULATION | demo 31334043-dfdd-4e53-9dff-68752e3ef004
+Planner -> Verifier: NC-001 (baseline)
+Verifier -> Fixer: NC-001 (worktree)
+Fixer -> Verifier: NC-001 (canary)
+Verifier -> Publisher: NC-001 (push)
+Publisher -> Verifier: NC-001 (gate)
+Verifier -> Publisher: NC-001 (merge)
+NC-001 accepted: 5/5 tests passed; rule cleared; 2 changed lines; executable lines covered
+Publisher -> Planner: NC-001 (plan)
+Planner -> Verifier: NC-002 (baseline)
+Verifier -> Fixer: NC-002 (worktree)
+Fixer -> Verifier: NC-002 (canary)
+/usr/bin/bash: line 4:  1510 Killed                     timeout -s KILL 22 node dist/src/index.js demo
+### 2026-12-22T18:50:49Z KILLED
+### 2026-12-22T18:50:49Z RESUME 31334043-dfdd-4e53-9dff-68752e3ef004
+Night Crew | SIMULATION | resume 31334043-dfdd-4e53-9dff-68752e3ef004
+Verifier -> Fixer: NC-002 (repair)
+Fixer -> Verifier: NC-002 (probe)
+NC-002 rejected: Post-fix tests failed or incomplete: admission includes age 18
+Verifier -> Planner: NC-002 (plan)
+Planner -> Verifier: NC-003 (baseline)
+Verifier -> Fixer: NC-003 (worktree)
+Fixer -> Verifier: NC-003 (canary)
+Verifier -> Publisher: NC-003 (push)
+Publisher -> Verifier: NC-003 (gate)
+Verifier -> Publisher: NC-003 (merge)
+NC-003 accepted: 5/5 tests passed; rule cleared; 2 changed lines; executable lines covered
+Publisher -> Reporter: NC-003 (report)
+Morning report: D:\my-night-shift\runs\31334043-dfdd-4e53-9dff-68752e3ef004\morning-report.md
+### 2026-12-22T18:51:22Z DONE

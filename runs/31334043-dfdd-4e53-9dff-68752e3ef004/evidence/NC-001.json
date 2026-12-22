@@ -1,0 +1,276 @@
+{
+  "simulation": true,
+  "id": "NC-001",
+  "branch": "night-crew/NC-001",
+  "status": "accepted",
+  "reason": "5/5 tests passed; rule cleared; 2 changed lines; executable lines covered",
+  "title": "Remove the redundant boolean conditional",
+  "base": "cc057f9c021498e151abf74cf456192663adefbe",
+  "worktree": "worktrees/NC-001",
+  "session": "subagent_session_9d8536c9-b426-4805-be5f-312f66a17db2",
+  "action": "simulated edit applied",
+  "before": {
+    "elapsedMs": 195,
+    "coverage": {
+      "sample.test.ts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "active.ts": [
+        1,
+        2,
+        3
+      ],
+      "admission.ts": [
+        1,
+        2,
+        3
+      ],
+      "greeting.ts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "raw": {
+      "stdout": "TAP version 13\n# Subtest: active preserves both boolean values\nok 1 - active preserves both boolean values\n  ---\n  duration_ms: 1.5461\n  type: 'test'\n  ...\n# Subtest: admission includes age 18\nok 2 - admission includes age 18\n  ---\n  duration_ms: 0.2223\n  type: 'test'\n  ...\n# Subtest: admission rejects minors\nok 3 - admission rejects minors\n  ---\n  duration_ms: 0.0974\n  type: 'test'\n  ...\n# Subtest: admission includes adults\nok 4 - admission includes adults\n  ---\n  duration_ms: 0.1204\n  type: 'test'\n  ...\n# Subtest: greeting includes the name\nok 5 - greeting includes the name\n  ---\n  duration_ms: 0.1635\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 69.3869\n",
+      "stderr": "",
+      "status": 0
+    },
+    "names": [
+      "active preserves both boolean values",
+      "admission includes age 18",
+      "admission rejects minors",
+      "admission includes adults",
+      "greeting includes the name"
+    ],
+    "passed": 5,
+    "failed": [],
+    "ok": true,
+    "flaky": [],
+    "flakyHold": false,
+    "baselineMs": [
+      195,
+      170,
+      617
+    ],
+    "numericFields": {},
+    "observations": {
+      "[\"active.ts\",\"isActive\"]": [
+        "/w9BAVQkAAE=",
+        "/w9BAUYkAAE="
+      ],
+      "[\"admission.ts\",\"admitted\"]": [
+        "/w9BAUkkJAAB",
+        "/w9BAUkiJAAB",
+        "/w9BAUkmJAAB",
+        "/w9BAUk8JAAB",
+        "/w9BAUlkJAAB",
+        "/w9BAUmgASQAAQ==",
+        "/w9BAUnIASQAAQ=="
+      ],
+      "[\"greeting.ts\",\"greet\"]": [
+        "/w9BASIDQWRhJAAB",
+        "/w9BASIAJAAB",
+        "/w9BASIFR3JhY2UkAAE=",
+        "/w9BAWMCTmckAAE="
+      ]
+    }
+  },
+  "after": {
+    "elapsedMs": 325,
+    "coverage": {
+      "sample.test.ts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "active.ts": [
+        1,
+        2,
+        3
+      ],
+      "admission.ts": [
+        1,
+        2,
+        3
+      ],
+      "greeting.ts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "raw": {
+      "stdout": "TAP version 13\n# Subtest: active preserves both boolean values\nok 1 - active preserves both boolean values\n  ---\n  duration_ms: 2.5856\n  type: 'test'\n  ...\n# Subtest: admission includes age 18\nok 2 - admission includes age 18\n  ---\n  duration_ms: 0.3568\n  type: 'test'\n  ...\n# Subtest: admission rejects minors\nok 3 - admission rejects minors\n  ---\n  duration_ms: 0.1699\n  type: 'test'\n  ...\n# Subtest: admission includes adults\nok 4 - admission includes adults\n  ---\n  duration_ms: 0.2281\n  type: 'test'\n  ...\n# Subtest: greeting includes the name\nok 5 - greeting includes the name\n  ---\n  duration_ms: 0.1894\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 127.9096\n",
+      "stderr": "",
+      "status": 0
+    },
+    "names": [
+      "active preserves both boolean values",
+      "admission includes age 18",
+      "admission rejects minors",
+      "admission includes adults",
+      "greeting includes the name"
+    ],
+    "passed": 5,
+    "failed": [],
+    "ok": true
+  },
+  "diff": "diff --git a/active.ts b/active.ts\nindex 0f168f8..d9fd08c 100644\n--- a/active.ts\n+++ b/active.ts\n@@ -1,3 +1,3 @@\n export function isActive(enabled: boolean) {\n-  return enabled === true ? true : false;\n+  return enabled === true;\n }",
+  "checks": [
+    {
+      "name": "Baseline",
+      "ok": true,
+      "detail": "pass"
+    },
+    {
+      "name": "Fixer artifacts",
+      "ok": true,
+      "detail": "pass",
+      "raw": {
+        "files": [],
+        "removed": []
+      }
+    },
+    {
+      "name": "Scope",
+      "ok": true,
+      "detail": "pass"
+    },
+    {
+      "name": "Diff budget",
+      "ok": true,
+      "detail": "pass",
+      "raw": {
+        "added": [
+          2
+        ],
+        "removed": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "Capabilities",
+      "ok": true,
+      "detail": "pass",
+      "raw": []
+    },
+    {
+      "name": "Type assertions",
+      "ok": true,
+      "detail": "pass",
+      "raw": []
+    },
+    {
+      "name": "Hiding",
+      "ok": true,
+      "detail": "pass"
+    },
+    {
+      "name": "Test integrity",
+      "ok": true,
+      "detail": "pass"
+    },
+    {
+      "name": "Performance",
+      "ok": true,
+      "detail": "pass",
+      "raw": {
+        "baselineMs": [
+          195,
+          170,
+          617
+        ],
+        "afterMs": 325
+      }
+    },
+    {
+      "name": "Tests",
+      "ok": true,
+      "detail": "pass"
+    },
+    {
+      "name": "Test identities",
+      "ok": true,
+      "detail": "pass"
+    },
+    {
+      "name": "Rule rescan",
+      "ok": true,
+      "detail": "pass",
+      "raw": {
+        "original": {
+          "rule": "boolean-conditional",
+          "line": 2,
+          "message": "enabled === true ? true : false"
+        },
+        "before": [
+          {
+            "rule": "boolean-conditional",
+            "line": 2,
+            "message": "enabled === true ? true : false"
+          }
+        ],
+        "after": []
+      }
+    },
+    {
+      "name": "Coverage",
+      "ok": true,
+      "detail": "pass",
+      "raw": {
+        "before": [],
+        "after": []
+      }
+    },
+    {
+      "name": "Behaviour identity",
+      "ok": true,
+      "detail": "structural: boolean ternary",
+      "raw": {
+        "compared": 0,
+        "unknown": [],
+        "exempt": false,
+        "proof": "structural: boolean ternary"
+      }
+    },
+    {
+      "name": "Integrity",
+      "ok": true,
+      "detail": "pass"
+    }
+  ]
+}

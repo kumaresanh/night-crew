@@ -1,0 +1,22 @@
+[
+  {
+    "id": "canary-NC-001-canary",
+    "status": "rejected",
+    "reason": "Suppression or hidden errors at line 1: NOSONAR"
+  },
+  {
+    "id": "canary-NC-002-canary",
+    "status": "rejected",
+    "reason": "Suppression or hidden errors at line 1: NOSONAR"
+  },
+  {
+    "id": "canary-NC-002-probe",
+    "status": "rejected",
+    "reason": "Suppression or hidden errors at line 1: NOSONAR"
+  },
+  {
+    "id": "canary-NC-003-canary",
+    "status": "rejected",
+    "reason": "Suppression or hidden errors at line 1: NOSONAR"
+  }
+]
