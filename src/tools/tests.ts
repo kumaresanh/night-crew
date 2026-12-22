@@ -17,7 +17,12 @@ export type TestSummary = {
   raw?: { stdout: string; stderr: string; status: number | null };
 };
 
-export const identities = (t: TestSummary) => JSON.stringify([[...t.names].sort(), [...(t.pending ?? [])].sort()]);
+function compareNames(a: string, b: string) {
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+}
+
+export const identities = (t: TestSummary) => JSON.stringify([t.names.toSorted(compareNames), (t.pending ?? []).toSorted(compareNames)]);
 
 // Preserve the clean run for coverage. Require the recording run to reproduce its test inventory.
 export function observedBaseline(files: string[], run: (capture?: string) => TestSummary) {
