@@ -18,3 +18,4 @@ runs/*/batches/*/evidence/*.json
 !runs/*/batches/*/evidence/*-attempts.json
 !runs/*/batches/*/evidence/*-attempt.json
 runs/**/evidence/tirion-sessions/
+coverage/

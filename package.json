@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22.18.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test --test-concurrency=2 --test-reporter=spec dist/tests/*.test.js",
@@ -17,7 +19,8 @@
     "kill-test": "npm run build && node dist/src/checks/kill-test.js",
     "precision": "npm run build && node dist/src/checks/precision.js",
     "trap-test": "npm run build && node dist/src/checks/trap-test.js",
-    "resume": "npm run build && node dist/src/index.js resume"
+    "resume": "npm run build && node dist/src/index.js resume",
+    "test:coverage": "npm run build && node --enable-source-maps --test --test-concurrency=2 --experimental-test-coverage --test-coverage-include=src/** --test-coverage-include=dist/src/** --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info dist/tests/*.test.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.9.0",
