@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
+import { builtinProof, parserMessage } from '../src/tools/builtins.js';
 import { groupCounts } from '../src/real/commands.js';
 import { LocalSonarJsSource } from '../src/real/local.js';
 import { plan, safety, loadTarget } from '../src/real/target.js';
@@ -17,7 +18,7 @@ test('local rules are SonarJS suggestions; Cloud S2871 is a problem rule', () =>
     const config = loadTarget(target);
     for (const rule of config.localFallbackRules ?? config.allowedRules) assert.ok(safety.includes(rule));
     if (target === 'css-tree') {
-      assert.deepEqual(config.allowedRules, ['S2871']);
+      assert.deepEqual(config.allowedRules, ['S2871', 'S7773']);
       assert.ok(rules.some(r => r.meta.type === 'problem' && r.meta.docs.url.includes('S2871')));
     }
   }
@@ -36,6 +37,44 @@ test('css-tree selects S2871 only from Cloud and retains local fallback rules an
     assert.ok(chosen('local', rule));
     assert.ok(!chosen('cloud', rule));
   }
+});
+
+test('Cloud parser rule accepts only exact, unshadowed parseInt/parseFloat replacements', t => {
+  const target = loadTarget('css-tree'), file = 'lib/a.js', root = testDir(t);
+  const allowed = (name: string) => plan([{ id: 'k', file, rule: 'S7773', message: parserMessage(name), severity: 'MINOR', source: 'cloud', line: 1 }],
+    target, { [file]: [1] }, 1)[0].chosen;
+  for (const name of ['isNaN', 'isFinite']) assert.ok(!allowed(name));
+  for (const name of ['parseInt', 'parseFloat']) {
+    assert.ok(allowed(name));
+    const before = `export function f(x) { return ${name}(x, 16); }`;
+    const after = before.replace(name, `Number.${name}`);
+    assert.ok(builtinProof(file, before, after, 'S7773'));
+    assert.ok(!builtinProof(file, before, after.replace('16', '10'), 'S7773'));
+    for (const shadow of [name, 'Number']) {
+      const prefix = `const ${shadow} = custom;`;
+      assert.ok(!builtinProof(file, prefix + before, prefix + after, 'S7773'));
+    }
+    const scan = (text: string) => {
+      writeFileSync(join(root, 'a.js'), text);
+      return new LocalSonarJsSource(root).scan('a.js', 'S7773').filter(f => f.rule === 'S7773');
+    };
+    assert.equal(scan(before)[0].message, parserMessage(name));
+    assert.equal(scan(after).length, 0);
+  }
+});
+
+test('Object.keys proof rejects locale, reversed order, shadowing and extra edits', () => {
+  const before = 'function names(x) { return Object.keys(x).sort(); }';
+  const compare = '(a, b) => { if (a < b) { return -1; } return a > b ? 1 : 0; }';
+  const after = before.replace('sort()', `sort(${compare})`);
+  assert.ok(builtinProof('a.js', before, after, 'S2871'));
+  const direct = after.replace(compare, '(a, b) => Number(a > b) - Number(a < b)');
+  assert.ok(builtinProof('a.js', before, direct, 'S2871'));
+  assert.ok(!builtinProof('a.js', before.replace('(x)', '(x,Number)'), direct.replace('(x)', '(x,Number)'), 'S2871'));
+  for (const bad of [after.replace('<', '>'), after.replace(compare, '(a,b) => a.localeCompare(b)'), after + 'f();']) {
+    assert.ok(!builtinProof('a.js', before, bad, 'S2871'));
+  }
+  assert.ok(!builtinProof('a.js', before.replace('(x)', '(x,Object)'), after.replace('(x)', '(x,Object)'), 'S2871'));
 });
 
 test('severity override requires explicit consent and a supported proof path', () => {

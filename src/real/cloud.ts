@@ -6,6 +6,7 @@ import { save } from '../tools/logger.js';
 export type Issue = {
   id: string; rule: string; file: string; line: number; message: string; severity: string;
   source: 'cloud' | 'local'; unsafe?: string;
+  context?: { key: string; lines: number; standalone: boolean };
 };
 export interface IssueSource { issues(): Promise<Issue[]> }
 

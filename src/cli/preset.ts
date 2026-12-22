@@ -6,7 +6,7 @@ export function launchArgs(args: string[], env = process.env) {
   if (args.length !== 2 || !uuid.test(smoke)) throw new Error(`Expected ${command} <smoke-uuid>`);
   const full = command === 'night:6h';
   env.NIGHT_TIMEOUT_MS = full ? '21600000' : '1800000';
-  env.MAX_ISSUES = env.MAX_FIXES = full ? '24' : '6';
+  env.MAX_ISSUES = env.MAX_FIXES = full ? '40' : '6';
   env.FIXER = 'tirion';
   return ['night', 'all', smoke];
 }

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
+import { parserScan } from '../tools/builtins.js';
 import { git } from '../tools/git.js';
 import type { Issue, IssueSource } from './cloud.js';
 
@@ -84,6 +85,9 @@ export class LocalSonarJsSource implements IssueSource {
       direct ??= directAssignments(file, text);
       if (!direct.has(`${issue.line}:${messages[index].column}`)) issue.unsafe = 'Assignment order needs review';
     });
+    if (rule === 'S7773') {
+      for (const finding of parserScan(file, text)) findings.push({ ...finding, file, id: `parser-${finding.line}`, source: 'local', severity: 'MINOR' });
+    }
     return findings;
   }
 

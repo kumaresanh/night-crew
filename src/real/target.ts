@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseEnv } from 'node:util';
+import { FileSlots } from './locations.js';
+import { parserIssue } from '../tools/builtins.js';
 import { protectedPath } from '../tools/safety.js';
 import type { Issue } from './cloud.js';
 import type { Coverage } from '../tools/coverage.js';
@@ -57,8 +59,9 @@ const severity = ['MAJOR', 'MINOR', 'INFO'];
 export function allowedRule(target: Target, issue: Issue) {
   const fallback = target.cloud && issue.source === 'local';
   const rules = fallback ? target.localFallbackRules ?? target.allowedRules : target.allowedRules;
-  const sort = target.cloud && issue.source === 'cloud' && issue.rule === 'S2871';
-  return rules.includes(issue.rule) && (sort || safety.includes(issue.rule));
+  const exact = target.cloud && issue.source === 'cloud' &&
+    (issue.rule === 'S2871' || (issue.rule === 'S7773' && parserIssue(issue.message)));
+  return rules.includes(issue.rule) && (exact || safety.includes(issue.rule));
 }
 
 function skip(issue: Issue, target: Target, coverage: Coverage) {
@@ -75,8 +78,8 @@ function skip(issue: Issue, target: Target, coverage: Coverage) {
 
 export type Prior = { branch: string; commit: string; status: 'already-fixed' | 'needs-human' };
 export function plan(issues: Issue[], target: Target, coverage: Coverage, limit: number, lookup?: (issue: Issue) => Prior | undefined) {
-  const files = new Set<string>();
-  let style = 0;
+  const files = new FileSlots();
+  let style = 0, chosen = 0;
   const score = (issue: Issue) => 10 * (issue.rule === 'S2871' ? safety.length : safety.indexOf(issue.rule)) + severity.indexOf(issue.severity);
   return [...issues].sort((a, b) => score(a) - score(b) || a.id.localeCompare(b.id)).map(issue => {
     const excluded = skip(issue, target, coverage);
@@ -84,11 +87,11 @@ export function plan(issues: Issue[], target: Target, coverage: Coverage, limit:
     if (prior) return { issue, override: undefined, eligible: false, chosen: false, prior,
       reason: `${prior.status}: ${prior.branch} ${prior.commit}${prior.status === 'needs-human' ? ' does not confirm a change to this file' : ''}` };
     let reason = excluded;
-    if (!reason && files.has(issue.file)) reason = 'One issue per file';
-    if (!reason && files.size >= limit) reason = 'Night issue cap';
+    if (!reason && chosen >= limit) reason = 'Night issue cap';
     if (!reason && formatting(issue.rule) && style >= 2) reason = 'Formatting cap';
+    if (!reason && !files.reserve(issue.file, issue.context?.key)) reason = 'Repeated function or file cap';
     if (!reason) {
-      files.add(issue.file);
+      chosen++;
       if (formatting(issue.rule)) style++;
     }
     const override = severity.includes(issue.severity) ? '' : '; severity override: explicitly allowed rule';

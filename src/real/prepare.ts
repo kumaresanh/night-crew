@@ -6,6 +6,7 @@ import { observedBaseline, type TestSummary } from '../tools/tests.js';
 import type { Run } from '../types.js';
 import { SonarQubeCloudSource, type IssueSource } from './cloud.js';
 import { command, targetTests } from './commands.js';
+import { locate } from './locations.js';
 import { LocalSonarJsSource } from './local.js';
 import { allowedRule, plan, setting, type Target } from './target.js';
 import { classify } from './tirion.js';
@@ -65,6 +66,7 @@ export async function prepareTarget(dir: string, run: Run) {
     result.source = source;
     log(dir, 'source', { source });
     console.log(source);
+    locate(root, issues.filter(i => allowedRule(target, i)));
     record(dir, 'issues.json', issues);
     const files = issues.filter(i => allowedRule(target, i)).map(i => i.file);
     const before = observedBaseline(files, capture => targetTests(root, target, remaining(run), capture));

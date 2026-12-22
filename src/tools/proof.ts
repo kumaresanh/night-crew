@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { builtinProof } from './builtins.js';
 import { behaviour } from './behaviour.js';
 import { capabilityDiff } from './capabilities.js';
 import { git } from './git.js';
@@ -141,14 +142,19 @@ export function reviewPatch(review: Review): Outcome {
     const scan = review.scan();
     const rescan = scanProblem(scan, lines);
     check('Rule rescan', rescan, scan, scan.original.source === 'cloud' && rescan === missingOriginal,
-      scan.original.source ? 'Local SonarJS: reproduced before and cleared after' : 'pass');
+      scan.original.rule === 'S7773' ? 'Local TypeScript AST + SonarJS: reproduced before and cleared after' :
+        scan.original.source ? 'Local SonarJS: reproduced before and cleared after' : 'pass');
     const uncovered = {
       before: uncoveredLines(file, original, lines.removed, before.coverage?.[file]),
       after: uncoveredLines(file, patched, lines.added, after.coverage?.[file]),
     };
     const proven = !uncovered.before.length && !uncovered.after.length;
     check('Coverage', proven ? undefined : `not proven by tests: ${JSON.stringify(uncovered)}`, uncovered, true);
-    const identity = behaviour(file, original, patched, before, scan.original.rule);
+    const rule = scan.original.rule;
+    const builtin = builtinProof(file, original, patched, rule);
+    if (rule === 'S7773') check('Exact parser replacement', builtin ? undefined : 'Not an exact unshadowed Number parser rewrite');
+    const identity = builtin ? { proof: builtin, compared: 0, difference: undefined, exempt: false, reason: undefined }
+      : behaviour(file, original, patched, before, rule);
     check('Behaviour identity', identity.reason, identity, !identity.difference,
       identity.proof ?? (identity.exempt ? 'syntax-only trailing comma' : `${identity.compared} inputs compared`));
     check('Integrity', scope() ?? (diff() === result.diff ? undefined : 'Patch changed during verification'));

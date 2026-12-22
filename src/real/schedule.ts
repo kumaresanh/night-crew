@@ -1,20 +1,23 @@
 import { setTimeout as sleep } from 'node:timers/promises';
+import { FileSlots } from './locations.js';
 import { formatting } from './target.js';
 import type { Plan } from './prepare.js';
 
 export type Entry = { name: string; plan: Plan };
-export type Spent = { name: string; file: string; rule: string; status: string };
+export type Spent = { key?: string; name: string; file: string; rule: string; status: string };
 
 type Choice = Plan['decisions'][number];
-type Budget = { files: Set<string>; left: number; styleLeft: number };
+type Budget = { files: FileSlots; left: number; styleLeft: number };
 function pickOne(queue: { name: string; rows: Choice[] }, budget: Budget, style: boolean) {
   while (queue.rows.length) {
     const row = queue.rows.shift()!;
     const key = `${queue.name}:${row.issue.file}`;
-    if (budget.files.has(key)) row.reason = 'One issue per file per night';
-    else if (style && budget.styleLeft <= 0) row.reason = 'Formatting cap';
+    if (style && budget.styleLeft <= 0) row.reason = 'Formatting cap';
     else if (budget.left > 0) {
-      budget.files.add(key);
+      if (!budget.files.reserve(key, row.issue.context?.key)) {
+        row.reason = 'Repeated function or three-issue file cap';
+        continue;
+      }
       row.chosen = true;
       row.reason = `Covered, allowed ${row.issue.rule}; ordered queue${row.override ?? ''}`;
       if (style) budget.styleLeft--;
@@ -27,7 +30,8 @@ function pickOne(queue: { name: string; rows: Choice[] }, budget: Budget, style:
 // One pick per target per pass, retaining each target's safety order. Never spend a
 // formatting slot before all current non-formatting candidates have been considered.
 export function allocate(entries: Entry[], history: Spent[], limit: number) {
-  const files = new Set(history.map(item => `${item.name}:${item.file}`));
+  const files = new FileSlots();
+  for (const item of history) files.reserve(`${item.name}:${item.file}`, item.key, item.status === 'failed');
   const budget = { files, styleLeft: 2 - history.filter(item => formatting(item.rule)).length, left: limit - history.length };
   const queues = entries.map(({ name, plan }) => {
     for (const row of plan.decisions) {

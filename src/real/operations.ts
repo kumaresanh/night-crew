@@ -89,6 +89,10 @@ function next(run: Run, p: Packet, plan: Plan): Packet {
   return { ...p, phase: 'baseline', issue: issue.id };
 }
 
+function planFile(dir: string, id: string) {
+  return load<Evidence>(dir, `evidence/${id}.json`).issue.file;
+}
+
 function retry(dir: string, run: Run, issue: Issue) {
   const path = `evidence/${issue.id}-attempts.json`;
   const first = existsSync(join(dir, path)) ? load<Attempt[]>(dir, path) : [];
@@ -131,6 +135,8 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue, fixer: ty
   }
   remaining(run);
   if (p.phase === 'baseline') {
+    if (git(target.path, 'rev-parse', 'HEAD') !== target.revision) throw new Error('Target HEAD moved after planning');
+    if (p.completed.some(s => s.status === 'failed' && planFile(dir, s.id) === issue.file)) throw new Error('Previous issue in file did not finish safely');
     if (!baselineEvidence(dir).ok) return { issue, status: 'needs-human', reason: 'Baseline failed' };
     return { ...p, phase: 'worktree' };
   }

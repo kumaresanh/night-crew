@@ -7,6 +7,7 @@ import { launchArgs } from '../src/cli/preset.js';
 import { runQueue, startQueue, type Queue } from '../src/real/queue.js';
 import { allocate, pace, waitUntil, watch, type Entry } from '../src/real/schedule.js';
 import { LocalSonarJsSource } from '../src/real/local.js';
+import { locations } from '../src/real/locations.js';
 import { scratch } from '../src/real/worktree.js';
 import { git } from '../src/tools/git.js';
 import { testDir } from './sample.js';
@@ -36,7 +37,7 @@ test('real budgets default to four and allow forty; demo stays capped at three',
 
 test('presets require exactly one smoke UUID and override only queue settings', () => {
   const id = crypto.randomUUID();
-  for (const [command, duration, count] of [['night:6h', '21600000', '24'], ['night:30m', '1800000', '6']]) {
+  for (const [command, duration, count] of [['night:6h', '21600000', '40'], ['night:30m', '1800000', '6']]) {
     const env = { FIXER: 'simulated', MAX_RETRIES: '1' };
     for (const args of [[], ['bad'], [id, '--once']]) assert.throws(() => launchArgs([command, ...args], env), /smoke-uuid/);
     assert.deepEqual(launchArgs([command, id], env), ['night', 'all', id]);
@@ -48,6 +49,7 @@ test('absolute slots spread six hours across batches with heartbeats and no catc
   let time = 0;
   const clock = { now: () => time, wait: async (ms: number) => { time += ms; } };
   const beats: number[] = [];
+  assert.deepEqual(pace(0, 21600000, 40, 39), { intervalMs: 540000, due: 21060000 });
   for (let i = 0; i < 24; i++) {
     const slot = pace(0, 21600000, 24, i);
     assert.equal(slot.intervalMs, 900000);
@@ -82,6 +84,22 @@ test('queue budgets and prior file use are global across passes and rescans', ()
   assert.equal(chosen().filter(s => s.endsWith('2.js') || s.endsWith('3.js')).length, 1);
   assert.throws(() => startQueue('decimal,decimal', 'unused', true), /distinct/);
   assert.deepEqual(startQueue('all', 'unused', true).targets.map(t => t.name), ['css-tree', 'decimal', 'fast-xml-parser']);
+});
+
+test('three distinct functions per file survive allocation and completed history across rescans', () => {
+  const file = 'main.js';
+  const locate = locations(file, ['a', 'b', 'c', 'd'].map(name => `function ${name}() { return 1; }`).join('\n'));
+  const target = entry('project');
+  target.plan.decisions = [1, 1, 2, 3, 4].map((line, i) => ({ chosen: false, eligible: true, reason: '',
+    issue: { id: `key${i}`, file, line, rule: 'S1488', severity: 'MINOR', message: '', source: 'local', context: locate(line) } }));
+  const chosen = () => target.plan.decisions.filter(d => d.chosen).map(d => d.issue.line);
+  allocate([target], [], 40);
+  assert.deepEqual(chosen(), [1, 2, 3]);
+  const prior = { name: 'project', file, key: 'a', status: 'needs-human', rule: 'S1488' };
+  allocate([target], [prior], 40);
+  assert.deepEqual(chosen(), [2, 3]);
+  allocate([target], [{ ...prior, status: 'failed' }], 40);
+  assert.deepEqual(chosen(), []);
 });
 
 test('empty queue heartbeats, rescans and waits to deadline; model stop ends immediately', async () => {

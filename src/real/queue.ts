@@ -70,8 +70,8 @@ async function scan(dir: string, queue: Queue, round: Round) {
     entries.push({ name: batch.name, path, plan: load<Plan>(path, 'plan.json') });
   }
   const history = queue.rounds.flatMap(r => r.batches.flatMap(batch => (batch.completed ?? []).map(s => {
-    const { issue } = load<{ issue: { rule: string; file: string } }>(batchDir(dir, batch), `evidence/${s.id}.json`);
-    return { name: batch.name, file: issue.file, rule: issue.rule, status: s.status };
+    const { issue } = load<import('./operations.js').Evidence>(batchDir(dir, batch), `evidence/${s.id}.json`);
+    return { name: batch.name, key: issue.context?.key, file: issue.file, rule: issue.rule, status: s.status };
   })));
   const accepted = history.filter(item => item.status === 'accepted').length;
   allocate(entries, history, accepted >= queue.limits.maxFixes ? 0 : queue.limits.maxIssues);
