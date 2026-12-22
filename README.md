@@ -82,6 +82,10 @@ The kill harness holds tools after their effects but before returning to Omega, 
 
 `runs/<id>/` holds durable plaintext receipts, reports, test names, diffs and available result JSON. Baseline observations contain reversible serialized argument samples, not anonymized data. For target batches Git excludes the large baseline, duplicate issue inventory and full per-issue payloads (including repeated test inventories and coverage). Committed `summary.json` files preserve JSON verdicts; reports retain check results and diffs alongside events, plans, checkpoints and commit receipts. A queue has a top-level `queue.json`, event log and combined reports; each `batches/<uuid>/` contains its own plan, checkpoints, reports and evidence. Resume using the top-level ID. Review for secrets, paths and sensitive content **before staging**. `.night/` holds real target clones/worktrees; legacy fixture repos/worktrees under `runs/` are ignored. `LocalSandbox` and Git worktrees are not security boundaries. Use trusted dependencies and an isolated low-privilege environment; do not point this at hostile scripts or a checkout containing credentials.
 
+## SonarQube Cloud scope
+
+[Automatic Analysis](.sonarcloud.properties) covers `src/`, `tests/` and `.github/`. This scopes the analysis without weakening the Sonar way quality gate. `runs/` contains generated evidence, including reports that repeat across runs. `fixtures/sample-project` contains deliberate code smells for the agents to fix. The local scanner dependencies in `tools/sonar/` and compiled output in `dist/` are also outside the product scope.
+
 ## Measured results
 
 - **Round 5 reviewer:** 60/60 tests passed. Private bad cases blocked: set 1 **12/12**, set 2 **11/12** (the miss was a labelling error). Real batch `3dbd6d81-bede-4c3c-8106-cf819468a79e`: **2 accepted** including the previously rejected `match.js` S1066, **2 needs-human** (decimal’s dead-store chain was removed but `taylorSeries` could not be replayed in isolation; a whole import declaration was removed), **4 already-fixed skipped**, **0 false rejections**, **0 bad accepts**.
