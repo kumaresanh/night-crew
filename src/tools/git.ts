@@ -11,24 +11,24 @@ export const branch = (issue: Issue) => `night-crew/${issue.id}`;
 export const tree = (dir: string, issue: Issue) => join(dir, 'worktrees', issue.id);
 
 // Resolve before entering any target worktree. Never search the working directory or relative PATH entries.
-function resolveGit() {
+export function resolveExecutable(name: 'git' | 'gh') {
   const windows = process.platform === 'win32';
   for (const entry of (process.env.PATH ?? '').split(delimiter)) {
     const dir = windows ? entry.replace(/^"(.*)"$/, '$1') : entry;
     if (!isAbsolute(dir) || (windows && !/^[A-Za-z]:[\\/]/.test(dir))) continue;
     try {
-      const path = realpathSync(join(dir, windows ? 'git.exe' : 'git'));
+      const path = realpathSync(join(dir, windows ? `${name}.exe` : name));
       if (!lstatSync(path).isFile()) continue;
       accessSync(path, constants.X_OK);
       return path;
     } catch {
-      // No accessible Git executable in this directory.
+      // No accessible executable in this directory.
     }
   }
-  throw new Error('Git not found in an absolute PATH directory');
+  throw new Error(`${name} not found in an absolute PATH directory`);
 }
 
-const gitPath = resolveGit();
+const gitPath = resolveExecutable('git');
 
 export function gitRaw(cwd: string, args: string[], input?: string) {
   return execFileSync(gitPath, ['-c', 'core.autocrlf=false', ...args], {

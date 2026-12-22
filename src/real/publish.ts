@@ -13,12 +13,20 @@ function inspectReview(path: string, cloud: Cloud, key: string, run: typeof git)
   return inspectBranch(path, cloud, branch, run);
 }
 
-export function inspectBranch(path: string, cloud: Cloud, branch: string, run = git) {
+export function forkRepo(cloud: Cloud, branch: string) {
   validateCloud(cloud);
   const { remote } = cloud;
   if (branch === cloud.baseBranch || !/^night-crew\/[\w-]+$/.test(branch) || !remote.startsWith(`https://github.com/${cloud.organization}/`)) {
     throw new Error('Unexpected fork or branch');
   }
+  const repo = remote.slice('https://github.com/'.length, -4);
+  if (repo.toLowerCase() === 'csstree/csstree') throw new Error('Upstream repository forbidden');
+  return repo;
+}
+
+export function inspectBranch(path: string, cloud: Cloud, branch: string, run = git) {
+  forkRepo(cloud, branch);
+  const { remote } = cloud;
   // Check Git's effective push URL too: pushInsteadOf can rewrite even an explicit URL.
   const keys = run(path, 'config', '--name-only', '--list');
   if (/^url\..*\.pushinsteadof$/im.test(keys) || run(path, 'ls-remote', '--get-url', remote) !== remote) {
