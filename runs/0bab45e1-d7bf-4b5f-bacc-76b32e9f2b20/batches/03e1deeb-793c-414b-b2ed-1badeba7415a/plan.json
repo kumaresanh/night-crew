@@ -1,0 +1,1173 @@
+{
+  "source": "cloud",
+  "decisions": [
+    {
+      "issue": {
+        "id": "AaKcd4_agA11NSt9Tf4k",
+        "rule": "S930",
+        "file": "lib/definition-syntax/walk.js",
+        "line": 52,
+        "message": "This function expects 1 argument, but 2 were provided.",
+        "severity": "CRITICAL",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_pgA11NSt9Tf46",
+        "rule": "S2083",
+        "file": "scripts/generate-safe.js",
+        "line": 56,
+        "message": "Path Traversal via unsanitized user input",
+        "severity": "BLOCKER",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_SgA11NSt9Tf4b",
+        "rule": "S6861",
+        "file": "lib/lexer/match.js",
+        "line": 15,
+        "message": "Exporting mutable 'let' binding, use 'const' instead.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_SgA11NSt9Tf4d",
+        "rule": "S2189",
+        "file": "lib/lexer/match.js",
+        "line": 388,
+        "message": "'tokenIndex' is not modified in this loop.",
+        "severity": "BLOCKER",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_SgA11NSt9Tf4e",
+        "rule": "S2189",
+        "file": "lib/lexer/match.js",
+        "line": 388,
+        "message": "'lastTokenIndex' is not modified in this loop.",
+        "severity": "BLOCKER",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_SgA11NSt9Tf4f",
+        "rule": "S2189",
+        "file": "lib/lexer/match.js",
+        "line": 508,
+        "message": "'lastTokenIndex' is not modified in this loop.",
+        "severity": "BLOCKER",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-0gA11NSt9Tf3w",
+        "rule": "S930",
+        "file": "lib/__tests/tokenizer.js",
+        "line": 272,
+        "message": "This function expects 1 argument, but 2 were provided.",
+        "severity": "CRITICAL",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-0gA11NSt9Tf3x",
+        "rule": "S930",
+        "file": "lib/__tests/tokenizer.js",
+        "line": 296,
+        "message": "This function expects 1 argument, but 2 were provided.",
+        "severity": "CRITICAL",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-0gA11NSt9Tf3y",
+        "rule": "S930",
+        "file": "lib/__tests/tokenizer.js",
+        "line": 297,
+        "message": "This function expects 1 argument, but 2 were provided.",
+        "severity": "CRITICAL",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_AgA11NSt9Tf4A",
+        "rule": "S1534",
+        "file": "lib/__tests/decode-encode.js",
+        "line": 55,
+        "message": "Duplicate name '\"\\\"'.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_AgA11NSt9Tf4B",
+        "rule": "S1534",
+        "file": "lib/__tests/decode-encode.js",
+        "line": 56,
+        "message": "Duplicate name '\"\\'.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_CgA11NSt9Tf4F",
+        "rule": "S8786",
+        "file": "lib/__tests/definition-syntax-generate.js",
+        "line": 71,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_CgA11NSt9Tf4G",
+        "rule": "S8786",
+        "file": "lib/__tests/definition-syntax-generate.js",
+        "line": 73,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_DgA11NSt9Tf4H",
+        "rule": "S2310",
+        "file": "lib/utils/url.js",
+        "line": 51,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_dgA11NSt9Tf4l",
+        "rule": "S2310",
+        "file": "lib/definition-syntax/parse.js",
+        "line": 370,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_dgA11NSt9Tf4m",
+        "rule": "S2137",
+        "file": "lib/definition-syntax/SyntaxError.js",
+        "line": 3,
+        "message": "Do not use \"SyntaxError\" to declare a function - use another name.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_EgA11NSt9Tf4I",
+        "rule": "S2310",
+        "file": "lib/utils/string.js",
+        "line": 41,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_FgA11NSt9Tf4J",
+        "rule": "S2310",
+        "file": "lib/utils/ident.js",
+        "line": 31,
+        "message": "Remove this assignment of \"i\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_HgA11NSt9Tf4K",
+        "rule": "S8786",
+        "file": "lib/parser/SyntaxError.js",
+        "line": 49,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_HgA11NSt9Tf4L",
+        "rule": "S2137",
+        "file": "lib/parser/SyntaxError.js",
+        "line": 52,
+        "message": "Do not use \"SyntaxError\" to declare a function - use another name.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_hgA11NSt9Tf4o",
+        "rule": "S8786",
+        "file": "lib/data.js",
+        "line": 27,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_igA11NSt9Tf4p",
+        "rule": "S9383",
+        "file": "scripts/esm-to-cjs.cjs",
+        "line": 33,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_igA11NSt9Tf4q",
+        "rule": "S3403",
+        "file": "scripts/esm-to-cjs.cjs",
+        "line": 72,
+        "message": "Remove this \"===\" check; it will always be false. Did you mean to use \"==\"?",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_JgA11NSt9Tf4N",
+        "rule": "S2310",
+        "file": "lib/tokenizer/utils.js",
+        "line": 134,
+        "message": "Remove this assignment of \"offset\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_JgA11NSt9Tf4O",
+        "rule": "S2310",
+        "file": "lib/tokenizer/utils.js",
+        "line": 225,
+        "message": "Remove this assignment of \"offset\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_jgA11NSt9Tf4r",
+        "rule": "S5256",
+        "file": "scripts/generate-safe/index.html",
+        "line": 26,
+        "message": "Add \"<th>\" headers to this \"<table>\".",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_jgA11NSt9Tf4s",
+        "rule": "S5254",
+        "file": "scripts/generate-safe/index.html",
+        "line": 2,
+        "message": "Add \"lang\" and/or \"xml:lang\" attributes to the \"<html>\" or \"<body>\" element",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_jgA11NSt9Tf4t",
+        "rule": "",
+        "file": "scripts/generate-safe/index.html",
+        "line": 2,
+        "message": "Add a <title> tag to this page.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_jgA11NSt9Tf4u",
+        "rule": "",
+        "file": "scripts/generate-safe/index.html",
+        "line": 22,
+        "message": "Associate a valid label to this input field.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_LgA11NSt9Tf4Q",
+        "rule": "S2310",
+        "file": "lib/tokenizer/index.js",
+        "line": 152,
+        "message": "Remove this assignment of \"offset\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_LgA11NSt9Tf4R",
+        "rule": "S2310",
+        "file": "lib/tokenizer/index.js",
+        "line": 193,
+        "message": "Remove this assignment of \"offset\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_LgA11NSt9Tf4S",
+        "rule": "S2310",
+        "file": "lib/tokenizer/index.js",
+        "line": 207,
+        "message": "Remove this assignment of \"offset\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_LgA11NSt9Tf4T",
+        "rule": "S2310",
+        "file": "lib/tokenizer/index.js",
+        "line": 221,
+        "message": "Remove this assignment of \"offset\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_LgA11NSt9Tf4U",
+        "rule": "S2310",
+        "file": "lib/tokenizer/index.js",
+        "line": 230,
+        "message": "Remove this assignment of \"offset\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_lgA11NSt9Tf4v",
+        "rule": "S6638",
+        "file": "scripts/generate-safe/fixture.js",
+        "line": 193,
+        "message": "Unexpected constant truthiness on the left-hand side of a `&&` expression.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_LgA11NSt9Tf4V",
+        "rule": "S2310",
+        "file": "lib/tokenizer/index.js",
+        "line": 236,
+        "message": "Remove this assignment of \"offset\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_MgA11NSt9Tf4W",
+        "rule": "S2137",
+        "file": "lib/tokenizer/types.js",
+        "line": 5,
+        "message": "Do not use \"Function\" to declare a variable - use another name.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_mgA11NSt9Tf4x",
+        "rule": "S9383",
+        "file": "scripts/bundle.js",
+        "line": 57,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_MgA11NSt9Tf4X",
+        "rule": "S2137",
+        "file": "lib/tokenizer/types.js",
+        "line": 8,
+        "message": "Do not use \"String\" to declare a variable - use another name.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_MgA11NSt9Tf4Y",
+        "rule": "S2137",
+        "file": "lib/tokenizer/types.js",
+        "line": 13,
+        "message": "Do not use \"Number\" to declare a variable - use another name.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_ngA11NSt9Tf4y",
+        "rule": "S8786",
+        "file": "scripts/review-syntax-patch.js",
+        "line": 18,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_ogA11NSt9Tf40",
+        "rule": "S8786",
+        "file": "scripts/docs/ast.js",
+        "line": 4,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_ogA11NSt9Tf41",
+        "rule": "S8786",
+        "file": "scripts/docs/ast.js",
+        "line": 23,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_ogA11NSt9Tf42",
+        "rule": "S8786",
+        "file": "scripts/docs/ast.js",
+        "line": 26,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_ogA11NSt9Tf4z",
+        "rule": "S8786",
+        "file": "scripts/docs/ast.js",
+        "line": 3,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_OgA11NSt9Tf4Z",
+        "rule": "S2310",
+        "file": "lib/tokenizer/TokenStream.js",
+        "line": 332,
+        "message": "Remove this assignment of \"cursor\".",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_pgA11NSt9Tf44",
+        "rule": "S9383",
+        "file": "scripts/generate-safe.js",
+        "line": 40,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_tgA11NSt9Tf4_",
+        "rule": "S7637",
+        "file": ".github/workflows/build.yml",
+        "line": 91,
+        "message": "Use full commit SHA hash for this dependency.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_tgA11NSt9Tf4-",
+        "rule": "S7637",
+        "file": ".github/workflows/build.yml",
+        "line": 79,
+        "message": "Use full commit SHA hash for this dependency.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_tgA11NSt9Tf47",
+        "rule": "S6505",
+        "file": ".github/workflows/build.yml",
+        "line": 21,
+        "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_tgA11NSt9Tf48",
+        "rule": "S6505",
+        "file": ".github/workflows/build.yml",
+        "line": 37,
+        "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_tgA11NSt9Tf49",
+        "rule": "S6505",
+        "file": ".github/workflows/build.yml",
+        "line": 71,
+        "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_ZgA11NSt9Tf4h",
+        "rule": "S7739",
+        "file": "lib/lexer/match-graph.js",
+        "line": 28,
+        "message": "Do not add `then` to an object.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_ZgA11NSt9Tf4i",
+        "rule": "S7739",
+        "file": "lib/lexer/match-graph.js",
+        "line": 67,
+        "message": "Do not add `then` to an object.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_ZgA11NSt9Tf4j",
+        "rule": "S7739",
+        "file": "lib/lexer/match-graph.js",
+        "line": 315,
+        "message": "Do not add `then` to an object.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-7gA11NSt9Tf34",
+        "rule": "S6638",
+        "file": "lib/__tests/fixture/generate-auto-emit-ws.js",
+        "line": 102,
+        "message": "Unexpected constant truthiness on the left-hand side of a `&&` expression.",
+        "severity": "MAJOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd49fgA11NSt9Tf3v",
+        "rule": "S8786",
+        "file": "lib/__tests/parse.js",
+        "line": 52,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "severity": "MAJOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_HgA11NSt9Tf4M",
+        "rule": "S7773",
+        "file": "lib/parser/SyntaxError.js",
+        "line": 59,
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "severity": "MINOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_JgA11NSt9Tf4P",
+        "rule": "S7773",
+        "file": "lib/tokenizer/utils.js",
+        "line": 241,
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "severity": "MINOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_pgA11NSt9Tf45",
+        "rule": "S5145",
+        "file": "scripts/generate-safe.js",
+        "line": 30,
+        "message": "Log Injection via unsanitized user input",
+        "severity": "MINOR",
+        "source": "cloud",
+        "unsafe": "Not a code smell"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not a code smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_PgA11NSt9Tf4a",
+        "rule": "S7773",
+        "file": "lib/lexer/structure.js",
+        "line": 9,
+        "message": "Prefer `Number.isFinite` over `isFinite`.",
+        "severity": "MINOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_SgA11NSt9Tf4c",
+        "rule": "S7773",
+        "file": "lib/lexer/match.js",
+        "line": 387,
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "severity": "MINOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_WgA11NSt9Tf4g",
+        "rule": "S7773",
+        "file": "lib/lexer/generic.js",
+        "line": 168,
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "severity": "MINOR",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Not an allowed low-risk smell"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_BgA11NSt9Tf4C",
+        "rule": "S2871",
+        "file": "lib/__tests/common.js",
+        "line": 8,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_BgA11NSt9Tf4D",
+        "rule": "S2871",
+        "file": "lib/__tests/common.js",
+        "line": 41,
+        "message": "Provide a compare function to avoid sorting elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_BgA11NSt9Tf4E",
+        "rule": "S2871",
+        "file": "lib/__tests/common.js",
+        "line": 42,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_fgA11NSt9Tf4n",
+        "rule": "S2871",
+        "file": "lib/walker/create.js",
+        "line": 227,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_mgA11NSt9Tf4w",
+        "rule": "S2871",
+        "file": "scripts/collect-data.js",
+        "line": 62,
+        "message": "Provide a compare function to avoid sorting elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4_ogA11NSt9Tf43",
+        "rule": "S2871",
+        "file": "scripts/docs/ast.js",
+        "line": 58,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-4gA11NSt9Tf30",
+        "rule": "S2871",
+        "file": "lib/__tests/walk.js",
+        "line": 73,
+        "message": "Provide a compare function to avoid sorting elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-4gA11NSt9Tf31",
+        "rule": "S2871",
+        "file": "lib/__tests/walk.js",
+        "line": 87,
+        "message": "Provide a compare function to avoid sorting elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-4gA11NSt9Tf32",
+        "rule": "S2871",
+        "file": "lib/__tests/walk.js",
+        "line": 90,
+        "message": "Provide a compare function to avoid sorting elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-4gA11NSt9Tf33",
+        "rule": "S2871",
+        "file": "lib/__tests/walk.js",
+        "line": 127,
+        "message": "Provide a compare function to avoid sorting elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-4gA11NSt9Tf3z",
+        "rule": "S2871",
+        "file": "lib/__tests/walk.js",
+        "line": 70,
+        "message": "Provide a compare function to avoid sorting elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-9gA11NSt9Tf3_",
+        "rule": "S2871",
+        "file": "lib/__tests/exports.js",
+        "line": 189,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-9gA11NSt9Tf3-",
+        "rule": "S2871",
+        "file": "lib/__tests/exports.js",
+        "line": 181,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-9gA11NSt9Tf35",
+        "rule": "S2871",
+        "file": "lib/__tests/exports.js",
+        "line": 23,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-9gA11NSt9Tf36",
+        "rule": "S2871",
+        "file": "lib/__tests/exports.js",
+        "line": 150,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-9gA11NSt9Tf37",
+        "rule": "S2871",
+        "file": "lib/__tests/exports.js",
+        "line": 158,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-9gA11NSt9Tf38",
+        "rule": "S2871",
+        "file": "lib/__tests/exports.js",
+        "line": 164,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    },
+    {
+      "issue": {
+        "id": "AaKcd4-9gA11NSt9Tf39",
+        "rule": "S2871",
+        "file": "lib/__tests/exports.js",
+        "line": 173,
+        "message": "Provide a compare function that depends on \"String.localeCompare\", to reliably sort elements alphabetically.",
+        "severity": "CRITICAL",
+        "source": "cloud"
+      },
+      "eligible": false,
+      "chosen": false,
+      "reason": "Severity requires human review"
+    }
+  ]
+}

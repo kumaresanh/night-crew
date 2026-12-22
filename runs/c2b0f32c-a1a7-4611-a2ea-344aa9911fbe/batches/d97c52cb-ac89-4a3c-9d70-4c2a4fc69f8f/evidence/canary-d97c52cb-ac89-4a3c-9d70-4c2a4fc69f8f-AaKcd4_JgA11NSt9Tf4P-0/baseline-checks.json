@@ -1,0 +1,32 @@
+[
+  {
+    "name": "lint",
+    "ok": true,
+    "detail": "pass",
+    "raw": {
+      "argv": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "status": 0,
+      "stdout": "\n> css-tree@3.2.1 lint\n> eslint lib scripts && node scripts/review-syntax-patch --lint && node scripts/update-docs --lint\n\n",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "build",
+    "ok": true,
+    "detail": "pass",
+    "raw": {
+      "argv": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": 0,
+      "stdout": "\n> css-tree@3.2.1 build\n> npm run bundle && npm run esm-to-cjs --\n\n\n> css-tree@3.2.1 bundle\n> node scripts/bundle\n\n\n> css-tree@3.2.1 esm-to-cjs\n> node scripts/esm-to-cjs.cjs\n\n\nConvert ESM to CommonJS (output: ./cjs)\n\nConvert ESM to CommonJS (output: ./cjs)\nDone in 487ms\n",
+      "stderr": "\n  dist\\csstree.esm.js  197.8kb\n\nDone in 348ms\n\n  dist\\csstree.js  197.9kb\n\nDone in 348ms\n"
+    }
+  }
+]

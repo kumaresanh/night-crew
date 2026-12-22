@@ -1,0 +1,18 @@
+{
+  "completed": [
+    {
+      "id": "AaKcd4_JgA11NSt9Tf4P",
+      "gate": "gate pending",
+      "branch": "night-crew/AaKcd4_JgA11NSt9Tf4P",
+      "status": "accepted",
+      "reason": "16725/16725 tests passed; rule cleared; 2 changed lines; executable lines covered"
+    },
+    {
+      "id": "AaKcd4_fgA11NSt9Tf4n",
+      "gate": "gate pending",
+      "branch": "night-crew/AaKcd4_fgA11NSt9Tf4n",
+      "status": "accepted",
+      "reason": "16725/16725 tests passed; rule cleared; 2 changed lines; executable lines covered"
+    }
+  ]
+}
