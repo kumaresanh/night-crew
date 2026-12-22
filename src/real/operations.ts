@@ -16,15 +16,16 @@ import { pace, waitUntil } from './schedule.js';
 import { setting } from './target.js';
 import { tirion, type Attempt } from './tirion.js';
 import { assertOwned, checkout, digest, publishLocal, scope, scratch } from './worktree.js';
+import { feedback } from './repair.js';
 import { morning } from './report.js';
 
-export type Evidence = Outcome & { issue: Issue; branch?: string; commit?: string; attempts?: Attempt[];
+export type Evidence = Outcome & { issue: Issue; repaired?: boolean; branch?: string; commit?: string; attempts?: Attempt[];
   gate?: Gate; ruleProof?: string; hash?: string };
 
 // Reproduce and run the proposed file in a second, verifier-owned checkout. No Fixer artifacts or dependencies cross over.
-export function verifyTarget(dir: string, run: Run, issue: Issue): Evidence {
+export function verifyTarget(dir: string, run: Run, issue: Issue, key = `edit-${issue.id}`): Evidence {
   const target = run.target!;
-  const root = scratch(run.id, `edit-${issue.id}`);
+  const root = scratch(run.id, key);
   assertOwned(target, root);
   const file = issue.file;
   let hash: string | undefined;
@@ -59,7 +60,7 @@ async function finalize(dir: string, run: Run, item: Evidence) {
   const { issue } = item;
   const target = run.target!;
   if (item.status !== 'accepted') return proveExisting(dir, run, item);
-  const root = scratch(run.id, `edit-${issue.id}`);
+  const root = scratch(run.id, `${item.repaired ? 'repair' : 'edit'}-${issue.id}`);
   try {
     item.commit = publishLocal(target, root, issue, item.reason, item.hash!, dir);
   } catch (error) {
@@ -86,9 +87,17 @@ function next(run: Run, p: Packet, plan: Plan): Packet {
   return { ...p, phase: 'baseline', issue: issue.id };
 }
 
-async function operate(dir: string, run: Run, p: Packet, issue: Issue, beat?: () => Promise<void>): Promise<Packet | Evidence> {
+function retry(dir: string, run: Run, issue: Issue) {
+  const path = `evidence/${issue.id}-attempts.json`;
+  const first = existsSync(join(dir, path)) ? load<Attempt[]>(dir, path) : [];
+  const repair = feedback(load(dir, `evidence/${issue.id}-proof.json`), first, run.limits.maxRetries);
+  return { first, repair };
+}
+
+async function operate(dir: string, run: Run, p: Packet, issue: Issue, fixer: typeof tirion, beat?: () => Promise<void>): Promise<Packet | Evidence> {
   const target = run.target!;
-  const key = `edit-${issue.id}`;
+  const repaired = p.phase === 'repair' || p.phase === 'recheck';
+  const key = `${repaired ? 'repair' : 'edit'}-${issue.id}`;
   if (p.phase === 'push' || p.phase === 'gate') return reviewStep(dir, run, p);
   if (p.failure) throw new Error(p.failure);
   if (p.phase === 'worktree' && run.pacing) {
@@ -108,7 +117,7 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue, beat?: ()
     if (!baselineEvidence(dir).ok) return { issue, status: 'needs-human', reason: 'Baseline failed' };
     return { ...p, phase: 'worktree' };
   }
-  if ((p.phase === 'worktree' || p.phase === 'fix') && git(target.path, 'branch', '--list', `night-crew/${issue.id}`)) {
+  if ((p.phase === 'worktree' || p.phase === 'fix' || p.phase === 'repair') && git(target.path, 'branch', '--list', `night-crew/${issue.id}`)) {
     return { issue, status: 'needs-human', reason: 'Branch appeared after planning' };
   }
   if (p.phase === 'worktree') {
@@ -116,33 +125,40 @@ async function operate(dir: string, run: Run, p: Packet, issue: Issue, beat?: ()
     if (git(root, 'status', '--porcelain', '--ignored')) throw new Error('Unexpected worktree contents');
     return { ...p, phase: 'fix' };
   }
-  if (p.phase === 'fix') {
+  if (p.phase === 'fix' || p.phase === 'repair') {
     const root = checkout(target, run.id, key);
-    const attempts = await tirion(dir, root, issue, run.limits.maxRetries, deadline(run));
-    record(dir, `evidence/${issue.id}-attempts.json`, attempts);
+    const { repair } = repaired ? retry(dir, run, issue) : { repair: undefined };
+    if (repaired && !repair) throw new Error('Repair not authorized');
+    const attempts = await fixer(dir, root, { ...issue, repair }, repaired ? 0 : run.limits.maxRetries, deadline(run));
+    record(dir, `evidence/${issue.id}-${repaired ? 'repair-' : ''}attempts.json`, attempts);
     const last = attempts.at(-1)!;
     if (last.reason !== 'done') return { issue, attempts, status: 'failed', reason: last.reason,
       diff: git(root, 'diff', '--no-ext-diff', '--no-textconv', target.revision) };
-    return { ...p, phase: 'verify', session: last.session };
+    return { ...p, phase: repaired ? 'recheck' : 'verify', session: last.session };
   }
-  const proof = `evidence/${issue.id}-proof.json`;
+  const proof = `evidence/${issue.id}-${repaired ? 'repair-' : ''}proof.json`;
   if (existsSync(join(dir, proof))) return load<Evidence>(dir, proof);
-  const item = verifyTarget(dir, run, issue);
+  const item = verifyTarget(dir, run, issue, key);
+  if (repaired) item.repaired = true;
   record(dir, proof, item);
   return item;
 }
 
-export async function performTarget(dir: string, run: Run, p: Packet, beat?: () => Promise<void>): Promise<Packet> {
+export async function performTarget(dir: string, run: Run, p: Packet, beat?: () => Promise<void>, fixer = tirion): Promise<Packet> {
   const plan = load<Plan>(dir, 'plan.json');
   if (p.phase === 'plan') return next(run, p, plan);
   if (p.phase === 'report') { morning(dir, run, p, plan); return p; }
   const issue = plan.decisions.find(d => d.chosen && d.issue.id === p.issue)!.issue;
   let result: Evidence | Packet;
   try {
-    result = await operate(dir, run, p, issue, beat);
+    result = await operate(dir, run, p, issue, fixer, beat);
     if ('phase' in result) return result;
-    if (p.phase === 'verify') await finalize(dir, run, result);
-    if (p.phase === 'verify' && result.status === 'accepted' && run.target!.cloud && !result.gate) {
+    if (p.phase === 'verify' && deadline(run) - Date.now() >= 1000 && retry(dir, run, issue).repair) {
+      return { ...p, phase: 'repair' };
+    }
+    const verified = p.phase === 'verify' || p.phase === 'recheck';
+    if (verified) await finalize(dir, run, result);
+    if (verified && result.status === 'accepted' && run.target!.cloud && !result.gate) {
       record(dir, `evidence/${issue.id}-verified.json`, result);
       return { ...p, phase: 'push' };
     }
@@ -152,8 +168,10 @@ export async function performTarget(dir: string, run: Run, p: Packet, beat?: () 
   }
   const attempts = `evidence/${issue.id}-attempts.json`;
   if (existsSync(join(dir, attempts))) result.attempts = load(dir, attempts);
+  const second = `evidence/${issue.id}-repair-attempts.json`;
+  if (existsSync(join(dir, second))) result.attempts = [...result.attempts ?? [], ...load<Attempt[]>(dir, second)];
   record(dir, `evidence/${issue.id}.json`, result);
-  const summary: Summary = { id: issue.id, gate: result.gate?.status, branch: result.branch ?? '', status: result.status, reason: result.reason };
+  const summary: Summary = { id: issue.id, ...(result.repaired && { repaired: true }), gate: result.gate?.status, branch: result.branch ?? '', status: result.status, reason: result.reason };
   log(dir, 'verdict', summary);
   await remember(dir, summary, false);
   const completed = [...p.completed, summary];

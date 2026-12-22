@@ -15,7 +15,7 @@ import { persist, restore } from './checkpoint.js';
 import { perform } from './operations.js';
 
 const owner = {
-  plan: 'Planner', baseline: 'Verifier', worktree: 'Fixer', fix: 'Fixer', verify: 'Verifier', push: 'Publisher', gate: 'Verifier', report: 'Reporter',
+  plan: 'Planner', baseline: 'Verifier', worktree: 'Fixer', fix: 'Fixer', verify: 'Verifier', repair: 'Fixer', recheck: 'Verifier', push: 'Publisher', gate: 'Verifier', report: 'Reporter',
 } as const;
 const roles = {
   Planner: ['Verifier', 'Reporter'], Verifier: ['Fixer', 'Planner', 'Reporter', 'Publisher'],
@@ -87,7 +87,9 @@ function graph(run: Run, agents: ReturnType<typeof crew>['agents']) {
     add('baseline', `worktree${i}`, next);
     add('worktree', `fix${i}`);
     add('fix', `verify${i}`, next);
-    add('verify', `push${i}`, next);
+    add('verify', `repair${i}`, `push${i}`, next);
+    add('repair', `recheck${i}`, next);
+    add('recheck', `push${i}`, next);
     add('push', `gate${i}`, next);
     add('gate', next);
   }

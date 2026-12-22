@@ -6,6 +6,8 @@ import { defaults } from '../src/config.js';
 import { command, targetTests } from '../src/real/commands.js';
 import { LocalSonarJsSource } from '../src/real/local.js';
 import { performTarget, verifyTarget } from '../src/real/operations.js';
+import { feedback } from '../src/real/repair.js';
+import type { tirion } from '../src/real/tirion.js';
 import { record } from '../src/real/prepare.js';
 import type { Target } from '../src/real/target.js';
 import { checkout, scratch } from '../src/real/worktree.js';
@@ -13,6 +15,21 @@ import { observedBaseline } from '../src/tools/tests.js';
 import { git } from '../src/tools/git.js';
 import { night } from '../src/workflow/night.js';
 import { testDir } from './sample.js';
+
+test('repair projects only reported evidence and respects proof and spending limits', () => {
+  const attempt = { session: '1', exit: 0, requests: 3, reason: 'done', elapsedMs: 1, limit: false, resultFile: '' };
+  const detail = 'behaviour changed for input 18: before true, after false';
+  const check = { name: 'Behaviour identity', ok: false, detail, raw: { canary: 'private trap', heldOut: 'secret' } };
+  const item = { status: 'rejected' as const, diff: 'previous patch', reason: detail, checks: [check] };
+  const result = feedback(item, [attempt], 1)!;
+  assert.ok(result.text.includes(detail));
+  assert.doesNotMatch(result.text, /canary|private trap|secret/);
+  for (const name of ['Baseline', 'Coverage', 'Behaviour identity', 'Evidence']) {
+    assert.equal(feedback({ ...item, checks: [check, { name, ok: false, detail: 'not proven' }] }, [attempt], 1), undefined);
+  }
+  for (const requests of [25, undefined]) assert.equal(feedback(item, [{ ...attempt, requests }], 1), undefined);
+  assert.equal(feedback(item, [attempt], 0), undefined);
+});
 
 // No paid model: inject a patch, not a Fixer response, at the real verification boundary.
 test('real adapter isolates verification, publishes one local commit, and resumes without duplicating it', async t => {
@@ -56,6 +73,35 @@ test('squares negatives', () => assert.equal(square(-2), 4));\n`);
   assert.match(held.reason, /\.agents\/hidden.js/);
   rmSync(hidden);
   const packet = { base: revision, phase: 'verify' as const, issue: issue.id, completed: [] };
+  for (const success of [false, true]) {
+    const trial = testDir(t), trialId = crypto.randomUUID();
+    t.after(() => rmSync(scratch(trialId, ''), { recursive: true, force: true, maxRetries: 3 }));
+    mkdirSync(join(trial, 'evidence'));
+    record(trial, 'plan.json', { decisions: [{ issue, chosen: true }] });
+    record(trial, 'baseline.json', before);
+    record(trial, 'baseline-checks.json', [command(path, 'syntax', target.checks.syntax, 10000)]);
+    const roots: string[] = [];
+    const stub: typeof tirion = async (_, tree, task) => {
+      roots.push(tree);
+      if (roots.length === 2) {
+        assert.equal(task.repair?.requests, 22);
+        assert.match(task.repair!.text, /Diff budget.*Changed/);
+        assert.match(task.repair!.text, /diff --git/);
+      }
+      const code = success && task.repair ? readFileSync(join(root, file), 'utf8') : '// excess\n'.repeat(7);
+      writeFileSync(join(tree, file), code);
+      return [{ session: crypto.randomUUID(), exit: 0, requests: 3, reason: 'done', elapsedMs: 1, limit: false, resultFile: '' }];
+    };
+    let step: import('../src/types.js').Packet = { ...packet, phase: 'fix' };
+    for (const phase of ['verify', 'repair', 'recheck', 'plan']) {
+      step = await performTarget(trial, { ...run, id: trialId }, step, undefined, stub);
+      assert.equal(step.phase, phase);
+    }
+    assert.equal(new Set(roots).size, 2);
+    assert.equal(step.completed[0].status, success ? 'accepted' : 'rejected');
+    assert.ok(step.completed[0].repaired);
+    if (success) git(path, 'branch', '-D', step.completed[0].branch);
+  }
   const proof = await performTarget(dir, run, packet);
   const [summary] = proof.completed;
   assert.equal(summary.status, 'accepted', summary.reason);

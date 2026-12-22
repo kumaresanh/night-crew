@@ -71,7 +71,7 @@ export function accounting(data: Result, elapsedMs: number) {
     costUSD: micros === undefined ? legacy : micros / 1_000_000 };
 }
 
-type Task = Pick<Issue, 'id' | 'rule' | 'message' | 'file' | 'line'>;
+type Task = Pick<Issue, 'id' | 'rule' | 'message' | 'file' | 'line'> & { repair?: { requests: number; text: string } };
 type Cli = [command: string, ...args: string[]];
 
 async function launch(root: string, issue: Task, path: string, requests: number, timeout: number, [command, ...args]: Cli): Promise<Attempt> {
@@ -90,7 +90,7 @@ async function launch(root: string, issue: Task, path: string, requests: number,
       sandbox: new LocalSandbox({ root, mode: 'local', inheritEnv: false }),
       profile: createShellSubagentProfile({ id: 'tirion', name: 'Tirion Fixer', command, env,
         args: [...args, '--session-storage-dir', join(dirname(path), 'tirion-sessions'), '--no-memory-auto-save',
-          '--prompt', prompt(issue), '--cd', root, '--mode', 'build', '--access', 'workspace',
+          '--prompt', issue.repair ? `${prompt(issue)}\n${issue.repair.text}` : prompt(issue), '--cd', root, '--mode', 'build', '--access', 'workspace',
           '--prompt-permission-mode', 'fail-on-ask', '--no-subagents', '--reasoning-effort', 'medium',
           '--max-model-requests', String(requests), '--timeout', String(Math.min(600, Math.ceil(timeout / 1000))),
           '--format', 'result-json', '--result-file', path, '--quiet'], timeoutMs: timeout + 5000 }),
@@ -113,9 +113,9 @@ async function launch(root: string, issue: Task, path: string, requests: number,
 // An interrupted request has unknown cost. Do not repeat it or replenish its budget on resume.
 export async function tirion(dir: string, root: string, issue: Task, retries: number, deadline: number, cli: Cli = ['tirion']) {
   const attempts: Attempt[] = [];
-  let remaining = 25;
+  let remaining = issue.repair?.requests ?? 25;
   for (let i = 0; i <= retries && remaining > 0; i++) {
-    const prefix = join(dir, 'evidence', `${issue.id}-${i + 1}`);
+    const prefix = join(dir, 'evidence', `${issue.id}-${issue.repair ? 'repair-' : ''}${i + 1}`);
     const receipt = `${prefix}-attempt.json`;
     let attempt: Attempt;
     if (existsSync(receipt)) attempt = JSON.parse(readFileSync(receipt, 'utf8'));
