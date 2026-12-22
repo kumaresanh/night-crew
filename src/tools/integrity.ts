@@ -40,21 +40,28 @@ function snapshot(root: string) {
 // The runner is synchronous. Integrity failures take precedence even if it exits by throwing.
 export function guardedTests<T>(root: string, run: () => T): T {
   const before = snapshot(root);
+  let outcome: { value: T } | { error: unknown };
   try {
-    return run();
-  } finally {
-    const reason = 'tests or config modified while running';
-    let after;
-    try {
-      after = snapshot(root);
-    } catch (cause) {
-      throw new TestIntegrityError(`${reason}: could not verify final state`, { cause });
-    }
-    for (const file of new Set([...before.files.keys(), ...after.files.keys()])) {
-      if (before.files.get(file) !== after.files.get(file)) throw new TestIntegrityError(`${reason}: ${file}`);
-    }
-    if (before.status !== after.status) throw new TestIntegrityError(`${reason}: Git status changed`);
+    outcome = { value: run() };
+  } catch (error) {
+    outcome = { error };
   }
+
+  const reason = 'tests or config modified while running';
+  const failure = 'error' in outcome ? { cause: outcome.error } : undefined;
+  let after;
+  try {
+    after = snapshot(root);
+  } catch (error) {
+    const cause = failure ? new AggregateError([failure.cause, error], 'Runner and verification failed') : error;
+    throw new TestIntegrityError(`${reason}: could not verify final state`, { cause });
+  }
+  for (const file of new Set([...before.files.keys(), ...after.files.keys()])) {
+    if (before.files.get(file) !== after.files.get(file)) throw new TestIntegrityError(`${reason}: ${file}`, failure);
+  }
+  if (before.status !== after.status) throw new TestIntegrityError(`${reason}: Git status changed`, failure);
+  if ('error' in outcome) throw outcome.error;
+  return outcome.value;
 }
 
 export function slowdown(baselines: number[], after: number): string | undefined {

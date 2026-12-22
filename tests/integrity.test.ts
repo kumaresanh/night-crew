@@ -56,10 +56,11 @@ test('ignored additions, renames and deletions are detected even on runner failu
   write(root, '.gitignore', 'spec/\n');
   rejectsChange(root, () => write(root, 'spec/a.js', 'case'));
   rejectsChange(root, () => renameSync(join(root, 'spec/a.js'), join(root, 'spec/b.js')));
-  rejectsChange(root, () => {
+  const failure = new Error('runner crashed');
+  assert.throws(() => guardedTests(root, () => {
     rmSync(join(root, 'spec/b.js'));
-    throw new Error('runner crashed');
-  });
+    throw failure;
+  }), error => error instanceof TestIntegrityError && error.cause === failure);
 });
 
 test('slowdown requires both strict thresholds relative to the baseline median in ms', () => {
