@@ -65,8 +65,9 @@ function skip(issue: Issue, target: Target, coverage: Coverage) {
   if (issue.unsafe) return issue.unsafe;
   if (issue.rule === 'S1121' && issue.source !== 'local') return 'Unverified assignment order';
   if (!/^[\w-]{1,90}$/.test(issue.id)) return 'Unsafe issue key';
+  // Fallback eligibility alone is not explicit consent to override severity.
+  if (!severity.includes(issue.severity) && !target.allowedRules.includes(issue.rule)) return 'Severity requires human review';
   if (!allowedRule(target, issue)) return 'Not an allowed low-risk smell';
-  if (!severity.includes(issue.severity)) return 'Severity requires human review';
   if (target.sourceDirs && !target.sourceDirs.some(dir => issue.file === dir || issue.file.startsWith(`${dir}/`))) return 'Outside source directories';
   if (protectedPath(issue.file, target.allowedFiles)) return 'Protected or out-of-scope file';
   if (!coverage[issue.file]?.includes(issue.line)) return 'Issue line not exercised by tests';
@@ -90,6 +91,7 @@ export function plan(issues: Issue[], target: Target, coverage: Coverage, limit:
       files.add(issue.file);
       if (formatting(issue.rule)) style++;
     }
-    return { issue, eligible: !excluded, chosen: !reason, reason: reason ?? `Covered, allowed ${issue.rule}; safety/value rank ${score(issue)}` };
+    const override = severity.includes(issue.severity) ? '' : '; severity override: explicitly allowed rule';
+    return { issue, eligible: !excluded, chosen: !reason, reason: reason ?? `Covered, allowed ${issue.rule}; safety/value rank ${score(issue)}${override}` };
   });
 }

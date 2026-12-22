@@ -38,6 +38,22 @@ test('css-tree selects S2871 only from Cloud and retains local fallback rules an
   }
 });
 
+test('severity override requires explicit consent and a supported proof path', () => {
+  const target = loadTarget('css-tree');
+  const issue = { id: 'key', file: 'lib/a.js', line: 1, message: 'sort', rule: 'S2871', severity: 'CRITICAL', source: 'cloud' as const };
+  const coverage = { [issue.file]: [1] };
+  for (const severity of ['CRITICAL', 'BLOCKER']) {
+    const [decision] = plan([{ ...issue, severity }], target, coverage, 1);
+    assert.ok(decision.chosen);
+    assert.match(decision.reason, /severity override: explicitly allowed rule/);
+  }
+  const fallback = { ...issue, rule: 'S1488', source: 'local' as const };
+  assert.equal(plan([fallback], target, coverage, 1)[0].reason, 'Severity requires human review');
+  assert.ok(plan([fallback], { ...target, allowedRules: ['S1488'] }, coverage, 1)[0].chosen);
+  assert.ok(!plan([{ ...issue, rule: 'S9999' }], { ...target, allowedRules: ['S9999'] }, coverage, 1)[0].chosen);
+  assert.ok(!plan([issue], target, {}, 1)[0].chosen);
+});
+
 test('formatting comes last and cannot consume more than two slots', () => {
   const target = loadTarget('fast-xml-parser');
   const issues = ['S3723', 'S3723', 'S3723', 'S1066', 'S1854'].map((rule, i) => ({
