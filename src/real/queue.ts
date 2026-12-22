@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadLimits } from '../config.js';
 import { git } from '../tools/git.js';
+import { compareNames } from '../tools/order.js';
 import { log } from '../tools/logger.js';
 import type { Run, Summary } from '../types.js';
 import { night } from '../workflow/night.js';
@@ -16,7 +17,7 @@ export type Queue = Run & { targets: { name: string; target: Target }[]; rounds:
 export const batchDir = (dir: string, batch: Batch) => join(dir, 'batches', batch.id);
 
 export function startQueue(names: string, smoke: string, once: boolean): Queue {
-  const list = names === 'all' ? readdirSync('targets').filter(f => f.endsWith('.json')).sort().map(f => f.slice(0, -5)) : names.split(',');
+  const list = names === 'all' ? readdirSync('targets').filter(f => f.endsWith('.json')).sort(compareNames).map(f => f.slice(0, -5)) : names.split(',');
   const targets = list.map(name => ({ name, target: loadTarget(name) }));
   const paths = new Set(targets.map(t => t.target.path.toLowerCase()));
   if (!targets.length || paths.size !== list.length) throw new Error('Expected distinct configured targets');

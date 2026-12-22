@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { loadLimits } from '../config.js';
 import { load, prepareTarget, record, type Plan } from '../real/prepare.js';
 import { formatting, loadTarget } from '../real/target.js';
+import { compareNames } from '../tools/order.js';
 import type { Check } from '../tools/proof.js';
 import type { TestSummary } from '../tools/tests.js';
 
@@ -11,7 +12,7 @@ const id = crypto.randomUUID();
 const dir = resolve('runs', id);
 mkdirSync(dir, { recursive: true });
 console.log('Qualification:', id);
-for (const file of readdirSync('targets').filter(f => f.endsWith('.json')).sort()) {
+for (const file of readdirSync('targets').filter(f => f.endsWith('.json')).sort(compareNames)) {
   const name = file.slice(0, -5);
   const target = loadTarget(name);
   const work = resolve('.night/qualification', id, name);

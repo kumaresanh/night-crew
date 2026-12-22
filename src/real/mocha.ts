@@ -2,6 +2,7 @@ import { globSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { compareNames } from '../tools/order.js';
 
 // Use the project's installed Mocha and setup, not a second copy or its yargs CLI wrapper.
 const [pattern, setup] = process.argv.slice(2);
@@ -18,6 +19,6 @@ class Reporter {
   }
 }
 const suite = new Mocha({ reporter: Reporter });
-for (const file of globSync(pattern).sort()) suite.addFile(resolve(file));
+for (const file of globSync(pattern).sort(compareNames)) suite.addFile(resolve(file));
 await suite.loadFilesAsync();
 suite.run((failures: number) => { process.exitCode = failures ? 1 : 0; });

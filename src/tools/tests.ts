@@ -1,6 +1,7 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { compareNames } from './order.js';
 import { measure, type Coverage } from './coverage.js';
 
 export type TestSummary = {
@@ -16,11 +17,6 @@ export type TestSummary = {
   captureError?: string;
   raw?: { stdout: string; stderr: string; status: number | null };
 };
-
-function compareNames(a: string, b: string) {
-  if (a === b) return 0;
-  return a < b ? -1 : 1;
-}
 
 export const identities = (t: TestSummary) => JSON.stringify([t.names.toSorted(compareNames), (t.pending ?? []).toSorted(compareNames)]);
 
