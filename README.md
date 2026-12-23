@@ -10,6 +10,8 @@ Night Crew finds JavaScript and TypeScript code smells overnight and leaves smal
 
 ## Results at a glance (Dec 22–23, 2026)
 
+Tirion and SonarQube usage data: [docs/PROOF.md](docs/PROOF.md).
+
 | What | Result | Evidence |
 | --- | --- | --- |
 | **Six-hour unattended night** | 00:54–06:54 IST, no human input, stopped by the six-hour limit | [`e11ffa54` morning report](runs/e11ffa54-f5c1-493e-aa57-8fa9e2b2c1b0/morning-report.md) · [console log](runs/e11ffa54-f5c1-493e-aa57-8fa9e2b2c1b0/console.log) |
