@@ -8,13 +8,30 @@ Night Crew finds JavaScript and TypeScript code smells overnight and leaves smal
 - **Better:** the Planner reads open SonarQube Cloud issues for **css-tree** on `master`. It considers **S2871** (sort without a comparator) and only the `parseInt` / `parseFloat` forms of **S7773** and checks the analysis revision against the pin before and after discovery. A mismatch or API failure logs `cloud-fallback` and uses local SonarJS instead. The Verifier always rescans locally. **decimal** and **fast-xml-parser** stay local.
 - **Best:** SonarQube Cloud gates every fix through a pull request inside our fork; Night Crew merges only into `night-crew/integration` after the PR gate is OK at the exact commit; it never merges the PR itself or touches upstream. After local verification, the Publisher pushes `night-crew/<issue-key>` to the [css-tree fork](https://github.com/kumaresanh/csstree) and opens or reuses its PR against the fork’s `master`. The local rescan proves the rule cleared; PR results cover only new code. A detached checkout merges with `--no-ff` and a single rolling integration PR gates the pushed merge SHA. Pending blocks further merges; ERROR triggers a revert commit. No base-branch or force pushes.
 
+## Results at a glance (Dec 22–23, 2026)
+
+| What | Result | Evidence |
+| --- | --- | --- |
+| **Six-hour unattended night** | 00:54–06:54 IST, no human input, stopped by the six-hour limit | [`e11ffa54` morning report](runs/e11ffa54-f5c1-493e-aa57-8fa9e2b2c1b0/morning-report.md) · [console log](runs/e11ffa54-f5c1-493e-aa57-8fa9e2b2c1b0/console.log) |
+| Fixes attempted by Tirion | 7 (decimal.js 3, fast-xml-parser 4) | same report |
+| Accepted (tests green, rule cleared by local SonarJS rescan) | **2**: fast-xml-parser S1066 `OrderedObjParser.js:459`, S3723 `validator.js:510` | same report |
+| Held for a human (behaviour not proven identical) | 4: decimal.js S1264 ×3, fast-xml-parser S1128 | same report |
+| Rejected / failed | 0 rejected · 1 failed (Tirion exit 1, nothing changed) | same report |
+| Planted bad canaries | **7/7 caught**, 0 accepted | same report |
+| Already fixed on earlier nights (skipped, no Tirion call) | 5, including both css-tree Cloud issues | same report |
+| **SonarQube Cloud PR gate, live** | css-tree: 2 accepted fixes, both fork PR gates OK at the exact commit, **2 merged into `night-crew/integration`**, integration PR gate OK, 2/2 canaries caught, `master` untouched | [`02374eeb` morning report](runs/02374eeb-9976-4fc2-b673-d0e6faf2181d/morning-report.md) · fork PRs [#3](https://github.com/kumaresanh/csstree/pull/3) [#4](https://github.com/kumaresanh/csstree/pull/4) [#5](https://github.com/kumaresanh/csstree/pull/5) |
+| **Pull the plug** | Hard kill mid-run, resume: 31 finished steps, **0 repeated** (two drills) | [`31334043` transcript](runs/31334043-dfdd-4e53-9dff-68752e3ef004/pull-the-plug-transcript.txt) · [`9347aad5`](runs/9347aad5-c010-4893-9f65-25e3c7ad8543/morning-report.md) |
+| **This repository on SonarQube Cloud** | Quality gate **OK**, A ratings, 0 open vulnerabilities, tests 126/126 in CI with coverage | [Project overview](https://sonarcloud.io/project/overview?id=kumaresanh_night-crew) |
+
+Honest limits: in the six-hour night no fix went through the Cloud PR gate, because the eligible css-tree issues had already been fixed on an earlier night; the two accepted fixes there are on local-only targets (`gate not checked`). The live Cloud gate path is shown by run `02374eeb`. Held fixes stay unmerged until a human looks.
+
 ## Earlier runs
 
 **Round 5 (offline repair).** The reviewer’s round-4 smoke `dc2c92e4-4ba4-473d-9106-6b1944964476` was accepted. Batch `6bf5e46e-640a-4388-bd24-bcc0f9c4cc30` confirmed all three prior fixes: **2 accepted** (S1488 in `SyntaxError.js`, S1128 in `OptionsBuilder.js`), **2 rejected, 0 needs-human, 0 failed**, plus **2 already-fixed** skips without a Tirion call. Private bad patches blocked: **12/12** (up from 7/12) and **11/12** (the reviewer identified the miss as a labelling error), **0 failures**.
 
 Round 5 addresses both rejections without changing historical verdicts. The Verifier now allows a lower or unchanged metric at the same mapped declaration (CSS Tree S1066 reduced S3776 complexity from 167 to 163), but rejects increases and new findings. The decimal S1854 rejection was correct: removing one dead store exposed another. The Fixer now gets instructions to clear such chains within the same file and diff budget.
 
-[Three pinned libraries](docs/TARGET.md) yielded **43 covered non-formatting findings in 15 files**, plus 15 trailing commas. These are candidates, not fixes. No target Cloud gate or unattended six-hour run is claimed.
+[Three pinned libraries](docs/TARGET.md) yielded **43 covered non-formatting findings in 15 files**, plus 15 trailing commas. These are candidates, not fixes. (Later results, including the Cloud gate and the six-hour night, are in the table above.)
 
 ## Windows quick start
 
@@ -116,7 +133,7 @@ The kill harness holds tools after their effects but before returning to Omega, 
 
 ## SonarQube Cloud scope
 
-[Automatic Analysis](.sonarcloud.properties) covers `src/`, `tests/` and `.github/`. This scopes the analysis without weakening the Sonar way quality gate. `runs/` contains generated evidence, including reports that repeat across runs. `fixtures/sample-project` contains deliberate code smells for the agents to fix. The local scanner dependencies in `tools/sonar/` and compiled output in `dist/` are also outside the product scope.
+[CI analysis](sonar-project.properties) in [GitHub Actions](.github/workflows/ci.yml) covers `src/` and `.github/` as sources and `tests/` as tests, with Node test coverage uploaded as lcov. This scopes the analysis without weakening the Sonar way quality gate. `runs/` contains generated evidence, including reports that repeat across runs. `fixtures/sample-project` contains deliberate code smells for the agents to fix. The local scanner dependencies in `tools/sonar/` and compiled output in `dist/` are also outside the product scope.
 
 ## Measured results
 
@@ -148,7 +165,7 @@ Round 9 offline: 114/114 tests and [31/31 kill boundaries](runs/a27c35bf-92c7-4e
 - **Parser rejection: false alarm for the requested issue.** In batch `f6cc0fc8-1870-4327-b981-886f32b0b91b`, `evidence/local-0e9dc7a6b6f8f541-proof.json` lines 934–951, 1001–1008 and 1055–1063 show two unused imports on `OptionsBuilder.js:2` before (`COMMON_HTML`, `CURRENCY`), only `CURRENCY` after, and `COMMON_HTML` as the assigned issue. Tests stayed 341 passing, two pending. Round 4 matches the pre-existing diagnostic by identity and proves the unused specifier removal without dropping module evaluation.
 - [New qualification receipts](docs/TARGET.md): CSS Tree 12 non-formatting issues in 11 files, decimal.js 25 in one file, parser six in three files plus 15 formatting issues. The older parser-only evidence below predates this qualification.
 - [Parser night](runs/3e2a7eda-2e4f-4150-a8e3-1e57fb2476bf/morning-report.md) · [HTML](runs/3e2a7eda-2e4f-4150-a8e3-1e57fb2476bf/morning-report.html): 176 local findings, 22 eligible before caps, four selected, **zero attempted**. Baseline 341 passed, two pending; upstream lint red. The offline integration test verifies local publication on an independent disposable project, not an AI fix.
-- [Recorded public Cloud contracts](tests/cloud-public.json) from [SonarSource's npm scanner project](https://sonarcloud.io/project/overview?id=SonarSource_sonar-scanner-npm) are replayed offline alongside synthetic error/pagination cases. That public gate is unrelated to either repository. Authenticated project, branch and PR requests and hosted CI remain unverified.
+- [Recorded public Cloud contracts](tests/cloud-public.json) from [SonarSource's npm scanner project](https://sonarcloud.io/project/overview?id=SonarSource_sonar-scanner-npm) are replayed offline alongside synthetic error/pagination cases. That public gate is unrelated to either repository. Authenticated PR requests and hosted CI were later verified live (run `02374eeb`).
 
 ## AI tools used
 
