@@ -1,0 +1,107 @@
+{
+  "revision": "d69b99e14f56230de01d14a8c74a71988f06def8",
+  "sources": [
+    "runs/02374eeb-9976-4fc2-b673-d0e6faf2181d/batches/61974bdf-5bb8-4053-9374-342d8beb4495/summary.json#AaKcd4_JgA11NSt9Tf4P",
+    "runs/02374eeb-9976-4fc2-b673-d0e6faf2181d/batches/61974bdf-5bb8-4053-9374-342d8beb4495/summary.json#AaKcd4_fgA11NSt9Tf4n",
+    "runs/100eecfc-1d20-4a2f-9477-7f63d0ba9d93/batches/199f58e7-6fef-4eb3-a5d2-67f60781a0fc/summary.json#local-0e9dc7a6b6f8f541",
+    "runs/100eecfc-1d20-4a2f-9477-7f63d0ba9d93/batches/83be1d11-291b-47db-9462-4ac271219725/summary.json#local-c3191e9383325765",
+    "runs/100eecfc-1d20-4a2f-9477-7f63d0ba9d93/batches/c43e40d8-ff09-42a3-a290-8f3278d4957a/summary.json#local-2ead47d79c2b79e9",
+    "runs/100eecfc-1d20-4a2f-9477-7f63d0ba9d93/batches/c43e40d8-ff09-42a3-a290-8f3278d4957a/summary.json#local-13f044e7a6a931a6",
+    "runs/3dbd6d81-bede-4c3c-8106-cf819468a79e/batches/7bf45996-5919-4cf2-8071-aee00d17dcc4/summary.json#local-48e81075f3541c79",
+    "runs/3dbd6d81-bede-4c3c-8106-cf819468a79e/batches/b854cc82-fb04-4a9a-9f0a-1d32bb2061a8/summary.json#local-30f4b683c3a9703e",
+    "runs/3dbd6d81-bede-4c3c-8106-cf819468a79e/batches/b854cc82-fb04-4a9a-9f0a-1d32bb2061a8/summary.json#local-5001b543686e2663",
+    "runs/3dbd6d81-bede-4c3c-8106-cf819468a79e/batches/fda5d31b-c687-4c62-a9c0-7b18c6b59012/summary.json#local-49ecce682e1a1a8f",
+    "runs/5261af21-73b7-448a-bd07-a5153a51a60b/batches/1d403d73-110c-4c69-a071-c510d1c756d1/summary.json#local-48e81075f3541c79",
+    "runs/5261af21-73b7-448a-bd07-a5153a51a60b/batches/1d403d73-110c-4c69-a071-c510d1c756d1/summary.json#local-3d18fc60b376b6e7",
+    "runs/5261af21-73b7-448a-bd07-a5153a51a60b/batches/412ecd30-a016-4807-83cd-22988498da0d/summary.json#local-49ecce682e1a1a8f",
+    "runs/5261af21-73b7-448a-bd07-a5153a51a60b/batches/92afe2b8-6471-4da5-a0c2-cf9fd547379d/summary.json#local-62618a5ecf41f4a1",
+    "runs/5261af21-73b7-448a-bd07-a5153a51a60b/batches/92afe2b8-6471-4da5-a0c2-cf9fd547379d/summary.json#local-642aa7d4ccb5f0a7",
+    "runs/5261af21-73b7-448a-bd07-a5153a51a60b/batches/92afe2b8-6471-4da5-a0c2-cf9fd547379d/summary.json#local-7fe374fd170bc1bf",
+    "runs/603f6363-b1b4-4076-87c6-894a98fedf37/batches/352bb1f6-e07f-4219-a423-8381bb469932/summary.json#AaKcd4_JgA11NSt9Tf4P",
+    "runs/603f6363-b1b4-4076-87c6-894a98fedf37/batches/352bb1f6-e07f-4219-a423-8381bb469932/summary.json#AaKcd4_fgA11NSt9Tf4n",
+    "runs/6bf5e46e-640a-4388-bd24-bcc0f9c4cc30/batches/22e69191-813c-4358-a7ef-5d6d68aac26b/summary.json#local-49ecce682e1a1a8f",
+    "runs/6bf5e46e-640a-4388-bd24-bcc0f9c4cc30/batches/452a84c4-6c64-40e3-a765-06019af80f96/summary.json#local-0e9dc7a6b6f8f541",
+    "runs/6bf5e46e-640a-4388-bd24-bcc0f9c4cc30/batches/c345c829-3b19-4a3c-b3dc-57c17a87bd48/summary.json#local-2ead47d79c2b79e9",
+    "runs/6bf5e46e-640a-4388-bd24-bcc0f9c4cc30/batches/c345c829-3b19-4a3c-b3dc-57c17a87bd48/summary.json#local-30f4b683c3a9703e",
+    "runs/75fb2e51-3969-454e-9b9a-9f455bdf0b44/batches/44426c18-aff5-4916-9e5d-27c9ebdd67a6/summary.json#local-2ead47d79c2b79e9",
+    "runs/75fb2e51-3969-454e-9b9a-9f455bdf0b44/batches/44426c18-aff5-4916-9e5d-27c9ebdd67a6/summary.json#local-13f044e7a6a931a6",
+    "runs/75fb2e51-3969-454e-9b9a-9f455bdf0b44/batches/56a61881-ff5b-4daa-b974-a049ff7a50b7/summary.json#local-c3191e9383325765",
+    "runs/75fb2e51-3969-454e-9b9a-9f455bdf0b44/batches/f6cc0fc8-1870-4327-b981-886f32b0b91b/summary.json#local-0e9dc7a6b6f8f541",
+    "runs/c2b0f32c-a1a7-4611-a2ea-344aa9911fbe/batches/d97c52cb-ac89-4a3c-9d70-4c2a4fc69f8f/summary.json#AaKcd4_JgA11NSt9Tf4P",
+    "runs/c2b0f32c-a1a7-4611-a2ea-344aa9911fbe/batches/d97c52cb-ac89-4a3c-9d70-4c2a4fc69f8f/summary.json#AaKcd4_fgA11NSt9Tf4n"
+  ],
+  "prior": {
+    "alpha": 1,
+    "beta": 1
+  },
+  "trials": 28,
+  "accepted": 14,
+  "rules": {
+    "S7773": {
+      "trials": 3,
+      "accepted": 3
+    },
+    "S2871": {
+      "trials": 3,
+      "accepted": 2
+    },
+    "S1128": {
+      "trials": 5,
+      "accepted": 1
+    },
+    "S1940": {
+      "trials": 2,
+      "accepted": 1
+    },
+    "S1488": {
+      "trials": 3,
+      "accepted": 1
+    },
+    "S1066": {
+      "trials": 9,
+      "accepted": 6
+    },
+    "S1854": {
+      "trials": 3,
+      "accepted": 0
+    }
+  },
+  "features": [
+    {
+      "name": "standalone",
+      "trials": 4,
+      "accepted": 4,
+      "adjustment": 0.13411982603617506
+    },
+    {
+      "name": "small function",
+      "trials": 5,
+      "accepted": 4,
+      "adjustment": 0.0881048780648226
+    },
+    {
+      "name": "low file churn",
+      "trials": 15,
+      "accepted": 6,
+      "adjustment": -0.058153523468271594
+    },
+    {
+      "name": "nested or method",
+      "trials": 8,
+      "accepted": 3,
+      "adjustment": -0.050683138513520534
+    },
+    {
+      "name": "large function",
+      "trials": 7,
+      "accepted": 3,
+      "adjustment": -0.026033414319991146
+    },
+    {
+      "name": "line covered",
+      "trials": 28,
+      "accepted": 14,
+      "adjustment": 0
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "id": "memb_ab7e2f847bbb8767b2f3f014060600a463990f9398d7f4c425ef4cfff7de6975",
+  "fingerprint": "ab7e2f847bbb8767b2f3f014060600a463990f9398d7f4c425ef4cfff7de6975",
+  "fingerprintVersion": "sha256-v2",
+  "exportedAt": "2026-12-22T21:10:14.653Z",
+  "snapshot": {
+    "id": "memv_10e33b3a",
+    "fingerprint": "10e33b3a",
+    "generatedAt": "2026-12-22T21:10:14.653Z",
+    "records": [
+      {
+        "kind": "record",
+        "id": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+        "updatedAt": "2026-12-22T19:27:37.554Z",
+        "fingerprint": "0d3ef9cc",
+        "metadata": {
+          "scope": "global",
+          "kind": null,
+          "tags": [
+            "target",
+            "local-1d00401b947792c3"
+          ]
+        }
+      },
+      {
+        "kind": "record",
+        "id": "mem_5e0fc18c-6ba7-4ea7-ab6b-9aa01a9ea04c",
+        "updatedAt": "2026-12-22T20:19:04.771Z",
+        "fingerprint": "9b8c030d",
+        "metadata": {
+          "scope": "global",
+          "kind": null,
+          "tags": [
+            "target",
+            "local-639803c083ddefa5"
+          ]
+        }
+      },
+      {
+        "kind": "record",
+        "id": "mem_8b0f334a-435b-4356-9af8-5ce7dace881d",
+        "updatedAt": "2026-12-22T21:10:14.651Z",
+        "fingerprint": "fbb42500",
+        "metadata": {
+          "scope": "global",
+          "kind": null,
+          "tags": [
+            "target",
+            "local-89adeab55c49c105"
+          ]
+        }
+      }
+    ],
+    "blocks": [],
+    "operationsThrough": "memop_72dc5ffd-5693-420e-9bb9-75cf640d6595",
+    "stats": {
+      "records": 3,
+      "blocks": 0,
+      "operations": 2
+    }
+  },
+  "records": [
+    {
+      "content": "Target local-1d00401b947792c3: needs-human — behaviour identity not proven: <anonymous>, <anonymous>#63, subtract",
+      "scope": "global",
+      "tags": [
+        "target",
+        "local-1d00401b947792c3"
+      ],
+      "importance": 0.5,
+      "id": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+      "createdAt": "2026-12-22T19:27:37.554Z",
+      "updatedAt": "2026-12-22T19:27:37.554Z"
+    },
+    {
+      "content": "Target local-639803c083ddefa5: needs-human — behaviour identity not proven: <anonymous>, convertBase",
+      "scope": "global",
+      "tags": [
+        "target",
+        "local-639803c083ddefa5"
+      ],
+      "importance": 0.5,
+      "id": "mem_5e0fc18c-6ba7-4ea7-ab6b-9aa01a9ea04c",
+      "createdAt": "2026-12-22T20:19:04.771Z",
+      "updatedAt": "2026-12-22T20:19:04.771Z"
+    },
+    {
+      "content": "Target local-89adeab55c49c105: needs-human — behaviour identity not proven: <anonymous>, digitsToString",
+      "scope": "global",
+      "tags": [
+        "target",
+        "local-89adeab55c49c105"
+      ],
+      "importance": 0.5,
+      "id": "mem_8b0f334a-435b-4356-9af8-5ce7dace881d",
+      "createdAt": "2026-12-22T21:10:14.651Z",
+      "updatedAt": "2026-12-22T21:10:14.651Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operations": [
+    {
+      "id": "memop_32c3f920-3622-40cf-80a9-289591743b05",
+      "kind": "snapshot.restore",
+      "createdAt": "2026-12-22T21:10:14.651Z",
+      "before": {
+        "id": "memv_54e97151",
+        "fingerprint": "54e97151",
+        "generatedAt": "2026-12-22T21:10:14.647Z",
+        "records": [],
+        "blocks": [],
+        "stats": {
+          "records": 0,
+          "blocks": 0,
+          "operations": 0
+        }
+      },
+      "after": {
+        "id": "memb_440c6743ef6684ffe3a6244e59edfdb5c2beeac5d55a9b824c382d128d05d665",
+        "fingerprint": "440c6743ef6684ffe3a6244e59edfdb5c2beeac5d55a9b824c382d128d05d665",
+        "fingerprintVersion": "sha256-v2",
+        "exportedAt": "2026-12-22T20:19:04.773Z",
+        "snapshot": {
+          "id": "memv_eaf0698e",
+          "fingerprint": "eaf0698e",
+          "generatedAt": "2026-12-22T20:19:04.772Z",
+          "records": [
+            {
+              "kind": "record",
+              "id": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+              "updatedAt": "2026-12-22T19:27:37.554Z",
+              "fingerprint": "0d3ef9cc",
+              "metadata": {
+                "scope": "global",
+                "kind": null,
+                "tags": [
+                  "target",
+                  "local-1d00401b947792c3"
+                ]
+              }
+            },
+            {
+              "kind": "record",
+              "id": "mem_5e0fc18c-6ba7-4ea7-ab6b-9aa01a9ea04c",
+              "updatedAt": "2026-12-22T20:19:04.771Z",
+              "fingerprint": "9b8c030d",
+              "metadata": {
+                "scope": "global",
+                "kind": null,
+                "tags": [
+                  "target",
+                  "local-639803c083ddefa5"
+                ]
+              }
+            }
+          ],
+          "blocks": [],
+          "operationsThrough": "memop_6c9f1e2a-137f-4f74-8f68-8eeddde739fd",
+          "stats": {
+            "records": 2,
+            "blocks": 0,
+            "operations": 2
+          }
+        },
+        "records": [
+          {
+            "id": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+            "scope": "global",
+            "content": "Target local-1d00401b947792c3: needs-human — behaviour identity not proven: <anonymous>, <anonymous>#63, subtract",
+            "tags": [
+              "target",
+              "local-1d00401b947792c3"
+            ],
+            "importance": 0.5,
+            "createdAt": "2026-12-22T19:27:37.554Z",
+            "updatedAt": "2026-12-22T19:27:37.554Z"
+          },
+          {
+            "id": "mem_5e0fc18c-6ba7-4ea7-ab6b-9aa01a9ea04c",
+            "scope": "global",
+            "content": "Target local-639803c083ddefa5: needs-human — behaviour identity not proven: <anonymous>, convertBase",
+            "tags": [
+              "target",
+              "local-639803c083ddefa5"
+            ],
+            "importance": 0.5,
+            "createdAt": "2026-12-22T20:19:04.771Z",
+            "updatedAt": "2026-12-22T20:19:04.771Z"
+          }
+        ],
+        "blocks": [],
+        "links": [],
+        "operations": [
+          {
+            "id": "memop_caaba64e-c1c7-4f3d-aa8b-e2a214fe8d18",
+            "kind": "snapshot.restore",
+            "createdAt": "2026-12-22T20:19:04.771Z",
+            "before": {
+              "id": "memv_54e97151",
+              "fingerprint": "54e97151",
+              "generatedAt": "2026-12-22T20:19:04.767Z",
+              "records": [],
+              "blocks": [],
+              "stats": {
+                "records": 0,
+                "blocks": 0,
+                "operations": 0
+              }
+            },
+            "after": {
+              "id": "memb_58b5a796bcc1ab91f73f3981da7350676f5ab21bc397a0065ac5ed2856ce7d90",
+              "fingerprint": "58b5a796bcc1ab91f73f3981da7350676f5ab21bc397a0065ac5ed2856ce7d90",
+              "fingerprintVersion": "sha256-v2",
+              "exportedAt": "2026-12-22T19:27:37.819Z",
+              "snapshot": {
+                "id": "memv_fb5a63c9",
+                "fingerprint": "fb5a63c9",
+                "generatedAt": "2026-12-22T19:27:37.818Z",
+                "records": [
+                  {
+                    "kind": "record",
+                    "id": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+                    "updatedAt": "2026-12-22T19:27:37.554Z",
+                    "fingerprint": "0d3ef9cc",
+                    "metadata": {
+                      "scope": "global",
+                      "kind": null,
+                      "tags": [
+                        "target",
+                        "local-1d00401b947792c3"
+                      ]
+                    }
+                  }
+                ],
+                "blocks": [],
+                "operationsThrough": "memop_8fd752c0-0f36-4fd9-b771-912bd549283c",
+                "stats": {
+                  "records": 1,
+                  "blocks": 0,
+                  "operations": 1
+                }
+              },
+              "records": [
+                {
+                  "id": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+                  "scope": "global",
+                  "content": "Target local-1d00401b947792c3: needs-human — behaviour identity not proven: <anonymous>, <anonymous>#63, subtract",
+                  "tags": [
+                    "target",
+                    "local-1d00401b947792c3"
+                  ],
+                  "importance": 0.5,
+                  "createdAt": "2026-12-22T19:27:37.554Z",
+                  "updatedAt": "2026-12-22T19:27:37.554Z"
+                }
+              ],
+              "blocks": [],
+              "links": [],
+              "operations": [
+                {
+                  "id": "memop_8fd752c0-0f36-4fd9-b771-912bd549283c",
+                  "kind": "record.put",
+                  "createdAt": "2026-12-22T19:27:37.818Z",
+                  "memoryId": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+                  "after": {
+                    "id": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+                    "scope": "global",
+                    "content": "Target local-1d00401b947792c3: needs-human — behaviour identity not proven: <anonymous>, <anonymous>#63, subtract",
+                    "tags": [
+                      "target",
+                      "local-1d00401b947792c3"
+                    ],
+                    "importance": 0.5,
+                    "createdAt": "2026-12-22T19:27:37.554Z",
+                    "updatedAt": "2026-12-22T19:27:37.554Z"
+                  }
+                },
+                {
+                  "id": "memop_579e7ee4-3ffd-435e-abfd-3fa11205b50d",
+                  "kind": "snapshot.create",
+                  "createdAt": "2026-12-22T19:27:37.818Z",
+                  "after": {
+                    "id": "memv_fb5a63c9",
+                    "fingerprint": "fb5a63c9",
+                    "generatedAt": "2026-12-22T19:27:37.818Z",
+                    "records": [
+                      {
+                        "kind": "record",
+                        "id": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+                        "updatedAt": "2026-12-22T19:27:37.554Z",
+                        "fingerprint": "0d3ef9cc",
+                        "metadata": {
+                          "scope": "global",
+                          "kind": null,
+                          "tags": [
+                            "target",
+                            "local-1d00401b947792c3"
+                          ]
+                        }
+                      }
+                    ],
+                    "blocks": [],
+                    "operationsThrough": "memop_8fd752c0-0f36-4fd9-b771-912bd549283c",
+                    "stats": {
+                      "records": 1,
+                      "blocks": 0,
+                      "operations": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "memop_6c9f1e2a-137f-4f74-8f68-8eeddde739fd",
+            "kind": "record.put",
+            "createdAt": "2026-12-22T20:19:04.772Z",
+            "memoryId": "mem_5e0fc18c-6ba7-4ea7-ab6b-9aa01a9ea04c",
+            "after": {
+              "id": "mem_5e0fc18c-6ba7-4ea7-ab6b-9aa01a9ea04c",
+              "scope": "global",
+              "content": "Target local-639803c083ddefa5: needs-human — behaviour identity not proven: <anonymous>, convertBase",
+              "tags": [
+                "target",
+                "local-639803c083ddefa5"
+              ],
+              "importance": 0.5,
+              "createdAt": "2026-12-22T20:19:04.771Z",
+              "updatedAt": "2026-12-22T20:19:04.771Z"
+            }
+          },
+          {
+            "id": "memop_048fc50b-4d13-42d0-a4c4-270b4b19c561",
+            "kind": "snapshot.create",
+            "createdAt": "2026-12-22T20:19:04.773Z",
+            "after": {
+              "id": "memv_eaf0698e",
+              "fingerprint": "eaf0698e",
+              "generatedAt": "2026-12-22T20:19:04.772Z",
+              "records": [
+                {
+                  "kind": "record",
+                  "id": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+                  "updatedAt": "2026-12-22T19:27:37.554Z",
+                  "fingerprint": "0d3ef9cc",
+                  "metadata": {
+                    "scope": "global",
+                    "kind": null,
+                    "tags": [
+                      "target",
+                      "local-1d00401b947792c3"
+                    ]
+                  }
+                },
+                {
+                  "kind": "record",
+                  "id": "mem_5e0fc18c-6ba7-4ea7-ab6b-9aa01a9ea04c",
+                  "updatedAt": "2026-12-22T20:19:04.771Z",
+                  "fingerprint": "9b8c030d",
+                  "metadata": {
+                    "scope": "global",
+                    "kind": null,
+                    "tags": [
+                      "target",
+                      "local-639803c083ddefa5"
+                    ]
+                  }
+                }
+              ],
+              "blocks": [],
+              "operationsThrough": "memop_6c9f1e2a-137f-4f74-8f68-8eeddde739fd",
+              "stats": {
+                "records": 2,
+                "blocks": 0,
+                "operations": 2
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "memop_72dc5ffd-5693-420e-9bb9-75cf640d6595",
+      "kind": "record.put",
+      "createdAt": "2026-12-22T21:10:14.652Z",
+      "memoryId": "mem_8b0f334a-435b-4356-9af8-5ce7dace881d",
+      "after": {
+        "id": "mem_8b0f334a-435b-4356-9af8-5ce7dace881d",
+        "scope": "global",
+        "content": "Target local-89adeab55c49c105: needs-human — behaviour identity not proven: <anonymous>, digitsToString",
+        "tags": [
+          "target",
+          "local-89adeab55c49c105"
+        ],
+        "importance": 0.5,
+        "createdAt": "2026-12-22T21:10:14.651Z",
+        "updatedAt": "2026-12-22T21:10:14.651Z"
+      }
+    },
+    {
+      "id": "memop_8fc21df7-8991-4a3e-a84d-51dce524c66e",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-22T21:10:14.653Z",
+      "after": {
+        "id": "memv_10e33b3a",
+        "fingerprint": "10e33b3a",
+        "generatedAt": "2026-12-22T21:10:14.653Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_2424c78d-3533-47d1-b4fa-c90fe951d21d",
+            "updatedAt": "2026-12-22T19:27:37.554Z",
+            "fingerprint": "0d3ef9cc",
+            "metadata": {
+              "scope": "global",
+              "kind": null,
+              "tags": [
+                "target",
+                "local-1d00401b947792c3"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_5e0fc18c-6ba7-4ea7-ab6b-9aa01a9ea04c",
+            "updatedAt": "2026-12-22T20:19:04.771Z",
+            "fingerprint": "9b8c030d",
+            "metadata": {
+              "scope": "global",
+              "kind": null,
+              "tags": [
+                "target",
+                "local-639803c083ddefa5"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_8b0f334a-435b-4356-9af8-5ce7dace881d",
+            "updatedAt": "2026-12-22T21:10:14.651Z",
+            "fingerprint": "fbb42500",
+            "metadata": {
+              "scope": "global",
+              "kind": null,
+              "tags": [
+                "target",
+                "local-89adeab55c49c105"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_72dc5ffd-5693-420e-9bb9-75cf640d6595",
+        "stats": {
+          "records": 3,
+          "blocks": 0,
+          "operations": 2
+        }
+      }
+    }
+  ]
+}

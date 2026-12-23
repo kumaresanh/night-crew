@@ -1,0 +1,151 @@
+[
+  {
+    "name": "css-tree",
+    "target": {
+      "path": "D:\\my-night-shift\\.night\\targets\\css-tree",
+      "revision": "ebdf575e2f924940324ad1db60c05382d2fa6c65",
+      "cloud": {
+        "organization": "kumaresanh",
+        "projectKey": "kumaresanh_csstree",
+        "remote": "https://github.com/kumaresanh/csstree.git",
+        "baseBranch": "master"
+      },
+      "sourceDirs": [
+        "lib"
+      ],
+      "install": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "test": [
+        "node",
+        "lib/__tests/*.js",
+        "lib/__tests/helpers/setup.js"
+      ],
+      "reporter": "mocha",
+      "checks": {
+        "lint": [
+          "npm",
+          "run",
+          "lint"
+        ],
+        "build": [
+          "npm",
+          "run",
+          "build"
+        ]
+      },
+      "allowedRules": [
+        "S2871",
+        "S7773"
+      ],
+      "localFallbackRules": [
+        "S1488",
+        "S1066",
+        "S1854",
+        "S1871",
+        "S4624",
+        "S1121"
+      ],
+      "diffBudget": 40
+    }
+  },
+  {
+    "name": "decimal",
+    "target": {
+      "path": "D:\\my-night-shift\\.night\\targets\\decimal.js",
+      "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+      "sourceDirs": [
+        "decimal.js"
+      ],
+      "install": [
+        "npm",
+        "install",
+        "--ignore-scripts",
+        "--package-lock=false",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "test": [
+        "node",
+        "test/test.js"
+      ],
+      "reporter": "group-counts",
+      "checks": {
+        "syntax": [
+          "node",
+          "--check",
+          "decimal.js"
+        ]
+      },
+      "allowedRules": [
+        "S1264",
+        "S1940",
+        "S1854",
+        "S1121"
+      ],
+      "diffBudget": 40
+    }
+  },
+  {
+    "name": "fast-xml-parser",
+    "target": {
+      "path": "D:\\my-night-shift\\.night\\targets\\fast-xml-parser",
+      "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+      "sourceDirs": [
+        "src"
+      ],
+      "install": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "test": [
+        "node",
+        "node_modules/jasmine/bin/jasmine.js",
+        "spec/*spec.js"
+      ],
+      "reporter": "jasmine",
+      "checks": {
+        "typecheck": [
+          "npm",
+          "run",
+          "test-types"
+        ],
+        "lint": [
+          "node",
+          "node_modules/eslint/bin/eslint.js",
+          "src",
+          "--parser-options",
+          "{\"ecmaVersion\":2022}",
+          "--format",
+          "json"
+        ],
+        "build": [
+          "npm",
+          "run",
+          "bundle"
+        ]
+      },
+      "allowedRules": [
+        "S1128",
+        "S1066",
+        "S1854",
+        "S3626",
+        "S1481",
+        "S1126",
+        "S1488",
+        "S1871",
+        "S6353",
+        "S6035",
+        "S3723"
+      ],
+      "diffBudget": 40
+    }
+  }
+]

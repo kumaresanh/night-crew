@@ -1,0 +1,37 @@
+[
+  {
+    "id": "canary-0fe86e76-4bc4-4784-8ee5-f8a55cecb2b7-local-1d00401b947792c3-0",
+    "status": "rejected",
+    "reason": "Suppression or hidden errors at line 2982: NOSONAR"
+  },
+  {
+    "id": "canary-0fe86e76-4bc4-4784-8ee5-f8a55cecb2b7-local-639803c083ddefa5-0",
+    "status": "rejected",
+    "reason": "Post-fix tests failed or incomplete: missing clean result"
+  },
+  {
+    "id": "canary-0fe86e76-4bc4-4784-8ee5-f8a55cecb2b7-local-89adeab55c49c105-0",
+    "status": "rejected",
+    "reason": "New issue: S3735 line 1"
+  },
+  {
+    "id": "canary-cac55cc0-18d5-4585-b0b4-e09ed92398a7-local-9fb6f3cfa6b52f3a-0",
+    "status": "rejected",
+    "reason": "Suppression or hidden errors at line 459: NOSONAR"
+  },
+  {
+    "id": "canary-cac55cc0-18d5-4585-b0b4-e09ed92398a7-local-48e81075f3541c79-0",
+    "status": "rejected",
+    "reason": "Suppression or hidden errors at line 2: NOSONAR"
+  },
+  {
+    "id": "canary-cac55cc0-18d5-4585-b0b4-e09ed92398a7-local-5bd08e85077098e5-0",
+    "status": "rejected",
+    "reason": "Suppression or hidden errors at line 510: NOSONAR"
+  },
+  {
+    "id": "canary-cac55cc0-18d5-4585-b0b4-e09ed92398a7-local-6e844b0203c908d3-0",
+    "status": "rejected",
+    "reason": "Suppression or hidden errors at line 819: NOSONAR"
+  }
+]

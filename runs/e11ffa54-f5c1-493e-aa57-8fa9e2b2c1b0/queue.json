@@ -1,0 +1,273 @@
+{
+  "id": "e11ffa54-f5c1-493e-aa57-8fa9e2b2c1b0",
+  "started": "2026-12-22T19:24:42.703Z",
+  "limits": {
+    "sources": {
+      "MAX_ISSUES": "process.env",
+      "MAX_FIXES": "process.env",
+      "MAX_RETRIES": "default",
+      "FIXER_TIMEOUT_MS": "default",
+      "TEST_TIMEOUT_MS": "default",
+      "NIGHT_TIMEOUT_MS": "process.env"
+    },
+    "maxIssues": 40,
+    "maxFixes": 40,
+    "maxRetries": 2,
+    "fixerTimeout": 60000,
+    "testTimeout": 90000,
+    "nightTimeout": 21600000
+  },
+  "targets": [
+    {
+      "name": "css-tree",
+      "target": {
+        "path": "D:\\my-night-shift\\.night\\targets\\css-tree",
+        "revision": "ebdf575e2f924940324ad1db60c05382d2fa6c65",
+        "cloud": {
+          "organization": "kumaresanh",
+          "projectKey": "kumaresanh_csstree",
+          "remote": "https://github.com/kumaresanh/csstree.git",
+          "baseBranch": "master"
+        },
+        "sourceDirs": [
+          "lib"
+        ],
+        "install": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "test": [
+          "node",
+          "lib/__tests/*.js",
+          "lib/__tests/helpers/setup.js"
+        ],
+        "reporter": "mocha",
+        "checks": {
+          "lint": [
+            "npm",
+            "run",
+            "lint"
+          ],
+          "build": [
+            "npm",
+            "run",
+            "build"
+          ]
+        },
+        "allowedRules": [
+          "S2871",
+          "S7773"
+        ],
+        "localFallbackRules": [
+          "S1488",
+          "S1066",
+          "S1854",
+          "S1871",
+          "S4624",
+          "S1121"
+        ],
+        "diffBudget": 40
+      }
+    },
+    {
+      "name": "decimal",
+      "target": {
+        "path": "D:\\my-night-shift\\.night\\targets\\decimal.js",
+        "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+        "sourceDirs": [
+          "decimal.js"
+        ],
+        "install": [
+          "npm",
+          "install",
+          "--ignore-scripts",
+          "--package-lock=false",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "test": [
+          "node",
+          "test/test.js"
+        ],
+        "reporter": "group-counts",
+        "checks": {
+          "syntax": [
+            "node",
+            "--check",
+            "decimal.js"
+          ]
+        },
+        "allowedRules": [
+          "S1264",
+          "S1940",
+          "S1854",
+          "S1121"
+        ],
+        "diffBudget": 40
+      }
+    },
+    {
+      "name": "fast-xml-parser",
+      "target": {
+        "path": "D:\\my-night-shift\\.night\\targets\\fast-xml-parser",
+        "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+        "sourceDirs": [
+          "src"
+        ],
+        "install": [
+          "npm",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "test": [
+          "node",
+          "node_modules/jasmine/bin/jasmine.js",
+          "spec/*spec.js"
+        ],
+        "reporter": "jasmine",
+        "checks": {
+          "typecheck": [
+            "npm",
+            "run",
+            "test-types"
+          ],
+          "lint": [
+            "node",
+            "node_modules/eslint/bin/eslint.js",
+            "src",
+            "--parser-options",
+            "{\"ecmaVersion\":2022}",
+            "--format",
+            "json"
+          ],
+          "build": [
+            "npm",
+            "run",
+            "bundle"
+          ]
+        },
+        "allowedRules": [
+          "S1128",
+          "S1066",
+          "S1854",
+          "S3626",
+          "S1481",
+          "S1126",
+          "S1488",
+          "S1871",
+          "S6353",
+          "S6035",
+          "S3723"
+        ],
+        "diffBudget": 40
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "batches": [
+        {
+          "name": "css-tree",
+          "revision": "ebdf575e2f924940324ad1db60c05382d2fa6c65",
+          "id": "95ed7e31-64a7-4003-9ff1-a312dc6e2c5a",
+          "completed": []
+        },
+        {
+          "name": "decimal",
+          "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+          "id": "0fe86e76-4bc4-4784-8ee5-f8a55cecb2b7",
+          "completed": [
+            {
+              "id": "local-1d00401b947792c3",
+              "branch": "",
+              "status": "needs-human",
+              "reason": "behaviour identity not proven: <anonymous>, <anonymous>#63, subtract"
+            },
+            {
+              "id": "local-639803c083ddefa5",
+              "branch": "",
+              "status": "needs-human",
+              "reason": "behaviour identity not proven: <anonymous>, convertBase"
+            },
+            {
+              "id": "local-89adeab55c49c105",
+              "branch": "",
+              "status": "needs-human",
+              "reason": "behaviour identity not proven: <anonymous>, digitsToString"
+            }
+          ]
+        },
+        {
+          "name": "fast-xml-parser",
+          "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+          "id": "cac55cc0-18d5-4585-b0b4-e09ed92398a7",
+          "completed": [
+            {
+              "id": "local-9fb6f3cfa6b52f3a",
+              "gate": "gate not checked",
+              "branch": "night-crew/local-9fb6f3cfa6b52f3a",
+              "status": "accepted",
+              "reason": "341/341 tests passed; rule cleared; 8 changed lines; executable lines covered"
+            },
+            {
+              "id": "local-48e81075f3541c79",
+              "branch": "",
+              "status": "needs-human",
+              "reason": "behaviour identity not proven: module scope"
+            },
+            {
+              "id": "local-5bd08e85077098e5",
+              "gate": "gate not checked",
+              "branch": "night-crew/local-5bd08e85077098e5",
+              "status": "accepted",
+              "reason": "341/341 tests passed; rule cleared; 2 changed lines; executable lines covered"
+            },
+            {
+              "id": "local-6e844b0203c908d3",
+              "branch": "",
+              "status": "failed",
+              "reason": "Tirion failed (exit 1)"
+            }
+          ]
+        }
+      ],
+      "pacing": {
+        "anchor": 1797967617081,
+        "slots": 7
+      },
+      "allocated": true,
+      "finished": true
+    },
+    {
+      "batches": [
+        {
+          "name": "css-tree",
+          "revision": "ebdf575e2f924940324ad1db60c05382d2fa6c65",
+          "id": "1c55fd2d-3767-4cf3-9762-3031920cc1c0",
+          "completed": []
+        },
+        {
+          "name": "decimal",
+          "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+          "id": "37839b86-95c1-47e5-87fa-617dc6eae0f4",
+          "completed": []
+        },
+        {
+          "name": "fast-xml-parser",
+          "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+          "id": "4f76e440-eef5-4aca-ae04-1a149ce96882",
+          "completed": []
+        }
+      ],
+      "allocated": true,
+      "finished": true
+    }
+  ],
+  "smoke": "0e7cf9b1-3878-4b31-89d9-b1b2fb3f24af",
+  "once": false
+}

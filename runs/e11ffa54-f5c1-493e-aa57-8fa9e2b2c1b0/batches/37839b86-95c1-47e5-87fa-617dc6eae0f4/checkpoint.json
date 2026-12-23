@@ -1,0 +1,332 @@
+{
+  "run": {
+    "id": "37839b86-95c1-47e5-87fa-617dc6eae0f4",
+    "target": {
+      "path": "D:\\my-night-shift\\.night\\targets\\decimal.js",
+      "revision": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+      "sourceDirs": [
+        "decimal.js"
+      ],
+      "install": [
+        "npm",
+        "install",
+        "--ignore-scripts",
+        "--package-lock=false",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "test": [
+        "node",
+        "test/test.js"
+      ],
+      "reporter": "group-counts",
+      "checks": {
+        "syntax": [
+          "node",
+          "--check",
+          "decimal.js"
+        ]
+      },
+      "allowedRules": [
+        "S1264",
+        "S1940",
+        "S1854",
+        "S1121"
+      ],
+      "diffBudget": 40
+    },
+    "started": "2026-12-22T19:24:42.703Z",
+    "smoke": "0e7cf9b1-3878-4b31-89d9-b1b2fb3f24af",
+    "limits": {
+      "sources": {
+        "MAX_ISSUES": "process.env",
+        "MAX_FIXES": "process.env",
+        "MAX_RETRIES": "default",
+        "FIXER_TIMEOUT_MS": "default",
+        "TEST_TIMEOUT_MS": "default",
+        "NIGHT_TIMEOUT_MS": "process.env"
+      },
+      "maxIssues": 40,
+      "maxFixes": 38,
+      "maxRetries": 2,
+      "fixerTimeout": 60000,
+      "testTimeout": 90000,
+      "nightTimeout": 21600000
+    }
+  },
+  "checkpoint": {
+    "id": "workflow_checkpoint_11222449-0247-4f89-8479-5a9d78861c4b",
+    "phase": "finished",
+    "superstep": 4,
+    "createdAt": "2026-12-23T00:56:26.094Z",
+    "completedNodeIds": [
+      "input",
+      "setup",
+      "plan1",
+      "report",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "setup",
+      "plan1",
+      "report",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-setup",
+      "setup-plan1",
+      "plan1-report",
+      "report-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "runId": "37839b86-95c1-47e5-87fa-617dc6eae0f4"
+      },
+      "nodes": {
+        "input": {
+          "runId": "37839b86-95c1-47e5-87fa-617dc6eae0f4"
+        },
+        "setup": {
+          "id": "tool_call_6d84c546-12b8-4509-a588-a1f52ea6330c",
+          "name": "setup",
+          "ok": true,
+          "content": {
+            "base": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+            "phase": "plan",
+            "completed": []
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "plan1": {
+          "id": "run_6d3a0259-849b-48da-a941-439b7cda89a5",
+          "agentId": "Planner",
+          "sessionId": "session_95213ab3-92e8-45d4-9441-a2a2ed17a1c0",
+          "traceId": "trace_0e29cca9-4095-4622-8b25-f2a541684bc5",
+          "content": "night: report",
+          "toolResults": [
+            {
+              "id": "8c3403da-4e7f-46dc-9fdd-65c946221387",
+              "name": "run_Planner",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+              },
+              "metadata": {
+                "durationMs": 1
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0,
+          "handoff": {
+            "toAgentId": "Reporter",
+            "reason": "night (report)",
+            "payload": {
+              "packet": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+            }
+          }
+        },
+        "report": {
+          "id": "run_1adcdae0-b60d-4b1a-b40c-78dc29b1f474",
+          "agentId": "Reporter",
+          "sessionId": "session_22a8539c-84dc-4ff1-b0d1-50e9d102df19",
+          "traceId": "trace_cf8e861d-24b8-42b5-87e3-50fde20a8d52",
+          "content": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}",
+          "toolResults": [
+            {
+              "id": "0f839d4a-9c4e-4ebf-af34-b3e5919eec31",
+              "name": "run_Reporter",
+              "ok": true,
+              "content": {
+                "packet": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+              },
+              "metadata": {
+                "durationMs": 7
+              }
+            }
+          ],
+          "learningItems": 1,
+          "memoriesWritten": 0
+        },
+        "final": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T00:56:26.056Z",
+          "endedAt": "2026-12-23T00:56:26.058Z",
+          "input": {
+            "runId": "37839b86-95c1-47e5-87fa-617dc6eae0f4"
+          },
+          "output": {
+            "runId": "37839b86-95c1-47e5-87fa-617dc6eae0f4"
+          }
+        },
+        {
+          "nodeId": "setup",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T00:56:26.061Z",
+          "endedAt": "2026-12-23T00:56:26.063Z",
+          "input": {
+            "runId": "37839b86-95c1-47e5-87fa-617dc6eae0f4"
+          },
+          "output": {
+            "id": "tool_call_6d84c546-12b8-4509-a588-a1f52ea6330c",
+            "name": "setup",
+            "ok": true,
+            "content": {
+              "base": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+              "phase": "plan",
+              "completed": []
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_6d84c546-12b8-4509-a588-a1f52ea6330c",
+            "name": "setup",
+            "ok": true,
+            "content": {
+              "base": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+              "phase": "plan",
+              "completed": []
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "attempts": 1
+        },
+        {
+          "nodeId": "plan1",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T00:56:26.066Z",
+          "endedAt": "2026-12-23T00:56:26.071Z",
+          "input": {
+            "base": "b7de465205579ae728b9dd73b20b5670ff8adc72",
+            "phase": "plan",
+            "completed": []
+          },
+          "output": {
+            "omegaCommand": {
+              "goto": "report",
+              "update": {
+                "id": "run_6d3a0259-849b-48da-a941-439b7cda89a5",
+                "agentId": "Planner",
+                "sessionId": "session_95213ab3-92e8-45d4-9441-a2a2ed17a1c0",
+                "traceId": "trace_0e29cca9-4095-4622-8b25-f2a541684bc5",
+                "content": "night: report",
+                "toolResults": [
+                  {
+                    "id": "8c3403da-4e7f-46dc-9fdd-65c946221387",
+                    "name": "run_Planner",
+                    "ok": true,
+                    "content": {
+                      "packet": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+                    },
+                    "metadata": {
+                      "durationMs": 1
+                    }
+                  }
+                ],
+                "learningItems": 1,
+                "memoriesWritten": 0,
+                "handoff": {
+                  "toAgentId": "Reporter",
+                  "reason": "night (report)",
+                  "payload": {
+                    "packet": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+                  }
+                }
+              },
+              "payload": {
+                "report": {
+                  "toAgentId": "Reporter",
+                  "reason": "night (report)",
+                  "payload": {
+                    "packet": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+                  }
+                }
+              }
+            }
+          },
+          "runtimeRunId": "run_6d3a0259-849b-48da-a941-439b7cda89a5",
+          "runtimeTraceId": "trace_0e29cca9-4095-4622-8b25-f2a541684bc5"
+        },
+        {
+          "nodeId": "report",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T00:56:26.077Z",
+          "endedAt": "2026-12-23T00:56:26.087Z",
+          "input": {
+            "toAgentId": "Reporter",
+            "reason": "night (report)",
+            "payload": {
+              "packet": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+            }
+          },
+          "output": {
+            "id": "run_1adcdae0-b60d-4b1a-b40c-78dc29b1f474",
+            "agentId": "Reporter",
+            "sessionId": "session_22a8539c-84dc-4ff1-b0d1-50e9d102df19",
+            "traceId": "trace_cf8e861d-24b8-42b5-87e3-50fde20a8d52",
+            "content": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}",
+            "toolResults": [
+              {
+                "id": "0f839d4a-9c4e-4ebf-af34-b3e5919eec31",
+                "name": "run_Reporter",
+                "ok": true,
+                "content": {
+                  "packet": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+                },
+                "metadata": {
+                  "durationMs": 7
+                }
+              }
+            ],
+            "learningItems": 1,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_1adcdae0-b60d-4b1a-b40c-78dc29b1f474",
+          "runtimeTraceId": "trace_cf8e861d-24b8-42b5-87e3-50fde20a8d52"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T00:56:26.090Z",
+          "endedAt": "2026-12-23T00:56:26.091Z",
+          "input": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}",
+          "output": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+        }
+      ],
+      "commandPayloads": {
+        "plan1": {
+          "report": {
+            "toAgentId": "Reporter",
+            "reason": "night (report)",
+            "payload": {
+              "packet": "{\"base\":\"b7de465205579ae728b9dd73b20b5670ff8adc72\",\"phase\":\"report\",\"completed\":[]}"
+            }
+          }
+        }
+      }
+    },
+    "graphFingerprint": "1e5eb9fb0c20e8ba4983f25f128b8e810e6af29c5db285b72b817c7ad47c9926"
+  }
+}

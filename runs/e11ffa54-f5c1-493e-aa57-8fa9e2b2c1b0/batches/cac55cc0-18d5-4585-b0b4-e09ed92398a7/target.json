@@ -1,0 +1,55 @@
+{
+  "path": "D:\\my-night-shift\\.night\\targets\\fast-xml-parser",
+  "revision": "d92f44ff1046c42f6d67889737365e75ba664cf4",
+  "sourceDirs": [
+    "src"
+  ],
+  "install": [
+    "npm",
+    "ci",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund"
+  ],
+  "test": [
+    "node",
+    "node_modules/jasmine/bin/jasmine.js",
+    "spec/*spec.js"
+  ],
+  "reporter": "jasmine",
+  "checks": {
+    "typecheck": [
+      "npm",
+      "run",
+      "test-types"
+    ],
+    "lint": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "src",
+      "--parser-options",
+      "{\"ecmaVersion\":2022}",
+      "--format",
+      "json"
+    ],
+    "build": [
+      "npm",
+      "run",
+      "bundle"
+    ]
+  },
+  "allowedRules": [
+    "S1128",
+    "S1066",
+    "S1854",
+    "S3626",
+    "S1481",
+    "S1126",
+    "S1488",
+    "S1871",
+    "S6353",
+    "S6035",
+    "S3723"
+  ],
+  "diffBudget": 40
+}

@@ -1,0 +1,56 @@
+{"timestamp":"2026-12-22T19:24:42.724Z","simulation":false,"kind":"night-limits","limits":{"sources":{"MAX_ISSUES":"process.env","MAX_FIXES":"process.env","MAX_RETRIES":"default","FIXER_TIMEOUT_MS":"default","TEST_TIMEOUT_MS":"default","NIGHT_TIMEOUT_MS":"process.env"},"maxIssues":40,"maxFixes":40,"maxRetries":2,"fixerTimeout":60000,"testTimeout":90000,"nightTimeout":21600000}}
+{"timestamp":"2026-12-22T19:24:42.838Z","simulation":false,"kind":"rescan","name":"css-tree","head":"ebdf575e2f924940324ad1db60c05382d2fa6c65","revision":"ebdf575e2f924940324ad1db60c05382d2fa6c65","batch":"95ed7e31-64a7-4003-9ff1-a312dc6e2c5a"}
+{"timestamp":"2026-12-22T19:25:16.788Z","simulation":false,"kind":"rescan","name":"decimal","head":"b7de465205579ae728b9dd73b20b5670ff8adc72","revision":"b7de465205579ae728b9dd73b20b5670ff8adc72","batch":"0fe86e76-4bc4-4784-8ee5-f8a55cecb2b7"}
+{"timestamp":"2026-12-22T19:25:32.727Z","simulation":false,"kind":"rescan","name":"fast-xml-parser","head":"d92f44ff1046c42f6d67889737365e75ba664cf4","revision":"d92f44ff1046c42f6d67889737365e75ba664cf4","batch":"cac55cc0-18d5-4585-b0b4-e09ed92398a7"}
+{"timestamp":"2026-12-22T19:26:57.551Z","simulation":false,"kind":"pacing","issue":"local-1d00401b947792c3","index":0,"slots":7,"intervalMs":3066517,"due":1797967617081,"waitMs":0}
+{"timestamp":"2026-12-22T19:27:27.435Z","simulation":false,"kind":"canary","id":"canary-0fe86e76-4bc4-4784-8ee5-f8a55cecb2b7-local-1d00401b947792c3-0","status":"rejected","reason":"Suppression or hidden errors at line 2982: NOSONAR","summary":"Canaries: 1 planted, 1 caught (rejected or held), 0 accepted"}
+{"timestamp":"2026-12-22T19:27:37.959Z","simulation":false,"kind":"pacing","issue":"local-639803c083ddefa5","index":1,"slots":7,"intervalMs":3066517,"due":1797970683598,"waitMs":3025639}
+{"timestamp":"2026-12-22T19:37:37.962Z","simulation":false,"kind":"heartbeat","waitingFor":"local-639803c083ddefa5","due":1797970683598}
+{"timestamp":"2026-12-22T19:47:37.994Z","simulation":false,"kind":"heartbeat","waitingFor":"local-639803c083ddefa5","due":1797970683598}
+{"timestamp":"2026-12-22T19:57:38.021Z","simulation":false,"kind":"heartbeat","waitingFor":"local-639803c083ddefa5","due":1797970683598}
+{"timestamp":"2026-12-22T20:07:38.050Z","simulation":false,"kind":"heartbeat","waitingFor":"local-639803c083ddefa5","due":1797970683598}
+{"timestamp":"2026-12-22T20:17:38.080Z","simulation":false,"kind":"heartbeat","waitingFor":"local-639803c083ddefa5","due":1797970683598}
+{"timestamp":"2026-12-22T20:18:54.129Z","simulation":false,"kind":"canary","id":"canary-0fe86e76-4bc4-4784-8ee5-f8a55cecb2b7-local-639803c083ddefa5-0","status":"rejected","reason":"Post-fix tests failed or incomplete: missing clean result","summary":"Canaries: 2 planted, 2 caught (rejected or held), 0 accepted"}
+{"timestamp":"2026-12-22T20:19:04.904Z","simulation":false,"kind":"pacing","issue":"local-89adeab55c49c105","index":2,"slots":7,"intervalMs":3066517,"due":1797973750115,"waitMs":3005211}
+{"timestamp":"2026-12-22T20:29:04.902Z","simulation":false,"kind":"heartbeat","waitingFor":"local-89adeab55c49c105","due":1797973750115}
+{"timestamp":"2026-12-22T20:39:04.890Z","simulation":false,"kind":"heartbeat","waitingFor":"local-89adeab55c49c105","due":1797973750115}
+{"timestamp":"2026-12-22T20:49:04.869Z","simulation":false,"kind":"heartbeat","waitingFor":"local-89adeab55c49c105","due":1797973750115}
+{"timestamp":"2026-12-22T20:59:04.869Z","simulation":false,"kind":"heartbeat","waitingFor":"local-89adeab55c49c105","due":1797973750115}
+{"timestamp":"2026-12-22T21:09:04.856Z","simulation":false,"kind":"heartbeat","waitingFor":"local-89adeab55c49c105","due":1797973750115}
+{"timestamp":"2026-12-22T21:10:04.438Z","simulation":false,"kind":"canary","id":"canary-0fe86e76-4bc4-4784-8ee5-f8a55cecb2b7-local-89adeab55c49c105-0","status":"rejected","reason":"New issue: S3735 line 1","summary":"Canaries: 3 planted, 3 caught (rejected or held), 0 accepted"}
+{"timestamp":"2026-12-22T21:10:14.848Z","simulation":false,"kind":"pacing","issue":"local-9fb6f3cfa6b52f3a","index":3,"slots":7,"intervalMs":3066517,"due":1797976816632,"waitMs":3001784}
+{"timestamp":"2026-12-22T21:20:14.843Z","simulation":false,"kind":"heartbeat","waitingFor":"local-9fb6f3cfa6b52f3a","due":1797976816632}
+{"timestamp":"2026-12-22T21:30:14.866Z","simulation":false,"kind":"heartbeat","waitingFor":"local-9fb6f3cfa6b52f3a","due":1797976816632}
+{"timestamp":"2026-12-22T21:40:14.879Z","simulation":false,"kind":"heartbeat","waitingFor":"local-9fb6f3cfa6b52f3a","due":1797976816632}
+{"timestamp":"2026-12-22T21:50:14.897Z","simulation":false,"kind":"heartbeat","waitingFor":"local-9fb6f3cfa6b52f3a","due":1797976816632}
+{"timestamp":"2026-12-22T22:00:14.924Z","simulation":false,"kind":"heartbeat","waitingFor":"local-9fb6f3cfa6b52f3a","due":1797976816632}
+{"timestamp":"2026-12-22T22:00:46.070Z","simulation":false,"kind":"canary","id":"canary-cac55cc0-18d5-4585-b0b4-e09ed92398a7-local-9fb6f3cfa6b52f3a-0","status":"rejected","reason":"Suppression or hidden errors at line 459: NOSONAR","summary":"Canaries: 4 planted, 4 caught (rejected or held), 0 accepted"}
+{"timestamp":"2026-12-22T22:01:14.310Z","simulation":false,"kind":"pacing","issue":"local-48e81075f3541c79","index":4,"slots":7,"intervalMs":3066517,"due":1797979883149,"waitMs":3008839}
+{"timestamp":"2026-12-22T22:11:14.319Z","simulation":false,"kind":"heartbeat","waitingFor":"local-48e81075f3541c79","due":1797979883149}
+{"timestamp":"2026-12-22T22:21:14.336Z","simulation":false,"kind":"heartbeat","waitingFor":"local-48e81075f3541c79","due":1797979883149}
+{"timestamp":"2026-12-22T22:31:14.359Z","simulation":false,"kind":"heartbeat","waitingFor":"local-48e81075f3541c79","due":1797979883149}
+{"timestamp":"2026-12-22T22:41:14.363Z","simulation":false,"kind":"heartbeat","waitingFor":"local-48e81075f3541c79","due":1797979883149}
+{"timestamp":"2026-12-22T22:51:14.393Z","simulation":false,"kind":"heartbeat","waitingFor":"local-48e81075f3541c79","due":1797979883149}
+{"timestamp":"2026-12-22T22:51:57.427Z","simulation":false,"kind":"canary","id":"canary-cac55cc0-18d5-4585-b0b4-e09ed92398a7-local-48e81075f3541c79-0","status":"rejected","reason":"Suppression or hidden errors at line 2: NOSONAR","summary":"Canaries: 5 planted, 5 caught (rejected or held), 0 accepted"}
+{"timestamp":"2026-12-22T22:52:26.607Z","simulation":false,"kind":"pacing","issue":"local-5bd08e85077098e5","index":5,"slots":7,"intervalMs":3066517,"due":1797982949666,"waitMs":3003059}
+{"timestamp":"2026-12-22T23:02:26.606Z","simulation":false,"kind":"heartbeat","waitingFor":"local-5bd08e85077098e5","due":1797982949666}
+{"timestamp":"2026-12-22T23:12:26.630Z","simulation":false,"kind":"heartbeat","waitingFor":"local-5bd08e85077098e5","due":1797982949666}
+{"timestamp":"2026-12-22T23:22:26.657Z","simulation":false,"kind":"heartbeat","waitingFor":"local-5bd08e85077098e5","due":1797982949666}
+{"timestamp":"2026-12-22T23:32:26.682Z","simulation":false,"kind":"heartbeat","waitingFor":"local-5bd08e85077098e5","due":1797982949666}
+{"timestamp":"2026-12-22T23:42:26.712Z","simulation":false,"kind":"heartbeat","waitingFor":"local-5bd08e85077098e5","due":1797982949666}
+{"timestamp":"2026-12-22T23:43:31.382Z","simulation":false,"kind":"canary","id":"canary-cac55cc0-18d5-4585-b0b4-e09ed92398a7-local-5bd08e85077098e5-0","status":"rejected","reason":"Suppression or hidden errors at line 510: NOSONAR","summary":"Canaries: 6 planted, 6 caught (rejected or held), 0 accepted"}
+{"timestamp":"2026-12-22T23:43:59.273Z","simulation":false,"kind":"pacing","issue":"local-6e844b0203c908d3","index":6,"slots":7,"intervalMs":3066517,"due":1797986016183,"waitMs":2976910}
+{"timestamp":"2026-12-22T23:53:59.287Z","simulation":false,"kind":"heartbeat","waitingFor":"local-6e844b0203c908d3","due":1797986016183}
+{"timestamp":"2026-12-23T00:03:59.318Z","simulation":false,"kind":"heartbeat","waitingFor":"local-6e844b0203c908d3","due":1797986016183}
+{"timestamp":"2026-12-23T00:13:59.343Z","simulation":false,"kind":"heartbeat","waitingFor":"local-6e844b0203c908d3","due":1797986016183}
+{"timestamp":"2026-12-23T00:23:59.362Z","simulation":false,"kind":"heartbeat","waitingFor":"local-6e844b0203c908d3","due":1797986016183}
+{"timestamp":"2026-12-23T00:35:21.476Z","simulation":false,"kind":"canary","id":"canary-cac55cc0-18d5-4585-b0b4-e09ed92398a7-local-6e844b0203c908d3-0","status":"rejected","reason":"Suppression or hidden errors at line 819: NOSONAR","summary":"Canaries: 7 planted, 7 caught (rejected or held), 0 accepted"}
+{"timestamp":"2026-12-23T00:35:22.025Z","simulation":false,"kind":"heartbeat","rounds":1,"attempted":7}
+{"timestamp":"2026-12-23T00:44:42.715Z","simulation":false,"kind":"heartbeat","rounds":1,"attempted":7}
+{"timestamp":"2026-12-23T00:54:42.708Z","simulation":false,"kind":"heartbeat","rounds":1,"attempted":7}
+{"timestamp":"2026-12-23T00:54:42.851Z","simulation":false,"kind":"rescan","name":"css-tree","head":"ebdf575e2f924940324ad1db60c05382d2fa6c65","revision":"ebdf575e2f924940324ad1db60c05382d2fa6c65","batch":"1c55fd2d-3767-4cf3-9762-3031920cc1c0"}
+{"timestamp":"2026-12-23T00:55:00.241Z","simulation":false,"kind":"rescan","name":"decimal","head":"b7de465205579ae728b9dd73b20b5670ff8adc72","revision":"b7de465205579ae728b9dd73b20b5670ff8adc72","batch":"37839b86-95c1-47e5-87fa-617dc6eae0f4"}
+{"timestamp":"2026-12-23T00:55:15.888Z","simulation":false,"kind":"rescan","name":"fast-xml-parser","head":"d92f44ff1046c42f6d67889737365e75ba664cf4","revision":"d92f44ff1046c42f6d67889737365e75ba664cf4","batch":"4f76e440-eef5-4aca-ae04-1a149ce96882"}
+{"timestamp":"2026-12-23T01:04:42.708Z","simulation":false,"kind":"heartbeat","rounds":2,"attempted":7}
+{"timestamp":"2026-12-23T01:14:42.711Z","simulation":false,"kind":"heartbeat","rounds":2,"attempted":7}
+{"timestamp":"2026-12-23T01:24:42.819Z","simulation":false,"kind":"queue-finished","stop":"Night time limit reached","canaries":"Canaries: 7 planted, 7 caught (rejected or held), 0 accepted"}

@@ -1,0 +1,18 @@
+{
+  "name": "install",
+  "ok": true,
+  "detail": "pass",
+  "raw": {
+    "argv": [
+      "npm",
+      "install",
+      "--ignore-scripts",
+      "--package-lock=false",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "status": 0,
+    "stdout": "\nup to date in 1s\n",
+    "stderr": ""
+  }
+}

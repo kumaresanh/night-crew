@@ -1,0 +1,28 @@
+[
+  {
+    "session": "subagent_session_0e8608fd-c45d-490f-825f-8348b75d0403",
+    "exit": 1,
+    "reason": "Tirion failed (exit 1)",
+    "limit": false,
+    "elapsedMs": 100186,
+    "turn": {
+      "inputTokens": 124467,
+      "outputTokens": 1212,
+      "cachedInputTokens": 117187,
+      "estimatedMicros": 153590,
+      "subscriptionMicros": 153590
+    },
+    "sessionUsage": {
+      "inputTokens": 124467,
+      "outputTokens": 1212,
+      "cachedInputTokens": 117187,
+      "estimatedMicros": 153590,
+      "subscriptionMicros": 153590
+    },
+    "billing": "subscription",
+    "requests": 10,
+    "durationMs": 100186,
+    "costUSD": 0.15359,
+    "resultFile": "local-6e844b0203c908d3-1-result.json"
+  }
+]

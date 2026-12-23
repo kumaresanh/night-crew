@@ -1,0 +1,30 @@
+{
+  "completed": [
+    {
+      "id": "local-9fb6f3cfa6b52f3a",
+      "gate": "gate not checked",
+      "branch": "night-crew/local-9fb6f3cfa6b52f3a",
+      "status": "accepted",
+      "reason": "341/341 tests passed; rule cleared; 8 changed lines; executable lines covered"
+    },
+    {
+      "id": "local-48e81075f3541c79",
+      "branch": "",
+      "status": "needs-human",
+      "reason": "behaviour identity not proven: module scope"
+    },
+    {
+      "id": "local-5bd08e85077098e5",
+      "gate": "gate not checked",
+      "branch": "night-crew/local-5bd08e85077098e5",
+      "status": "accepted",
+      "reason": "341/341 tests passed; rule cleared; 2 changed lines; executable lines covered"
+    },
+    {
+      "id": "local-6e844b0203c908d3",
+      "branch": "",
+      "status": "failed",
+      "reason": "Tirion failed (exit 1)"
+    }
+  ]
+}
