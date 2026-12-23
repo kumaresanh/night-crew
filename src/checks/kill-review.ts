@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join, relative, resolve, isAbsolute } from 'node:path';
 import { defaults } from '../config.js';
 import { load, record } from '../real/prepare.js';
 import { publishReview } from '../real/publish.js';
@@ -8,7 +8,17 @@ import { reviewStep } from '../real/review.js';
 import { loadTarget } from '../real/target.js';
 
 // Child of kill-test. Exclusive files model remote effects that survive SIGKILL.
-const [, , dir, stop] = process.argv;
+const [, , requestedDir = '', stop = ''] = process.argv;
+// Only accept the folder kill-test creates: runs/<id>/offline-review, and a known kill point.
+function safeDir(path: string): string {
+  const full = resolve(path), inside = relative(resolve('runs'), full);
+  if (basename(full) !== 'offline-review' || !inside || inside.startsWith('..') || isAbsolute(inside)) {
+    throw new Error(`kill-review: refusing directory outside runs/: ${path}`);
+  }
+  return full;
+}
+if (!['pushed', 'created', 'polling', 'finish'].includes(stop)) throw new Error(`kill-review: unknown stop point: ${stop}`);
+const dir = safeDir(requestedDir);
 const target = loadTarget('css-tree');
 const run = { id: 'offline-review', started: new Date().toISOString(), limits: defaults, target };
 const commit = 'a'.repeat(40), branch = 'night-crew/key';

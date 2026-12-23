@@ -42,14 +42,15 @@ function checkTargets(fixes: ReturnType<typeof accepted>) {
   const counts: Record<string, number> = {};
   for (const { issue, target, file, before, after, sources } of fixes) {
     assert.notEqual(before, after);
-    const finalLF = !['src/validator.js', 'src/xmlparser/OptionsBuilder.js'].includes(file);
+    const finalLF = !['src/validator.js', 'src/xmlparser/OptionsBuilder.js', 'src/xmlparser/OrderedObjParser.js'].includes(file);
     assert.equal(before.endsWith('\n'), finalLF, file);
     assert.equal(after.endsWith('\n'), finalLF, file);
     if (!target) continue;
     assert.equal(issue?.file, file);
     assert.ok(issue?.source === 'local' || issue?.source === 'cloud', `unexpected source ${issue?.source}`);
-    assert.equal(sources.length, 1);
-    assert.ok(sources[0].endsWith(`/morning-report.md#${issue?.id}`));
+    // A rerun of the same issue on a later night may accept the identical patch again.
+    assert.ok(sources.length >= 1);
+    assert.ok(sources.every(s => s.endsWith(`/morning-report.md#${issue?.id}`)), file);
     const name = basename(target.path);
     const configured = loadTarget(name === 'decimal.js' ? 'decimal' : name);
     assert.deepEqual({ ...target, revision: configured.revision }, configured);
