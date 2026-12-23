@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
-import { accessSync, constants, cpSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { accessSync, constants, cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmdirSync, rmSync, writeFileSync } from 'node:fs';
 import { rename } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
-import { delimiter, isAbsolute, join, resolve } from 'node:path';
+import { basename, delimiter, isAbsolute, join, resolve } from 'node:path';
 import type { Issue } from '../simulation/issues.js';
 
 export const fixture = resolve('fixtures/sample-project');
@@ -78,7 +78,56 @@ export function assertTree(dir: string, issue: Issue, base: string) {
   return path;
 }
 
+function realDirectory(path: string) {
+  const stat = lstatSync(path, { throwIfNoEntry: false });
+  if (stat && !stat.isDirectory()) throw new Error(`Unexpected worktree directory: ${path}`);
+  return Boolean(stat);
+}
+
+function metadata(path: string) {
+  const stat = lstatSync(path, { throwIfNoEntry: false });
+  if (!stat) return undefined;
+  if (!stat.isFile()) throw new Error(`Unexpected worktree metadata: ${path}`);
+  return readFileSync(path, 'utf8').trim();
+}
+
+function interruptedAdd(dir: string, path: string, admin: string) {
+  // Check each ancestor separately: a junction above either leaf also redirects deletion.
+  realDirectory(join(dir, 'worktrees'));
+  realDirectory(repo(dir));
+  realDirectory(join(repo(dir), '.git'));
+  realDirectory(join(repo(dir), '.git', 'worktrees'));
+  const present = realDirectory(path);
+  if (!realDirectory(admin)) {
+    if (present && readdirSync(path).length === 0) return () => rmdirSync(path);
+    return undefined;
+  }
+  if (metadata(join(admin, 'locked')) !== 'initializing') {
+    if (!present) throw new Error(`Missing worktree: ${path}`);
+    return undefined;
+  }
+
+  const dotGit = join(path, '.git');
+  const target = metadata(join(admin, 'gitdir'));
+  if (target !== undefined && resolve(admin, target) !== resolve(dotGit)) {
+    throw new Error(`Mismatched worktree gitdir: ${admin}`);
+  }
+  if (present && readdirSync(path).length) {
+    const link = metadata(dotGit);
+    if (!link?.startsWith('gitdir: ') || resolve(path, link.slice(8)) !== resolve(admin)) {
+      throw new Error(`Mismatched worktree: ${path}`);
+    }
+  }
+  return () => {
+    if (present) rmSync(path, { recursive: true });
+    rmSync(admin, { recursive: true });
+  };
+}
+
 export function prepareTree(dir: string, issue: Issue, base: string) {
+  if (basename(issue.id) !== issue.id || basename(resolve(issue.id)) !== issue.id) {
+    throw new Error('Invalid worktree name');
+  }
   const path = tree(dir, issue);
   const name = branch(issue);
   const marker = join(dir, 'worktrees', `${issue.id}.owner`);
@@ -89,8 +138,11 @@ export function prepareTree(dir: string, issue: Issue, base: string) {
     writeFileSync(marker, base, { flag: 'wx' });
   }
   if (readFileSync(marker, 'utf8') !== base) throw new Error('Worktree ownership mismatch');
-  if (!existsSync(path)) {
+  const admin = join(repo(dir), '.git', 'worktrees', issue.id);
+  const discard = interruptedAdd(dir, path, admin);
+  if (discard || !existsSync(path)) {
     if (existing && git(repo(dir), 'rev-parse', name) !== base) throw new Error('Branch moved');
+    discard?.();
     git(repo(dir), 'worktree', 'add', ...(existing ? [path, name] : ['-b', name, path, base]));
   }
   return assertTree(dir, issue, base);
